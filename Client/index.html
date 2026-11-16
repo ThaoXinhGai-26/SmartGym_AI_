@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101326">
+  <title>GymMaster - Quản lý phòng Gym</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" onclick="go('home');return false">🏋️ <span>GymMaster</span></a>
+    <nav id="nav"></nav>
+    <div class="sidebar-bottom">
+      <div id="account"></div>
+      <button class="button secondary full" onclick="toggleTheme()">◐ Giao diện</button>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><span id="page-title">GymMaster</span><div class="topbar-actions"><span class="live"><i></i> Dữ liệu local</span><span id="topbar-auth"></span></div></header>
+    <div id="content" class="content"></div>
+  </main>
+  <div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><section id="modal-content" class="modal-card"></section></div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

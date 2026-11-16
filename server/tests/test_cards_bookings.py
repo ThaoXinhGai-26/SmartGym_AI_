@@ -1,0 +1,209 @@
+from datetime import date, datetime, timedelta, timezone
+
+from database import connect
+
+from tests.support import GymMasterTestCase
+
+class CardsAndBookingsApiTests(GymMasterTestCase):
+
+    def test_staff_can_extend_lock_unlock_and_delete_card(self):
+        self.login("nhanvien@gym.vn")
+        today = date.today()
+        created = self.client.post(
+            "/api/cards",
+            json={
+                "member_id": 1,
+                "package_id": 1,
+                "issued_at": today.isoformat(),
+                "expires_at": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        self.assertEqual(created.status_code, 201)
+        card_id = created.json["item"]["id"]
+        original_expiry = created.json["item"]["expires_at"]
+
+        extended = self.client.put(
+            f"/api/cards/{card_id}",
+            json={"action": "extend"},
+        )
+        self.assertEqual(extended.status_code, 200)
+        self.assertGreater(extended.json["item"]["expires_at"], original_expiry)
+
+        locked = self.client.put(
+            f"/api/cards/{card_id}",
+            json={"lock_reason": "Vi phạm nội quy phòng tập", "lock_note": "Kiểm thử"},
+        )
+        self.assertEqual(locked.status_code, 200)
+        self.assertEqual(locked.json["item"]["locked"], 1)
+        self.assertEqual(locked.json["item"]["lock_reason"], "Vi phạm nội quy phòng tập: Kiểm thử")
+        unlocked = self.client.put(f"/api/cards/{card_id}", json={"locked": False})
+        self.assertEqual(unlocked.json["item"]["locked"], 0)
+
+        deleted = self.client.delete(f"/api/cards/{card_id}")
+        self.assertEqual(deleted.status_code, 200)
+        remaining_ids = [item["id"] for item in self.client.get("/api/cards").json["items"]]
+        self.assertNotIn(card_id, remaining_ids)
+
+    def test_staff_creation_and_member_checkout_reuse_missing_card_id(self):
+        connection = connect()
+        try:
+            existing_ids = {
+                row["id"] for row in connection.execute("SELECT id FROM cards").fetchall()
+            }
+            temporary_ids = (max(existing_ids, default=0) + 10, max(existing_ids, default=0) + 11)
+            for card_id in temporary_ids:
+                connection.execute(
+                    """INSERT INTO cards (id,member_id,package_id,issued_at,expires_at)
+                       VALUES (?,1,1,?,?)""",
+                    (card_id, date.today().isoformat(),
+                     (date.today() + timedelta(days=30)).isoformat()),
+                )
+            connection.execute("DELETE FROM cards WHERE id=?", (temporary_ids[0],))
+            connection.commit()
+            existing_ids.update(temporary_ids[1:])
+            expected_id = 1
+            while expected_id in existing_ids:
+                expected_id += 1
+        finally:
+            connection.close()
+
+        try:
+            self.login("nhanvien@gym.vn")
+            created = self.client.post(
+                "/api/cards",
+                json={
+                    "member_id": 1,
+                    "package_id": 1,
+                    "issued_at": date.today().isoformat(),
+                    "expires_at": (date.today() + timedelta(days=30)).isoformat(),
+                },
+            )
+            self.assertEqual(created.status_code, 201)
+            self.assertEqual(created.json["item"]["id"], expected_id)
+            self.assertEqual(self.client.delete(f"/api/cards/{expected_id}").status_code, 200)
+
+            self.client.post("/api/logout", json={})
+            self.login("nguoitap@gym.vn")
+            checkout = self.client.post(
+                "/api/checkout",
+                json={"package_id": 1, "method": "cash"},
+            )
+            self.assertEqual(checkout.status_code, 201)
+            self.assertEqual(checkout.json["item"]["card_id"], expected_id)
+        finally:
+            connection = connect()
+            try:
+                connection.execute(
+                    "DELETE FROM cards WHERE id IN (?,?,?)",
+                    (expected_id, temporary_ids[0], temporary_ids[1]),
+                )
+                connection.commit()
+            finally:
+                connection.close()
+
+    def test_staff_can_lock_card_without_reason_is_rejected(self):
+        self.login("nhanvien@gym.vn")
+        today = date.today()
+        created = self.client.post(
+            "/api/cards",
+            json={
+                "member_id": 1,
+                "package_id": 1,
+                "issued_at": today.isoformat(),
+                "expires_at": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        card_id = created.json["item"]["id"]
+        response = self.client.put(f"/api/cards/{card_id}", json={"locked": True})
+        self.assertEqual(response.status_code, 400)
+        other_without_note = self.client.put(
+            f"/api/cards/{card_id}",
+            json={"lock_reason": "Khác"},
+        )
+        self.assertEqual(other_without_note.status_code, 400)
+        self.client.delete(f"/api/cards/{card_id}")
+
+    def test_locked_member_is_restricted_and_sees_reason(self):
+        self.login("nhanvien@gym.vn")
+        today = date.today()
+        created = self.client.post(
+            "/api/cards",
+            json={
+                "member_id": 1,
+                "package_id": 1,
+                "issued_at": today.isoformat(),
+                "expires_at": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        card_id = created.json["item"]["id"]
+        self.client.put(
+            f"/api/cards/{card_id}",
+            json={"lock_reason": "Gây mất trật tự"},
+        )
+
+        self.client.post("/api/logout", json={})
+        self.login("nguoitap@gym.vn")
+        session_user = self.client.get("/api/session").json["user"]
+        self.assertEqual(session_user["locked_cards"][0]["lock_reason"], "Gây mất trật tự")
+        self.assertEqual(self.client.get("/api/packages").status_code, 403)
+        self.assertEqual(self.client.post("/api/logout", json={}).status_code, 200)
+
+        self.login("nhanvien@gym.vn")
+        self.client.delete(f"/api/cards/{card_id}")
+
+    def test_locked_card_is_deleted_after_seven_days(self):
+        self.login("nhanvien@gym.vn")
+        today = date.today()
+        created = self.client.post(
+            "/api/cards",
+            json={
+                "member_id": 1,
+                "package_id": 1,
+                "issued_at": today.isoformat(),
+                "expires_at": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        card_id = created.json["item"]["id"]
+        self.client.put(
+            f"/api/cards/{card_id}",
+            json={"lock_reason": "Chưa thanh toán"},
+        )
+        connection = connect()
+        try:
+            expired_at = (datetime.now(timezone.utc) - timedelta(days=8)).isoformat(timespec="seconds")
+            connection.execute("UPDATE cards SET locked_at=? WHERE id=?", (expired_at, card_id))
+            connection.commit()
+        finally:
+            connection.close()
+
+        remaining_ids = [item["id"] for item in self.client.get("/api/cards").json["items"]]
+        self.assertNotIn(card_id, remaining_ids)
+
+    def test_staff_can_delete_cancelled_booking(self):
+        self.login("nhanvien@gym.vn")
+        booking_date = (date.today() + timedelta(days=10)).isoformat()
+        created = self.client.post(
+            "/api/bookings",
+            json={
+                "member_id": 1,
+                "trainer_id": 1,
+                "booking_date": booking_date,
+                "booking_time": "23:59",
+                "note": "Kiểm thử xóa lịch đã hủy",
+            },
+        )
+        self.assertEqual(created.status_code, 201)
+        booking_id = created.json["item"]["id"]
+        cancelled = self.client.put(
+            f"/api/bookings/{booking_id}",
+            json={"status": "Đã hủy"},
+        )
+        self.assertEqual(cancelled.status_code, 200)
+
+        deleted = self.client.delete(f"/api/bookings/{booking_id}")
+        self.assertEqual(deleted.status_code, 200)
+        self.assertNotIn(
+            booking_id,
+            [item["id"] for item in self.client.get("/api/bookings").json["items"]],
+        )
+

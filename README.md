@@ -1,1 +1,84 @@
-# SmartGym_AI_
+# GymMaster
+
+Ứng dụng quản lý phòng gym chạy trên máy local. Giao diện được phục vụ cùng REST API Python; dữ liệu lưu trong SQLite tại `server/gymmaster.sqlite3`.
+
+## Chạy ứng dụng trên Windows
+
+1. Cài Python 3.10 trở lên và bảo đảm lệnh `py` hoặc `python` có trong PATH.
+2. Chạy `run.bat` trong thư mục `GymMaster_App`.
+3. Mở `http://127.0.0.1:5000` trong trình duyệt. Giữ cửa sổ terminal đang chạy để ứng dụng hoạt động.
+
+Lần đầu chạy, script tạo môi trường `.venv`, cài các phụ thuộc trong `server/requirements.txt` và khởi tạo dữ liệu mẫu. Các lần sau có thể chạy lại `run.bat`; dữ liệu hiện có không bị ghi đè.
+Phiên đăng nhập được giữ ổn định qua các lần khởi động lại ứng dụng; sau lần cập nhật này, bạn cần đăng nhập lại một lần.
+
+## Tài khoản mẫu
+
+Mật khẩu của các tài khoản demo là `123456`.
+
+| Vai trò | Email |
+| --- | --- |
+| Hội viên | `nguoitap@gym.vn` |
+| Nhân viên | `nhanvien@gym.vn` |
+| Quản lý | `quanly@gym.vn` |
+
+Nhân viên mới được tạo với mật khẩu tạm `123456`; cần đăng nhập và đổi mật khẩu.
+
+## Cấu trúc
+
+- `Client/`: giao diện HTML/CSS/JavaScript.
+- `server/starter/app.py`: Flask REST API và phục vụ giao diện.
+- `server/starter/results/`: kết quả chạy kiểm thử.
+- `server/database/`: kết nối SQLite, tạo/cập nhật schema, dữ liệu mẫu và secret key; xem `server/database/README.md`.
+- `server/providers/`: provider cho các mô hình chạy local.
+- `server/tests/`: kiểm thử API được chia theo nhóm chức năng.
+- `server/requirements.txt`: phụ thuộc Python.
+
+API nằm dưới `/api`; ví dụ `GET /api/packages`, `POST /api/login`, `GET /api/cards`. Các API yêu cầu đăng nhập kiểm tra vai trò ở phía máy chủ.
+
+## Chạy kiểm thử
+
+Từ thư mục gốc dự án, chạy:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s server\tests -t server -p "test_*.py" -v
+```
+
+## EmbeddingGemma 2 local
+
+Provider trong `server/providers/` nạp mô hình Sentence Transformers từ `D:\Models\embeddinggemma-2` theo mặc định và không tải mô hình từ Internet. Có thể đặt đường dẫn khác bằng biến môi trường `GYMMASTER_EMBEDDING_MODEL_PATH`. Mặc định chạy trên CPU; có thể đặt `GYMMASTER_EMBEDDING_DEVICE=cuda` nếu môi trường PyTorch có GPU CUDA. Encoder hình ảnh và âm thanh được tắt vì ứng dụng chỉ tạo embedding văn bản.
+
+Sau khi đăng nhập bằng tài khoản quản lý, kiểm tra mô hình bằng:
+
+```powershell
+$session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/login -WebSession $session -ContentType 'application/json' -Body '{"email":"quanly@gym.vn","password":"123456"}' | Out-Null
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/assistant/model-check -WebSession $session
+```
+
+Người dùng đã đăng nhập có thể tạo embedding qua `POST /api/assistant/embeddings` với JSON `{"text":"Tôi muốn xem lịch tập","mode":"query"}`. Dùng `mode: "document"` và `title` tùy chọn để nhúng tài liệu. API trả về vector 768 chiều.
+
+Mô hình embedding chỉ biến văn bản thành vector; nó không tự sinh câu trả lời hay thực hiện tìm kiếm RAG. Các API trên kiểm tra kết nối và cung cấp embedding để dùng trong bước truy xuất tiếp theo.
+
+## Video bài tập
+
+Nhân viên hoặc quản lý có thể mở mục **Bài tập**, chọn **Sửa** (hoặc thêm bài tập) và nhập liên kết YouTube. Video sẽ được nhúng trực tiếp trên thẻ bài tập; liên kết `youtube.com/watch`, `youtu.be`, `youtube.com/shorts` và `youtube.com/embed` được hỗ trợ. Các bài tập hiện có chưa có liên kết nên sẽ hiện thông báo cho đến khi được cập nhật. Dữ liệu video được lưu trong SQLite và được bổ sung tự động khi ứng dụng khởi động, không làm mất dữ liệu hiện có. Nếu ứng dụng đang chạy khi cập nhật mã, hãy đóng ứng dụng và chạy lại `run.bat` để máy chủ nạp API và cấu trúc dữ liệu mới.
+
+## Phản hồi hội viên
+
+Nhân viên có thể chọn **Phản hồi & xử lý** để gửi lời cảm ơn và xác nhận khắc phục (nội dung mặc định có thể chỉnh sửa). Hội viên xem câu trả lời trong mục **Phản hồi của tôi**.
+
+## Khóa thẻ
+
+Nhân viên hoặc quản lý chọn lý do trước khi khóa thẻ. Hội viên bị khóa chỉ có thể xem lý do và đăng xuất; nếu không được mở khóa, thẻ sẽ tự động bị xóa sau 7 ngày. Theo quan hệ dữ liệu hiện tại, các giao dịch gắn với thẻ cũng bị xóa cùng thẻ.
+Khi tạo thẻ mới, hệ thống dùng lại mã số thẻ trống nhỏ nhất trước khi cấp mã mới.
+
+## Phạm vi thanh toán
+
+Thanh toán QR, thẻ, ví điện tử trên giao diện chỉ là mô phỏng để ghi nhận giao dịch cục bộ; không kết nối ngân hàng/cổng thanh toán và không thu thập thông tin thẻ thật. Thanh toán tiền mặt được ghi nhận ở trạng thái chờ nhân viên xác nhận.
+
+## Dữ liệu
+
+SQLite được tạo tự động ở `server/gymmaster.sqlite3`. Hãy sao lưu tệp này trước khi di chuyển hoặc thay đổi dữ liệu. Có thể đặt đường dẫn khác bằng biến môi trường `GYMMASTER_DB`.
+
+## Chạy chương trình
+thực hiện khởi chạy `run.bat`, khi đó môi trường ảo sẽ được thiết lập. Cổng API chạy chương trình là `http://127.0.0.1:5000`

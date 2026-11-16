@@ -1,0 +1,29 @@
+GymMaster starter app relocation - test run: 2026-11-16T12:50:14+07:00
+Command: python -m unittest discover -s server\tests -t server -p test_*.py -v
+
+test_application_serves_frontend_from_root (tests.test_access.AccessAndDashboardApiTests.test_application_serves_frontend_from_root) ... ok
+test_member_cannot_read_staff_member_list (tests.test_access.AccessAndDashboardApiTests.test_member_cannot_read_staff_member_list) ... ok
+test_seeded_account_can_login_and_read_packages (tests.test_access.AccessAndDashboardApiTests.test_seeded_account_can_login_and_read_packages) ... ok
+test_staff_dashboard_apis_load (tests.test_access.AccessAndDashboardApiTests.test_staff_dashboard_apis_load) ... ok
+test_embedding_endpoint_rejects_oversized_input (tests.test_assistant.AssistantApiTests.test_embedding_endpoint_rejects_oversized_input) ... ok
+test_embedding_endpoint_returns_query_vector (tests.test_assistant.AssistantApiTests.test_embedding_endpoint_returns_query_vector) ... ok
+test_embedding_model_check_is_manager_only (tests.test_assistant.AssistantApiTests.test_embedding_model_check_is_manager_only) ... ok
+test_manager_can_check_embedding_model (tests.test_assistant.AssistantApiTests.test_manager_can_check_embedding_model) ... ok
+test_locked_card_is_deleted_after_seven_days (tests.test_cards_bookings.CardsAndBookingsApiTests.test_locked_card_is_deleted_after_seven_days) ... ok
+test_locked_member_is_restricted_and_sees_reason (tests.test_cards_bookings.CardsAndBookingsApiTests.test_locked_member_is_restricted_and_sees_reason) ... ok
+test_staff_can_delete_cancelled_booking (tests.test_cards_bookings.CardsAndBookingsApiTests.test_staff_can_delete_cancelled_booking) ... ok
+test_staff_can_extend_lock_unlock_and_delete_card (tests.test_cards_bookings.CardsAndBookingsApiTests.test_staff_can_extend_lock_unlock_and_delete_card) ... ok
+test_staff_can_lock_card_without_reason_is_rejected (tests.test_cards_bookings.CardsAndBookingsApiTests.test_staff_can_lock_card_without_reason_is_rejected) ... ok
+test_staff_creation_and_member_checkout_reuse_missing_card_id (tests.test_cards_bookings.CardsAndBookingsApiTests.test_staff_creation_and_member_checkout_reuse_missing_card_id) ... ok
+test_exercise_rejects_non_youtube_video_url (tests.test_members_packages_exercises.MembersPackagesAndExercisesApiTests.test_exercise_rejects_non_youtube_video_url) ... ok
+test_manager_can_save_package_amenities (tests.test_members_packages_exercises.MembersPackagesAndExercisesApiTests.test_manager_can_save_package_amenities) ... ok
+test_staff_can_add_youtube_video_to_exercise (tests.test_members_packages_exercises.MembersPackagesAndExercisesApiTests.test_staff_can_add_youtube_video_to_exercise) ... ok
+test_staff_can_create_a_member (tests.test_members_packages_exercises.MembersPackagesAndExercisesApiTests.test_staff_can_create_a_member) ... ok
+test_feedback_response_is_visible_to_member (tests.test_payments_feedback.PaymentsAndFeedbackApiTests.test_feedback_response_is_visible_to_member) ... ok
+test_member_checkout_is_persisted_and_only_visible_to_owner (tests.test_payments_feedback.PaymentsAndFeedbackApiTests.test_member_checkout_is_persisted_and_only_visible_to_owner) ... ok
+test_secret_key_is_stable_across_initialization (tests.test_system.SystemApiTests.test_secret_key_is_stable_across_initialization) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 11.445s
+
+OK

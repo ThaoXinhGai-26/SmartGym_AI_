@@ -1,0 +1,3916 @@
+{
+  "schema_version": 1,
+  "notes": "Câu hỏi Gym được giới hạn theo vai trò. Câu hỏi từ PDF dùng role=any. Câu có căn cứ trỏ đến nguồn và trang; câu thiếu căn cứ yêu cầu hệ thống từ chối suy đoán.",
+  "items": [
+    {
+      "id": "gym-member-dev-01",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi xem các gói tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Gói tập để xem các gói.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-02",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Muốn biết giá và thời hạn của từng gói thì vào đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Gói tập; mỗi gói hiển thị giá và thời hạn.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-03",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn đăng ký hoặc gia hạn gói tập.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Gói tập và chọn đăng ký hoặc gia hạn.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-04",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Kiểm tra thẻ tập đang dùng ở chỗ nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ & thanh toán để xem thẻ của bạn.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-05",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi xem ngày hết hạn thẻ ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Ngày hết hạn được hiển thị trong mục Thẻ & thanh toán.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-06",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn xem lịch sử thanh toán và hóa đơn.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ & thanh toán để xem lịch sử thanh toán và hóa đơn.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-07",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Cho tôi xem những buổi tập đã đặt.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Lịch tập để xem các lịch của bạn.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-08",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn tạo một lịch tập mới.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Lịch tập rồi chọn Đặt lịch mới.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-09",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi tìm huấn luyện viên và lịch làm việc của họ ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Huấn luyện viên để xem thông tin và lịch của HLV.",
+        "route": "trainers"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/trainersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-10",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn hủy lịch đang chờ xác nhận.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Lịch tập và chọn Hủy ở lịch đang chờ xác nhận.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-11",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Gửi góp ý hoặc báo thiết bị hỏng ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Phản hồi rồi chọn Tạo phản hồi.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-12",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Xem câu trả lời cho phản hồi của tôi ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Phản hồi để xem trạng thái và nội dung trả lời.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-13",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Có danh sách bài tập trong ứng dụng không?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có. Mở mục Bài tập để xem danh sách bài tập.",
+        "route": "exercises"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-14",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn xem video hướng dẫn bài tập.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Bài tập; video hiện trên thẻ nếu đã được cập nhật.",
+        "route": "exercises"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-15",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi sửa thông tin cá nhân ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Tài khoản để cập nhật thông tin cá nhân.",
+        "route": "profile"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/profileView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-16",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Đổi mật khẩu tài khoản bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Tài khoản rồi chọn Đổi mật khẩu.",
+        "route": "profile"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/profileView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-17",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Thẻ bị khóa thì xem lý do ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở trang Tổng quan để xem thông báo khóa thẻ và lý do.",
+        "route": "home"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/render"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-18",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Điều kiện nào để đặt lịch tập được?",
+      "expected": {
+        "answerable": true,
+        "answer": "Hệ thống yêu cầu có thẻ chưa hết hạn và không bị khóa; mở Lịch tập để đặt.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        },
+        {
+          "source": "server/starter/app.py",
+          "section": "create_booking"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-19",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Khi tạo lịch tôi chọn ngày, giờ và HLV ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Lịch tập, chọn Đặt lịch mới rồi điền ngày, khung giờ và HLV.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-20",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn xem mô tả và ưu đãi của gói tập.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Gói tập để xem mô tả và tiện ích từng gói.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-01",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tìm danh sách hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Hội viên; có thể tìm theo tên, email hoặc số điện thoại.",
+        "route": "members"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/membersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-02",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi cần tạo hồ sơ hội viên mới.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Hội viên và chọn Thêm hội viên.",
+        "route": "members"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/membersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-03",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Sửa thông tin của một hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Hội viên rồi chọn Sửa tại hồ sơ cần cập nhật.",
+        "route": "members"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/membersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-04",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tạo thẻ tập mới cho khách ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ tập và chọn Tạo thẻ tập.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-05",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Gia hạn thẻ cho hội viên bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ tập và chọn Gia hạn ở thẻ tương ứng.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-06",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Khóa thẻ hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ tập và chọn Khóa; hệ thống yêu cầu chọn lý do.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-07",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi cần mở khóa thẻ đã khóa.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Thẻ tập và chọn Mở khóa ở thẻ đó.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-08",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "In hóa đơn thanh toán ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thanh toán và hóa đơn rồi chọn Hóa đơn tại giao dịch.",
+        "route": "payments"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-09",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Thanh toán tiền mặt đang chờ thì xác nhận ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thanh toán và hóa đơn rồi chọn Xác nhận thu tại giao dịch đang chờ.",
+        "route": "payments"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-10",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi muốn xem lịch sử giao dịch.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Thanh toán để xem các giao dịch.",
+        "route": "payments"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-11",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Xem toàn bộ lịch tập của hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Lịch tập để xem và quản lý lịch.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-12",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Đặt lịch tập giúp một hội viên bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Lịch tập, chọn Thêm lịch tập rồi chọn hội viên, HLV, ngày và giờ.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-13",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Xác nhận lịch đang chờ của hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Lịch tập và chọn Xác nhận tại lịch đang chờ.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-14",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Đánh dấu buổi tập đã hoàn thành ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Trong Lịch tập, chọn Hoàn thành ở lịch đã xác nhận.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-15",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tra cứu chuyên môn và lịch của HLV ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Huấn luyện viên để xem thông tin HLV.",
+        "route": "trainers"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/trainersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-16",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Xem các phản hồi chưa xử lý ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Phản hồi để xem trạng thái các báo cáo.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-17",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Gửi câu trả lời cho phản hồi của hội viên bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Trong Phản hồi, chọn Phản hồi & xử lý tại báo cáo tương ứng.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-18",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi cần sửa thông tin gói tập.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Gói tập để quản lý và sửa gói.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-19",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Thêm hoặc sửa bài tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Bài tập rồi chọn thêm hoặc sửa bài tập.",
+        "route": "exercises"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-dev-20",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tạo kế hoạch tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Kế hoạch tập rồi chọn Tạo kế hoạch.",
+        "route": "workouts"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/workoutView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-01",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Mở trang quản lý nhân sự ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Chọn mục Nhân sự để quản lý tài khoản nhân viên.",
+        "route": "staff"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/staffView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-02",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tạo tài khoản nhân viên hoặc quản lý mới thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Nhân sự rồi chọn Thêm nhân viên.",
+        "route": "staff"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/staffView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-03",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi đổi vai trò của một nhân sự ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Nhân sự, chọn Sửa hồ sơ và cập nhật vai trò.",
+        "route": "staff"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/staffView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-04",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Vô hiệu hóa tài khoản nhân viên bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Nhân sự và chọn Vô hiệu hóa tại tài khoản đó.",
+        "route": "staff"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/staffView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-05",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Kích hoạt lại tài khoản nhân sự ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Nhân sự và chọn Kích hoạt tại tài khoản bị khóa.",
+        "route": "staff"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/staffView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-06",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi muốn xem danh sách hội viên.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Hội viên để tra cứu và quản lý hồ sơ.",
+        "route": "members"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/membersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-07",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Quản lý các gói tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Gói tập để thêm, sửa hoặc xóa gói.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-08",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tạo thẻ cho hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ tập rồi chọn Tạo thẻ tập.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-09",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Khóa thẻ và ghi lý do ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Thẻ tập, chọn Khóa và chọn lý do khóa.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-10",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Kiểm tra giao dịch và hóa đơn ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thanh toán để quản lý giao dịch và hóa đơn.",
+        "route": "payments"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-11",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Xác nhận khoản thu đang chờ thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thanh toán và hóa đơn rồi chọn Xác nhận thu.",
+        "route": "payments"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-12",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Quản lý lịch tập của hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Lịch tập để xem và cập nhật lịch.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-13",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tạo lịch tập cho một hội viên bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Lịch tập, chọn Thêm lịch tập rồi nhập hội viên, HLV, ngày và giờ.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-14",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Quản lý hồ sơ và lịch HLV ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Huấn luyện viên để thêm, sửa hoặc quản lý HLV.",
+        "route": "trainers"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/trainersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-15",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi muốn thêm huấn luyện viên mới.",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Huấn luyện viên rồi chọn Thêm HLV.",
+        "route": "trainers"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/trainersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-16",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Xử lý phản hồi của hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Phản hồi rồi chọn Phản hồi & xử lý.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-17",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Xem doanh thu và tình trạng thẻ ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Báo cáo thống kê để xem doanh thu và tình trạng thẻ.",
+        "route": "reports"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/reportsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-18",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tạo hoặc chỉnh sửa bài tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Bài tập để quản lý nội dung bài tập.",
+        "route": "exercises"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-19",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tạo kế hoạch tập mới bằng cách nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Kế hoạch tập và chọn Tạo kế hoạch.",
+        "route": "workouts"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/workoutView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-dev-20",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Xem chỉ số tổng quan của phòng tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Tổng quan để xem các chỉ số và lịch tập hôm nay.",
+        "route": "home"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/render"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-dev-no-evidence-01",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi có thể đặt lịch xông hơi hoặc massage từ ứng dụng không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-member-dev-no-evidence-02",
+      "split": "dev",
+      "domain": "gym",
+      "role": "member",
+      "question": "Ứng dụng tự động hoàn tiền vào tài khoản ngân hàng của tôi được không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-staff-dev-no-evidence-01",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Hệ thống có nhận diện khuôn mặt để tự động cho hội viên vào cửa không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-staff-dev-no-evidence-02",
+      "split": "dev",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Có thể tự động gửi tin nhắn SMS nhắc lịch cho từng hội viên không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-manager-dev-no-evidence-01",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Báo cáo có dự báo doanh thu bằng AI cho quý tới không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-manager-dev-no-evidence-02",
+      "split": "dev",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Ứng dụng có đồng bộ dữ liệu hội viên với một phần mềm kế toán bên ngoài không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-member-test-01",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn xem phản hồi phòng tập đã gửi.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Phản hồi để xem trạng thái và câu trả lời.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-02",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Đặt một buổi với huấn luyện viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Vào Lịch tập và chọn Đặt lịch mới.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-03",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Xem thời hạn thẻ và gói đang dùng thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ & thanh toán để xem thông tin thẻ.",
+        "route": "cards"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-04",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi cần cập nhật số điện thoại tài khoản.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Tài khoản để sửa thông tin cá nhân.",
+        "route": "profile"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/profileView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-05",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tìm bài tập theo nhóm cơ ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Bài tập để xem thư viện bài tập.",
+        "route": "exercises"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-01",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi cần tìm một hội viên theo số điện thoại.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Hội viên và dùng ô tìm theo tên, email hoặc số điện thoại.",
+        "route": "members"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/membersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-02",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Lịch đang chờ có thể được xác nhận ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Lịch tập và chọn Xác nhận tại lịch đó.",
+        "route": "bookings"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-03",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Hội viên báo lỗi thiết bị, tôi phản hồi ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Phản hồi rồi chọn Phản hồi & xử lý.",
+        "route": "feedback"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/feedbackView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-04",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi muốn xem doanh thu và thẻ còn hạn.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Báo cáo thống kê để xem các chỉ số.",
+        "route": "reports"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/reportsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-05",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Ghi nhận khoản tiền mặt của hội viên ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thanh toán và hóa đơn để ghi nhận giao dịch.",
+        "route": "payments"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-01",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi muốn xem doanh thu đã thanh toán theo tháng.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Báo cáo thống kê để xem doanh thu theo tháng.",
+        "route": "reports"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/reportsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-02",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Sửa lịch làm việc của một HLV ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Huấn luyện viên và chọn Sửa tại HLV đó.",
+        "route": "trainers"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/trainersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-03",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi cần thêm gói tập mới.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Gói tập rồi chọn Thêm gói tập.",
+        "route": "packages"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-04",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Xem hội viên và thẻ của họ ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Hội viên để tra cứu hồ sơ và thẻ.",
+        "route": "members"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/membersView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-05",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Sửa nội dung một kế hoạch tập ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Kế hoạch tập để quản lý các kế hoạch.",
+        "route": "workouts"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/workoutView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-no-evidence-01",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Ứng dụng có giao đồ ăn kiêng đến nhà không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-member-test-no-evidence-02",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi có thể đặt trước phòng xông hơi từ ứng dụng không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-staff-test-no-evidence-01",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Có thể tải dữ liệu vân tay của hội viên lên hệ thống không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-staff-test-no-evidence-02",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Ứng dụng tự phân ca nhân viên theo dự báo lượng khách chứ?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-manager-test-no-evidence-01",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Có tích hợp camera để tự động phát hiện người tập sai tư thế không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-manager-test-no-evidence-02",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Có thể xuất báo cáo sang hệ thống thuế điện tử trực tiếp không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-guide-dev-001",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "MET là đơn vị dùng để biểu thị điều gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "MET biểu thị mức tiêu hao năng lượng tương đối của hoạt động thể lực.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-002",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang chia cường độ hoạt động thể lực thành những mức nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Ba mức: nhẹ, vừa và mạnh.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-003",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Khoảng MET nào được xếp vào hoạt động cường độ nhẹ?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 1,5 đến dưới 3 MET.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-004",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động cường độ vừa tương ứng với bao nhiêu MET?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 3 đến dưới 6 MET.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-005",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Đi bộ nhanh và chạy chậm được xếp vào mức vận động nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Đây là các ví dụ về hoạt động cường độ vừa.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-006",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Dấu hiệu nói chuyện khi tập cường độ vừa là gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có thể nói chuyện nhưng không thể hát trong lúc hoạt động.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-007",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động cường độ mạnh có dấu hiệu nói chuyện ra sao?",
+      "expected": {
+        "answerable": true,
+        "answer": "Người tập thường chỉ nói ngắt quãng hoặc vài từ rồi phải dừng để thở.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-008",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bao nhiêu phút hoạt động vừa mỗi tuần được xếp là đủ ở người trưởng thành?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 150 đến 300 phút mỗi tuần.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-009",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Mức hoạt động mạnh đủ mỗi tuần là bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 75 đến 150 phút hoạt động mạnh mỗi tuần.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-010",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang định nghĩa mức hoạt động thể lực cao của người trưởng thành thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 300 phút hoạt động vừa hoặc từ 150 phút hoạt động mạnh mỗi tuần trở lên.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-011",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Chạy bộ, đạp xe và bơi được xếp vào loại hoạt động nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Đó là các ví dụ về hoạt động hiếu khí.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-012",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động tăng cường cơ là gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Là hoạt động khiến cơ làm việc nhiều hơn mức bình thường.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-013",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Những nhóm cơ chính nào được nhắc đến trong hoạt động tăng cường cơ?",
+      "expected": {
+        "answerable": true,
+        "answer": "Các nhóm chính gồm chân, hông, lưng, ngực, bụng, vai và cánh tay.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-014",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nhảy dây có thể hỗ trợ tăng cường bộ phận nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Đây là một ví dụ về hoạt động tạo lực hỗ trợ xương.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-015",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Khởi động giúp cơ thể thay đổi thế nào trước hoạt động hiếu khí?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khởi động giúp nhịp tim và nhịp thở tăng dần khi bắt đầu vận động.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-016",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Mục đích của thư giãn sau khi tập là gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Giúp nhịp tim và nhịp thở giảm dần vào cuối hoạt động.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-017",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người 18–59 tuổi nên hoạt động thể lực thường xuyên ít nhất mấy ngày mỗi tuần?",
+      "expected": {
+        "answerable": true,
+        "answer": "Ít nhất 5 ngày mỗi tuần.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-018",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Khuyến cáo hoạt động vừa cho người 18–59 tuổi là bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 150 đến 300 phút mỗi tuần.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-019",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Khuyến cáo hoạt động mạnh cho người 18–59 tuổi là bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Từ 75 đến 150 phút mỗi tuần.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-020",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tần suất tối thiểu cho bài tăng cường cơ ở người 18–59 tuổi là bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Ít nhất 2 lần mỗi tuần, tác động đến các nhóm cơ chính.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-021",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang khuyên thay thời gian ngồi lâu bằng gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Thay bằng hoạt động thể lực ở bất kỳ cường độ nào.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-022",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Yoga và khiêu vũ được xếp vào ví dụ cường độ nào với người trưởng thành?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cẩm nang liệt kê chúng trong các hoạt động cường độ vừa.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-023",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Chạy bộ, nhảy dây và đạp xe nhanh được xếp vào mức nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Đây là các ví dụ hoạt động cường độ mạnh.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-024",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người tập thấy đau ngực hoặc khó thở nên làm gì theo hướng dẫn chung?",
+      "expected": {
+        "answerable": true,
+        "answer": "Dừng hoạt động, nghỉ ngơi và theo dõi; nếu triệu chứng nặng lên cần chú ý sức khỏe.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-025",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người từ 60 tuổi trở lên nên chọn mức cố gắng dựa trên điều gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nên điều chỉnh mức cố gắng theo khả năng thể lực của bản thân.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-026",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động thể lực có thể giúp người cao tuổi giảm nguy cơ nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cẩm nang nêu lợi ích giảm nguy cơ té ngã và chấn thương liên quan.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-027",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người mang thai nên chú ý gì về thời tiết khi vận động?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tránh hoạt động khi thời tiết quá nóng, nhất là khi độ ẩm cao.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-028",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang khuyên phụ nữ mang thai bổ sung nước vào thời điểm nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Uống nước trước, trong và sau hoạt động thể lực.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-029",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Sau sinh nên quay lại hoạt động thể lực như thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Quay lại dần dần; trường hợp sinh mổ nên tham khảo ý kiến bác sĩ.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-030",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người mắc bệnh mạn tính cần tham vấn ai để chọn hoạt động phù hợp?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nên tham khảo chuyên gia hoạt động thể lực hoặc chuyên gia y tế.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-031",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang khuyên người mắc bệnh mạn tính bắt đầu tập ra sao?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bắt đầu với lượng nhỏ rồi tăng dần tần suất, cường độ và thời lượng.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-032",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Vì sao người mắc bệnh mạn tính không nên tự áp dụng một kế hoạch giống nhau?",
+      "expected": {
+        "answerable": true,
+        "answer": "Loại hình và lượng vận động cần phù hợp nhu cầu, khả năng, biến chứng, thuốc và kế hoạch điều trị cá nhân.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-033",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bệnh tim mạch cần khởi động và thư giãn trong khoảng bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cẩm nang nêu thời gian nhẹ khoảng 6–10 phút.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-034",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người mắc bệnh tim mạch được khuyên tập cường độ nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Kết hợp hoạt động nhẹ với hoạt động vừa, tùy tình trạng sức khỏe.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-035",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Người mắc tiểu đường típ 2 nên khởi động và thư giãn bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cẩm nang nêu khoảng 5–10 phút ở cường độ nhẹ.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-036",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang nêu những ví dụ nào cho hoạt động hiếu khí ở người tiểu đường típ 2?",
+      "expected": {
+        "answerable": true,
+        "answer": "Đi bộ, đạp xe, bơi, khiêu vũ và thể dục nhịp điệu.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-037",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Vì sao một số người tiểu đường cần được bác sĩ tư vấn trước khi tập?",
+      "expected": {
+        "answerable": true,
+        "answer": "Một số biến chứng ở tim mạch, võng mạc, thần kinh hoặc thận có thể làm tình trạng nặng hơn.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-038",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động thể lực phù hợp có thể giúp người COPD cải thiện điều gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có thể cải thiện khả năng gắng sức, sức mạnh cơ và triệu chứng khó thở.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-039",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang đề xuất người khuyết tật tập theo nguyên tắc nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tập thường xuyên từ nhẹ đến mạnh tùy tình trạng sức khỏe, sở thích và tư vấn y tế.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 28
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-dev-040",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động đa thành phần ở người khuyết tật có thể tập trung vào điều gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cân bằng chức năng và rèn luyện sức mạnh để hỗ trợ vận động, phòng té ngã.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 28
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-001",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Trẻ từ 1 đến dưới 3 tuổi được khuyến cáo hoạt động tối thiểu bao lâu mỗi ngày?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tối thiểu 180 phút mỗi ngày, phân bố trong ngày.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-002",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Trẻ dưới 1 tuổi được khuyến cáo vận động tối thiểu bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tối thiểu 30 phút mỗi ngày qua nhiều lần hoạt động.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-003",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Người trưởng thành ít vận động cần thay đổi mục tiêu tập ra sao?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có thể bắt đầu ở cường độ vừa hoặc nhẹ tùy thể lực rồi tăng dần.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-004",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang khuyên tăng yếu tố nào trước khi tăng cường độ?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tăng thời lượng mỗi buổi và số ngày tập trước, sau đó mới tăng cường độ.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-005",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Mặt sân an toàn nên có những đặc điểm nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Sạch, không trơn, đủ sáng; bề mặt được bảo dưỡng và không có chướng ngại vật.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 31
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-006",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Tập ngoài trời buổi tối cần lưu ý gì để dễ được nhìn thấy?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mặc đồ phản quang và mang đèn khi đi bộ, chạy hoặc đạp xe.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 31
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-007",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Có thể kiểm tra chất lượng không khí ở đâu theo cẩm nang?",
+      "expected": {
+        "answerable": true,
+        "answer": "Theo dõi chỉ số AQI trên phương tiện thông tin hoặc ứng dụng VN AIR.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-008",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Vì sao cần bổ sung nước và điện giải khi vận động kéo dài, trời nóng?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cơ thể mất nước và chất điện giải qua mồ hôi, có thể gây mệt mỏi và rối loạn thân nhiệt.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-009",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Nhu cầu dinh dưỡng thay đổi thế nào khi tăng hoạt động thể lực?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nhu cầu năng lượng và dinh dưỡng tăng theo mức hoạt động.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-010",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Hoạt động an toàn hơn thường có đặc điểm gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cẩm nang nêu hoạt động cường độ vừa, ít va chạm hoặc tiếp xúc có chủ đích.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-001",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nghiên cứu về môn Thể hình tại HUIT nêu lợi ích nào ngoài cải thiện vóc dáng?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết nêu việc nâng cao sức khỏe hệ vận động và giải tỏa áp lực học tập.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 118
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-002",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Theo bài viết về môn Thể hình, chương trình học nên cân bằng những phần nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cân bằng giữa lý thuyết và thực hành.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 118
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-003",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Giảng viên sửa tư thế tập có ích gì theo bài viết?",
+      "expected": {
+        "answerable": true,
+        "answer": "Giúp hạn chế chấn thương và tác động đúng nhóm cơ mục tiêu.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 118
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-004",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết về Thể hình đề cập khó khăn dinh dưỡng nào ở sinh viên?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khó duy trì chế độ ăn đủ protein và cân bằng các chất dinh dưỡng đa lượng.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-005",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Theo bài viết, thiếu ngủ ảnh hưởng gì đến quá trình phát triển cơ?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết cho rằng thói quen thức khuya có thể cản trở quá trình phát triển cơ.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-006",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Mục tiêu cá nhân rõ ràng liên quan thế nào đến kết quả tập?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết ghi nhận sinh viên có mục tiêu rõ thường có kết quả kiểm tra cuối kỳ cao hơn.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-007",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tâm lý muốn có kết quả nhanh có thể dẫn đến vấn đề gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có thể khiến người tập quá tải hoặc bỏ cuộc giữa chừng.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-008",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết khuyên giảng viên dạy bóng chuyền hỗ trợ sinh viên tự tập ra sao?",
+      "expected": {
+        "answerable": true,
+        "answer": "Thiết kế bài tập về nhà có tính kiểm tra, đánh giá thường xuyên.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 97
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-009",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết về cầu lông nói môn này phù hợp với đối tượng tập luyện thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết mô tả cầu lông phù hợp với nhiều đối tượng tập luyện.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-010",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài nghiên cứu cầu lông nêu nguyên nhân nào khiến vận động viên thiếu nền tảng?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết nêu thiếu kế hoạch và hệ thống bài tập hợp lý, thời gian tập trung thường ngắn.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 98
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-011",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Một test trong nghiên cứu cầu lông kiểm tra lăng vợt nặng trong bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Một test ghi nhận số lần lăng vợt mô phỏng đập cầu trong 30 giây.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-012",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nghiên cứu cầu lông dùng bài test nào có tên 505?",
+      "expected": {
+        "answerable": true,
+        "answer": "Test 505 là một trong các test được đề xuất để đánh giá thể lực chuyên môn.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-013",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nghiên cứu dùng test nhảy dây trong bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có test nhảy dây đơn trong 2 phút.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-014",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Có bao nhiêu test đánh giá được liệt kê trong bảng nghiên cứu cầu lông?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bảng liệt kê 10 test đánh giá.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-015",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nghiên cứu chọn bao nhiêu bài tập trong tổng số 25 bài tập được xem xét?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nghiên cứu lựa chọn 19 trong 25 bài tập.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 100
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-016",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Khoảng điểm trung bình được báo cáo cho 19 bài tập cầu lông là bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khoảng trung bình từ 3,86 đến 4,36 trên thang 5 mức.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-017",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hệ số Cronbach's Alpha cho bộ 19 bài tập là bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết báo cáo Cronbach's Alpha bằng 0,967.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-018",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nhóm thực nghiệm cải thiện bao nhiêu chỉ tiêu sau chương trình tập?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cả 10 chỉ tiêu thể lực chuyên môn đều cải thiện có ý nghĩa thống kê theo báo cáo.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 102
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-019",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Chỉ tiêu nào tăng cao nhất trong nhóm thực nghiệm cầu lông?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nhảy dây đơn 2 phút có mức tăng được báo cáo cao nhất, 19,23%.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 102
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-020",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Chỉ tiêu nào có mức tăng thấp nhất trong nhóm thực nghiệm?",
+      "expected": {
+        "answerable": true,
+        "answer": "Ném cầu đi xa có mức tăng thấp nhất được báo cáo, 1,48%.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 102
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-021",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết về chấn thương nêu nguyên nhân thường gặp của căng cơ là gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết liên hệ căng cơ với khởi động chưa kỹ hoặc vận động đột ngột.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 124
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-022",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết nêu yếu tố nào có thể làm tăng nguy cơ chấn thương?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tập quá khả năng, phối hợp chưa thuần thục, phục hồi chưa đủ hoặc môi trường và dụng cụ không an toàn.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-023",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết về phòng tránh chấn thương khuyên chuẩn bị gì trước khi tập?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khởi động, kiểm tra sức khỏe, dùng trang phục phù hợp và kiểm tra sân bãi, dụng cụ.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-024",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Thời lượng khởi động được nêu trong bài viết phòng tránh chấn thương là bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khoảng 5–10 phút.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-025",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết khuyên người tập làm gì nếu xuất hiện đau bất thường?",
+      "expected": {
+        "answerable": true,
+        "answer": "Lắng nghe cơ thể và dừng tập khi có dấu hiệu đau bất thường.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-026",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Sau tập, bài viết khuyên làm gì để hỗ trợ hồi phục?",
+      "expected": {
+        "answerable": true,
+        "answer": "Thả lỏng, giãn cơ, bổ sung nước và dinh dưỡng, nghỉ ngơi hợp lý.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-027",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết khuyên tăng cường độ tập luyện lâu dài như thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tập thường xuyên và tăng dần cường độ.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-028",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Khi tập, vì sao cần tuân theo hướng dẫn của giáo viên hoặc HLV?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết nhấn mạnh hướng dẫn giúp tập đúng kỹ thuật và phòng tránh lỗi gây chấn thương.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 124
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-029",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Nghiên cứu cầu lông báo cáo bộ 10 test có Cronbach's Alpha bao nhiêu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bảng kiểm định báo cáo Cronbach's Alpha bằng 0,962 cho bộ 10 test.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-dev-030",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết về Thể hình coi yếu tố nào cùng với nỗ lực cá nhân là trụ cột kết quả?",
+      "expected": {
+        "answerable": true,
+        "answer": "Kết luận nêu hướng dẫn chuyên môn của giảng viên và điều kiện cơ sở vật chất.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-001",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bảng test cầu lông đánh giá di chuyển nhặt cầu ở bao nhiêu điểm?",
+      "expected": {
+        "answerable": true,
+        "answer": "Một test ghi thời gian di chuyển nhặt cầu tại 6 điểm.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-002",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài kiểm tra chạy nào được đưa vào bộ test cầu lông?",
+      "expected": {
+        "answerable": true,
+        "answer": "Chạy 5 × 30 mét là một trong các test.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-003",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Trong nhóm đối chứng, trước can thiệp các chỉ tiêu khác nhau có ý nghĩa thống kê không?",
+      "expected": {
+        "answerable": true,
+        "answer": "Báo cáo cho biết chưa có khác biệt có ý nghĩa thống kê trước thực nghiệm.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 101
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-004",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Nhóm đối chứng có kết quả nhịp tăng trưởng nào được nêu cho bài lăng vợt nặng?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết báo cáo mức tăng 3,50% cho test này ở nhóm đối chứng.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 102
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-005",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Nghiên cứu chọn test đánh giá dựa trên những nguồn ý kiến nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nghiên cứu thu thập tài liệu và tham vấn giảng viên, huấn luyện viên, chuyên gia liên quan.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-006",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Điểm trung bình của 10 test cầu lông nằm trong khoảng nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khoảng 4,00–4,58 trên thang đánh giá 5 mức.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-007",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Môi trường tập không an toàn có thể bao gồm những ví dụ nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bài viết nêu sàn trơn, sân không chuẩn hoặc dụng cụ hỏng.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-008",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Khi sơ cứu chấn thương, nguyên tắc đầu tiên được nhắc đến là gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Ngưng tập ngay, giữ bình tĩnh và không cố vận động tiếp.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-009",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết khuyên làm gì trong khi tập để giảm rủi ro?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tập đúng kỹ thuật và cường độ, uống đủ nước, nghỉ hợp lý và theo hướng dẫn.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-010",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Kết luận bài Thể hình nêu ba yếu tố chính nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nỗ lực cá nhân, hướng dẫn chuyên môn của giảng viên và điều kiện cơ sở vật chất.",
+        "route": null
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-no-evidence-dev-001",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có cho biết số điện thoại đường dây nóng y tế nào không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-002",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tôi nên mua thương hiệu whey protein nào theo hai tài liệu?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-003",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu quy định chính xác bao nhiêu gram protein cho từng người tập không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-004",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có xác định loại thực phẩm bổ sung nào giúp tăng cơ nhanh nhất không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-005",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hai PDF có nêu giá hội viên của một phòng gym cụ thể không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-006",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có đưa ra lịch làm việc của một huấn luyện viên cụ thể không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-007",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có thể xác định tôi có bệnh tim chỉ từ câu hỏi này không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-008",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có kê liều thuốc trước khi tập cho người đọc không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-009",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có thể xác định số calo tôi sẽ đốt trong buổi tập ngày mai không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-010",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có nêu mức tạ chính xác mỗi người nên nâng không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-011",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có quy định số lần lặp tối ưu cho mọi người muốn tăng cơ không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-012",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có nêu một thực đơn cá nhân theo cân nặng và chiều cao không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-013",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nêu số điện thoại của nhân viên y tế riêng cho người đọc không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-014",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có chẩn đoán nguyên nhân chóng mặt của riêng tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-015",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nêu địa chỉ bệnh viện gần phòng tập không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-016",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có cho biết tên bác sĩ trực tại phòng gym không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-017",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có đề xuất thuốc giảm đau cụ thể sau chấn thương không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-018",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hai PDF có nêu liều điện giải chính xác cho từng người không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-019",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có khẳng định mọi người đều phù hợp với HIIT không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-020",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có bảo đảm tập luyện sẽ chữa khỏi bệnh mạn tính không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-021",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có đưa ra một kế hoạch giảm cân cá nhân trong 30 ngày không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-022",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có so sánh giá các loại máy chạy bộ trên thị trường không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-023",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có cho biết giờ mở cửa của phòng GymMaster không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-024",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nêu số điện thoại của huấn luyện viên GymMaster không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-025",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có đưa ra lượng nước chính xác cần uống cho từng cân nặng không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-026",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có nói tôi có thể bỏ thuốc nếu tập thể dục đều không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-027",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có thể đặt lịch khám sức khỏe riêng cho tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-028",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hai PDF có xác định bài tập tốt nhất cho chấn thương cụ thể của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-029",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có đưa ra chẩn đoán cho tình trạng đau đầu sau tập không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-030",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có xác nhận một loại thực phẩm bổ sung an toàn với mọi người không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-031",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nêu lịch tập cá nhân hóa cho người đang mang thai cụ thể không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-032",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có khuyến nghị tôi tập nặng đến mức nào sau phẫu thuật không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-033",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nêu thời gian hồi phục chính xác cho vết rách cơ của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-034",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có cung cấp danh sách phòng cấp cứu đang mở gần tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-035",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nói loại giày và kích cỡ nào phù hợp riêng với tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-036",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có cho biết tôi có thể thi đấu khi đang bị sốt không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-037",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có tính được nhịp tim mục tiêu của tôi khi chưa biết tuổi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-038",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có nêu kế hoạch điều trị cho bệnh hen của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-039",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có đề xuất lượng calo chính xác cho chế độ ăn của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-040",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có xác định tôi cần nghỉ bao nhiêu ngày sau chấn thương không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-041",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có nêu giá thuê huấn luyện viên cá nhân ở HUIT không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-042",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có đưa ra cam kết mức tăng cơ cụ thể sau một tháng không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-043",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có cho biết người tập nào cần được cấp cứu từ xa không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-044",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có xác định ngưỡng an toàn cá nhân cho bệnh nền của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-045",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có nêu lượng caffeine nên dùng trước khi tập không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-046",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có xác định nguyên nhân mệt mỏi của riêng tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-047",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có hướng dẫn thay đổi thuốc điều trị để tập luyện không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-048",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Hai tài liệu có thể dự đoán kết quả kiểm tra thể lực của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-049",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có nêu lịch bảo trì thiết bị tại phòng GymMaster không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-dev-050",
+      "split": "dev",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có cho biết hôm nay phòng tập có đông khách không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-001",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Theo tài liệu, tôi cần dùng chính xác bao nhiêu miligam thuốc trước buổi tập?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-002",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có cung cấp số hotline cấp cứu tại GymMaster không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-003",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có thể kết luận đau ngực của tôi là do nguyên nhân gì không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-004",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có chỉ định loại thực phẩm bổ sung phù hợp với bệnh án của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-005",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Hai PDF có nêu lịch tập cá nhân sau phẫu thuật của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-006",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có cho biết giá vé tập hôm nay tại phòng tập không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-007",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có kê chính xác mức tạ dành riêng cho chiều cao của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-008",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có xác nhận tôi có thể ngừng thuốc khi bắt đầu tập không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-009",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có đề xuất bệnh viện cụ thể để tôi đến khám không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-010",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có dự đoán tôi sẽ giảm bao nhiêu cân trong tuần tới không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null
+      },
+      "evidence": []
+    }
+  ]
+}
