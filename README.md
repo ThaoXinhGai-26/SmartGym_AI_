@@ -29,7 +29,9 @@ Nhân viên mới được tạo với mật khẩu tạm `123456`; cần đăng
 - `server/starter/app.py`: Flask REST API và phục vụ giao diện.
 - `server/starter/results/`: kết quả chạy kiểm thử.
 - `server/database/`: kết nối SQLite, tạo/cập nhật schema, dữ liệu mẫu và secret key; xem `server/database/README.md`.
-- `server/providers/`: provider cho các mô hình chạy local.
+- `server/providers/`: provider embedding local EmbeddingGemma 2.
+- `server/assistant/`: truy xuất tài liệu, lập chỉ mục và provider sinh câu trả lời local Qwen.
+- `server/prompts/`: vai trò, chính sách và mẫu ngữ cảnh cho trợ lý AI.
 - `server/tests/`: kiểm thử API được chia theo nhóm chức năng.
 - `server/requirements.txt`: phụ thuộc Python.
 
@@ -57,7 +59,21 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/assistant/model-ch
 
 Người dùng đã đăng nhập có thể tạo embedding qua `POST /api/assistant/embeddings` với JSON `{"text":"Tôi muốn xem lịch tập","mode":"query"}`. Dùng `mode: "document"` và `title` tùy chọn để nhúng tài liệu. API trả về vector 768 chiều.
 
-Mô hình embedding chỉ biến văn bản thành vector; nó không tự sinh câu trả lời hay thực hiện tìm kiếm RAG. Các API trên kiểm tra kết nối và cung cấp embedding để dùng trong bước truy xuất tiếp theo.
+Mô hình embedding chỉ biến văn bản thành vector; riêng nó không tự sinh câu trả lời. API tạo embedding vẫn có thể dùng độc lập cho tác vụ truy xuất khác. Luồng chatbot RAG local được mô tả bên dưới.
+
+## Trợ lý AI local (RAG)
+
+Trợ lý dùng EmbeddingGemma 2 để tìm đoạn tài liệu liên quan và Qwen2.5-1.5B-Instruct để tạo câu trả lời. Model Qwen mặc định được đọc từ `D:\Models\Qwen2.5-1.5B-Instruct`; có thể đổi bằng `GYMMASTER_CHAT_MODEL_PATH`. Biến `GYMMASTER_CHAT_DEVICE` nhận `auto`, `cpu`, `cuda` hoặc thiết bị PyTorch tương ứng; mặc định tự chọn GPU CUDA nếu có, nếu không thì chạy CPU.
+
+Sau khi cài phụ thuộc bằng `run.bat`, lập chỉ mục tài liệu một lần (và chạy lại khi thay đổi tài liệu):
+
+```powershell
+Push-Location server
+..\.venv\Scripts\python.exe -m assistant.build_index
+Pop-Location
+```
+
+Lệnh trên chỉ nhúng `server/data/gymmaster_guide.md` và PDF nguồn; không đưa benchmark vào kho tri thức. Chỉ mục lưu cục bộ ở `server/assistant/assistant_index.sqlite3` và được bỏ qua bởi Git. Đăng nhập rồi mở nút **Hỏi AI** ở góc dưới giao diện. Các yêu cầu điều hướng phổ biến trong GymMaster được trả lời nhanh; câu hỏi kiến thức cần index và gọi Qwen. API chat chỉ cho tài khoản đã đăng nhập; route trả về được kiểm tra theo vai trò ở server. Qwen được nạp trễ khi có yêu cầu đầu tiên và chạy chậm hơn trên CPU.
 
 ## Video bài tập
 

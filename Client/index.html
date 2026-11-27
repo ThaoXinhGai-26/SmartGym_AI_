@@ -22,6 +22,14 @@
   </main>
   <div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><section id="modal-content" class="modal-card"></section></div>
   <div id="toast" class="toast"></div>
+  <button id="assistant-toggle" class="assistant-toggle" type="button" aria-label="Mở trợ lý GymMaster" hidden>✦ Hỏi AI</button>
+  <section id="assistant-panel" class="assistant-panel" aria-label="Trợ lý GymMaster" hidden>
+    <header class="assistant-header"><div><strong>Trợ lý GymMaster</strong><small>AI local · câu trả lời có căn cứ</small></div><button id="assistant-close" type="button" aria-label="Đóng">×</button></header>
+    <div id="assistant-log" class="assistant-log" aria-live="polite"><div class="assistant-message assistant-bot">Chào bạn! Mình có thể hướng dẫn các chức năng GymMaster hoặc trả lời kiến thức tập luyện từ tài liệu tham khảo.</div></div>
+    <div id="assistant-suggestions" class="assistant-suggestions" aria-label="Câu hỏi gợi ý"></div>
+    <form id="assistant-form" class="assistant-form"><textarea id="assistant-input" maxlength="2000" rows="2" placeholder="Nhập câu hỏi của bạn…" required></textarea><button id="assistant-send" class="button" type="submit">Gửi</button></form>
+    <p class="assistant-footnote">AI có thể trả lời sai. Thông tin sức khỏe không thay thế tư vấn chuyên môn.</p>
+  </section>
   <script src="/static/app.js"></script>
 </body>
 </html>

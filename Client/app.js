@@ -1,11 +1,38 @@
 const state = {
   user: null, view: "home", packages: [], members: [], cards: [], payments: [], trainers: [], publicStats: null,
-  bookings: [], feedback: [], exercises: [], workouts: [], staff: [], overview: null, query: ""
+  bookings: [], feedback: [], exercises: [], workouts: [], staff: [], overview: null, query: "",
+  assistantPending: false, assistantSuggestionRole: null, assistantHasSent: false
 };
 const roles = { member: "Hội viên", staff: "Nhân viên", manager: "Quản lý" };
 const amenities = ["Điểm cấp nước", "Phòng thay đồ", "Sự kiện đặc biệt", "Dịch vụ Wifi", "Lớp tập Cardio", "Quán cà phê / sảnh", "Huấn luyện viên cá nhân", "Lớp tập thể dục nhóm", "Đồ giải khát"];
 const muscleGroups = ["Lưng", "Tim mạch", "Ngực", "Cẳng tay", "Cẳng chân", "Cổ", "Vai", "Bắp tay", "Bụng"];
 const cardLockReasons = ["Vi phạm nội quy phòng tập", "Chưa thanh toán", "Gây mất trật tự", "Nguy cơ mất an toàn", "Khác"];
+const assistantSuggestions = {
+  member: [
+    "Tôi muốn đăng ký gói tập",
+    "Tôi muốn xem giá và thời hạn các gói",
+    "Tôi muốn đặt lịch với huấn luyện viên",
+    "Tôi xem ngày hết hạn thẻ ở đâu?",
+    "Tôi muốn xem video hướng dẫn bài tập",
+    "Tôi chưa biết nên tập gì"
+  ],
+  staff: [
+    "Tôi muốn tìm hội viên",
+    "Tôi cần tạo thẻ hội viên",
+    "Tôi muốn xác nhận thanh toán tiền mặt",
+    "Tôi muốn xử lý phản hồi của hội viên",
+    "Tôi muốn xem lịch tập hôm nay",
+    "Tôi muốn tạo kế hoạch tập"
+  ],
+  manager: [
+    "Tôi muốn quản lý nhân sự",
+    "Tôi muốn xem báo cáo doanh thu",
+    "Tôi muốn quản lý các gói tập",
+    "Tôi muốn xem lịch tập hôm nay",
+    "Tôi muốn thêm huấn luyện viên",
+    "Tôi muốn tạo kế hoạch tập"
+  ]
+};
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -193,7 +220,80 @@ function renderNav() {
   $("#account").innerHTML = state.user
     ? `<div class="account-name">${esc(state.user.name)}</div><div class="account-role">${roles[state.user.role]}</div>`
     : `<div class="account-name">Chưa đăng nhập</div><div class="account-role">Ứng dụng quản lý phòng gym</div>`;
+  const assistantAllowed = state.user && !(state.user.locked_cards && state.user.locked_cards.length);
+  $("#assistant-toggle").hidden = !assistantAllowed;
+  if (!assistantAllowed) $("#assistant-panel").hidden = true;
+  const suggestionRole = assistantAllowed ? state.user.role : null;
+  if (state.assistantSuggestionRole !== suggestionRole) {
+    state.assistantSuggestionRole = suggestionRole;
+    state.assistantHasSent = false;
+    $("#assistant-suggestions").innerHTML = suggestionRole
+      ? (assistantSuggestions[suggestionRole] || []).map(question =>
+        `<button type="button" class="assistant-suggestion" data-question="${esc(question)}">${esc(question)}</button>`
+      ).join("")
+      : "";
+    $("#assistant-suggestions").hidden = !suggestionRole || state.assistantHasSent;
+  }
 }
+
+function appendAssistantMessage(role, message, evidence = [], route = null) {
+  const log = $("#assistant-log");
+  const citations = evidence.length
+    ? `<div class="assistant-citations">Nguồn: ${evidence.map(item => `${esc(item.source)}${item.page ? `, trang ${esc(item.page)}` : ""}`).join(" · ")}</div>`
+    : "";
+  const action = route ? `<button class="button secondary small" type="button" onclick="go('${esc(route)});document.querySelector('#assistant-panel').hidden=true">Mở màn hình này</button>` : "";
+  log.insertAdjacentHTML("beforeend", `<div class="assistant-message ${role === "user" ? "assistant-user" : "assistant-bot"}">${esc(message)}${citations}${action}</div>`);
+  log.scrollTop = log.scrollHeight;
+}
+
+$("#assistant-toggle").addEventListener("click", () => {
+  $("#assistant-panel").hidden = false;
+  $("#assistant-input").focus();
+});
+$("#assistant-close").addEventListener("click", () => { $("#assistant-panel").hidden = true; });
+$("#assistant-suggestions").addEventListener("click", event => {
+  const suggestion = event.target.closest("[data-question]");
+  if (!suggestion) return;
+  $("#assistant-input").value = suggestion.dataset.question;
+  $("#assistant-form").requestSubmit();
+});
+$("#assistant-input").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    $("#assistant-form").requestSubmit();
+  }
+});
+$("#assistant-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (state.assistantPending) return;
+  const input = $("#assistant-input");
+  const message = input.value.trim();
+  if (!message) return;
+  state.assistantPending = true;
+  state.assistantHasSent = true;
+  $("#assistant-suggestions").hidden = true;
+  input.value = "";
+  $("#assistant-send").disabled = true;
+  appendAssistantMessage("user", message);
+  const pending = document.createElement("div");
+  pending.className = "assistant-message assistant-bot assistant-thinking";
+  pending.textContent = "Đang tìm căn cứ và tạo câu trả lời…";
+  $("#assistant-log").append(pending);
+  $("#assistant-log").scrollTop = $("#assistant-log").scrollHeight;
+  try {
+    const result = await api("/api/assistant/chat", {
+      method: "POST", body: JSON.stringify({ message })
+    });
+    appendAssistantMessage("assistant", result.reply, result.evidence || [], result.route);
+  } catch (error) {
+    appendAssistantMessage("assistant", error.message);
+  } finally {
+    pending.remove();
+    state.assistantPending = false;
+    $("#assistant-send").disabled = false;
+    input.focus();
+  }
+});
 
 function go(view) {
   state.view = view;

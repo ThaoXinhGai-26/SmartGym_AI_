@@ -14,6 +14,9 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from database import connect, get_or_create_secret_key, initialize
 from providers import EmbeddingProviderError, get_embedding_provider
+from assistant.chat import answer_question
+from assistant.generator import GenerationError
+from assistant.knowledge import KnowledgeIndexNotReady, index_status
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -272,6 +275,47 @@ def assistant_embeddings():
         dimension=len(vector),
         embedding=vector,
     )
+
+
+@app.get("/api/assistant/status")
+@login_required("manager")
+def assistant_status():
+    return jsonify(
+        index=index_status(),
+        embedding_model_path=os.environ.get(
+            "GYMMASTER_EMBEDDING_MODEL_PATH", r"D:\Models\embeddinggemma-2"
+        ),
+        chat_model_path=os.environ.get(
+            "GYMMASTER_CHAT_MODEL_PATH", r"D:\Models\Qwen2.5-1.5B-Instruct"
+        ),
+    )
+
+
+@app.post("/api/assistant/chat")
+@login_required("member", "staff", "manager")
+def assistant_chat():
+    data = body()
+    required(data, "message")
+    message = data["message"]
+    if not isinstance(message, str):
+        abort(400, description="Trường message phải là chuỗi.")
+    message = message.strip()
+    if not message:
+        abort(400, description="Hãy nhập câu hỏi.")
+    if len(message) > 2000:
+        abort(413, description="Câu hỏi vượt quá giới hạn 2000 ký tự.")
+    user = request.environ["gym_user"]
+    started = time.perf_counter()
+    app.logger.info("Bắt đầu xử lý câu hỏi AI (vai trò=%s).", user["role"])
+    try:
+        result = answer_question(message, user["role"])
+        app.logger.info("Hoàn tất câu hỏi AI sau %.1f giây.", time.perf_counter() - started)
+        return jsonify(result)
+    except KnowledgeIndexNotReady as error:
+        return jsonify(error=str(error), setup_required=True), 503
+    except (EmbeddingProviderError, GenerationError, RuntimeError, ValueError) as error:
+        app.logger.exception("Trợ lý GymMaster không thể trả lời.")
+        return jsonify(error=str(error)), 503
 
 
 @app.get("/api/public-stats")
@@ -1115,6 +1159,7 @@ def integrity_error(error):
 @app.errorhandler(404)
 @app.errorhandler(409)
 @app.errorhandler(415)
+@app.errorhandler(413)
 def http_error(error):
     return jsonify(error=error.description), error.code
 

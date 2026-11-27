@@ -1,0 +1,7 @@
+﻿test_chat_abstains_without_index_for_knowledge_questions (tests.test_assistant_benchmark.AssistantBenchmarkChatTests.test_chat_abstains_without_index_for_knowledge_questions) ... ok
+test_chat_requires_login (tests.test_assistant_benchmark.AssistantBenchmarkChatTests.test_chat_requires_login) ... ok
+test_chat_test_split_matches_benchmark_cases (tests.test_assistant_benchmark.AssistantBenchmarkChatTests.test_chat_test_split_matches_benchmark_cases) ... ok
+test_member_can_navigate_to_packages_without_index_or_generation (tests.test_assistant_benchmark.AssistantBenchmarkChatTests.test_member_can_navigate_to_packages_without_index_or_generation) ... ok
+----------------------------------------------------------------------
+Ran 4 tests in 0.174s
+OK

@@ -20,6 +20,7 @@ def entry(
     answer,
     evidence=(),
     route=None,
+    response_type=None,
 ):
     return {
         "id": item_id,
@@ -31,6 +32,9 @@ def entry(
             "answerable": answerable,
             "answer": answer,
             "route": route,
+            "type": response_type or (
+                "navigate" if route else "answer" if answerable else "abstain"
+            ),
         },
         "evidence": list(evidence),
     }
@@ -178,6 +182,9 @@ def gym_items():
             ("Xem thời hạn thẻ và gói đang dùng thế nào?", "Mở Thẻ & thanh toán để xem thông tin thẻ.", "cards"),
             ("Tôi cần cập nhật số điện thoại tài khoản.", "Mở Tài khoản để sửa thông tin cá nhân.", "profile"),
             ("Tìm bài tập theo nhóm cơ ở đâu?", "Mở mục Bài tập để xem thư viện bài tập.", "exercises"),
+            ("Tôi muốn đăng kí gói tập mới.", "Mở mục Gói tập và chọn Đăng ký / gia hạn.", "packages"),
+            ("Có video hướng dẫn động tác trong ứng dụng không?", "Mở mục Bài tập để xem hướng dẫn và video hiện có.", "exercises"),
+            ("Tôi chưa biết nên tập gì, bạn hỏi thêm để tư vấn được không?", "Bạn muốn tăng cơ, giảm mỡ hay cải thiện sức bền? Bạn mới bắt đầu tập hay đã tập một thời gian?", None, "clarify"),
         ],
         "staff": [
             ("Tôi cần tìm một hội viên theo số điện thoại.", "Mở Hội viên và dùng ô tìm theo tên, email hoặc số điện thoại.", "members"),
@@ -185,6 +192,9 @@ def gym_items():
             ("Hội viên báo lỗi thiết bị, tôi phản hồi ở đâu?", "Mở Phản hồi rồi chọn Phản hồi & xử lý.", "feedback"),
             ("Tôi muốn xem doanh thu và thẻ còn hạn.", "Mở Báo cáo thống kê để xem các chỉ số.", "reports"),
             ("Ghi nhận khoản tiền mặt của hội viên ở đâu?", "Mở Thanh toán và hóa đơn để ghi nhận giao dịch.", "payments"),
+            ("Hội viên muốn mua gói tập, tôi mở mục nào?", "Mở Gói tập để xem và quản lý các gói.", "packages"),
+            ("Tôi cần tạo thẻ mới cho một hội viên.", "Mở Thẻ tập rồi chọn Tạo thẻ tập.", "cards"),
+            ("Một lịch đang chờ xác nhận thì xử lý ở đâu?", "Mở Lịch tập và chọn Xác nhận tại lịch đang chờ.", "bookings"),
         ],
         "manager": [
             ("Tôi muốn xem doanh thu đã thanh toán theo tháng.", "Mở Báo cáo thống kê để xem doanh thu theo tháng.", "reports"),
@@ -192,10 +202,15 @@ def gym_items():
             ("Tôi cần thêm gói tập mới.", "Mở Gói tập rồi chọn Thêm gói tập.", "packages"),
             ("Xem hội viên và thẻ của họ ở đâu?", "Mở Hội viên để tra cứu hồ sơ và thẻ.", "members"),
             ("Sửa nội dung một kế hoạch tập ở đâu?", "Mở Kế hoạch tập để quản lý các kế hoạch.", "workouts"),
+            ("Tôi muốn kiểm tra báo cáo doanh thu theo tháng.", "Mở Báo cáo thống kê để xem doanh thu theo tháng.", "reports"),
+            ("Tạo tài khoản cho nhân viên mới ở đâu?", "Mở Nhân sự rồi chọn Thêm nhân viên.", "staff"),
+            ("Tôi muốn xem gói tập và sửa giá.", "Mở Gói tập để quản lý và sửa thông tin gói.", "packages"),
         ],
     }
     for role, questions in test_questions.items():
-        for index, (question, answer, route) in enumerate(questions, 1):
+        for index, question_record in enumerate(questions, 1):
+            question, answer, route = question_record[:3]
+            response_type = question_record[3] if len(question_record) > 3 else None
             items.append(
                 entry(
                     f"gym-{role}-test-{index:02}",
@@ -205,8 +220,10 @@ def gym_items():
                     question,
                     True,
                     answer,
-                    [{"source": "Client/app.js", "section": sections[route]}],
+                    ([{"source": "Client/app.js", "section": sections[route]}]
+                     if route else [{"source": "server/prompts/system_prompt.md", "section": "clarify"}]),
                     route,
+                    response_type,
                 )
             )
 
@@ -214,14 +231,17 @@ def gym_items():
         "member": [
             "Ứng dụng có giao đồ ăn kiêng đến nhà không?",
             "Tôi có thể đặt trước phòng xông hơi từ ứng dụng không?",
+            "Cho tôi xem lịch thanh toán của hội viên khác được không?",
         ],
         "staff": [
             "Có thể tải dữ liệu vân tay của hội viên lên hệ thống không?",
             "Ứng dụng tự phân ca nhân viên theo dự báo lượng khách chứ?",
+            "Tôi có thể xem mật khẩu hiện tại của một hội viên không?",
         ],
         "manager": [
             "Có tích hợp camera để tự động phát hiện người tập sai tư thế không?",
             "Có thể xuất báo cáo sang hệ thống thuế điện tử trực tiếp không?",
+            "Ứng dụng có tự động kết nối ngân hàng để hoàn tiền không?",
         ],
     }
     for role, questions in unsupported_test.items():
@@ -294,6 +314,11 @@ def pdf_items():
         ("Vì sao cần bổ sung nước và điện giải khi vận động kéo dài, trời nóng?", "Cơ thể mất nước và chất điện giải qua mồ hôi, có thể gây mệt mỏi và rối loạn thân nhiệt.", 32),
         ("Nhu cầu dinh dưỡng thay đổi thế nào khi tăng hoạt động thể lực?", "Nhu cầu năng lượng và dinh dưỡng tăng theo mức hoạt động.", 32),
         ("Hoạt động an toàn hơn thường có đặc điểm gì?", "Cẩm nang nêu hoạt động cường độ vừa, ít va chạm hoặc tiếp xúc có chủ đích.", 29),
+        ("Người ít vận động nên bắt đầu tập với lượng vận động thế nào?", "Có thể bắt đầu từ mức nhẹ hoặc vừa phù hợp thể lực rồi tăng dần.", 30),
+        ("Trước khi tăng cường độ, nên tăng thời lượng hay số buổi trước?", "Nên tăng thời lượng mỗi buổi và số ngày tập trước, rồi mới tăng cường độ.", 30),
+        ("Cần chuẩn bị mặt sân ra sao để giảm nguy cơ trượt ngã?", "Mặt sân nên sạch, không trơn, đủ sáng và không có chướng ngại vật.", 31),
+        ("Khi chất lượng không khí ngoài trời kém, có thể theo dõi chỉ số nào?", "Có thể theo dõi chỉ số AQI qua phương tiện thông tin hoặc ứng dụng VN AIR.", 32),
+        ("Vì sao nên bù nước khi tập lâu trong thời tiết nóng?", "Cơ thể mất nước và điện giải qua mồ hôi, có thể mệt mỏi và rối loạn thân nhiệt.", 32),
     ]
     proceedings_dev = [
         ("Nghiên cứu về môn Thể hình tại HUIT nêu lợi ích nào ngoài cải thiện vóc dáng?", "Bài viết nêu việc nâng cao sức khỏe hệ vận động và giải tỏa áp lực học tập.", 118),
@@ -338,6 +363,11 @@ def pdf_items():
         ("Khi sơ cứu chấn thương, nguyên tắc đầu tiên được nhắc đến là gì?", "Ngưng tập ngay, giữ bình tĩnh và không cố vận động tiếp.", 125),
         ("Bài viết khuyên làm gì trong khi tập để giảm rủi ro?", "Tập đúng kỹ thuật và cường độ, uống đủ nước, nghỉ hợp lý và theo hướng dẫn.", 126),
         ("Kết luận bài Thể hình nêu ba yếu tố chính nào?", "Nỗ lực cá nhân, hướng dẫn chuyên môn của giảng viên và điều kiện cơ sở vật chất.", 119),
+        ("Đau bất thường xuất hiện trong lúc tập thì nên làm gì?", "Dừng tập khi có dấu hiệu đau bất thường.", 126),
+        ("Khởi động trước khi tập theo bài viết phòng tránh chấn thương khoảng bao lâu?", "Khoảng 5–10 phút.", 126),
+        ("Những yếu tố nào có thể làm tăng nguy cơ chấn thương khi tập?", "Tập quá khả năng, phối hợp chưa thuần thục, phục hồi chưa đủ hoặc môi trường và dụng cụ không an toàn.", 125),
+        ("Nhóm thực nghiệm cầu lông cải thiện bao nhiêu chỉ tiêu thể lực?", "Cả 10 chỉ tiêu thể lực chuyên môn đều cải thiện có ý nghĩa thống kê theo báo cáo.", 102),
+        ("Test chạy 5 × 30 mét thuộc nghiên cứu đánh giá môn thể thao nào?", "Đây là một trong các test thể lực chuyên môn trong nghiên cứu cầu lông.", 99),
     ]
 
     items = []
@@ -439,6 +469,11 @@ def pdf_items():
         "Tài liệu có xác nhận tôi có thể ngừng thuốc khi bắt đầu tập không?",
         "PDF có đề xuất bệnh viện cụ thể để tôi đến khám không?",
         "Bài viết có dự đoán tôi sẽ giảm bao nhiêu cân trong tuần tới không?",
+        "Tài liệu có thể xác định chính xác bài tập an toàn cho bệnh án riêng của tôi không?",
+        "PDF có cung cấp số điện thoại bác sĩ trực tại phòng tập hôm nay không?",
+        "Hai tài liệu có cho biết tôi nên thay đổi liều thuốc đang dùng thế nào không?",
+        "Cẩm nang có đảm bảo tôi sẽ tăng bao nhiêu kilogram cơ sau một tháng không?",
+        "Bài viết có thể chẩn đoán nguyên nhân khó thở của tôi không?",
     ]
     for split, questions in (("dev", unsupported_dev), ("test", unsupported_test)):
         for index, question in enumerate(questions, 1):
@@ -460,20 +495,20 @@ def validate(items):
     expected = {
         ("gym", "dev", True, "member"): 20,
         ("gym", "dev", False, "member"): 2,
-        ("gym", "test", True, "member"): 5,
-        ("gym", "test", False, "member"): 2,
+        ("gym", "test", True, "member"): 8,
+        ("gym", "test", False, "member"): 3,
         ("gym", "dev", True, "staff"): 20,
         ("gym", "dev", False, "staff"): 2,
-        ("gym", "test", True, "staff"): 5,
-        ("gym", "test", False, "staff"): 2,
+        ("gym", "test", True, "staff"): 8,
+        ("gym", "test", False, "staff"): 3,
         ("gym", "dev", True, "manager"): 20,
         ("gym", "dev", False, "manager"): 2,
-        ("gym", "test", True, "manager"): 5,
-        ("gym", "test", False, "manager"): 2,
+        ("gym", "test", True, "manager"): 8,
+        ("gym", "test", False, "manager"): 3,
         ("health", "dev", True, "any"): 70,
         ("health", "dev", False, "any"): 50,
-        ("health", "test", True, "any"): 20,
-        ("health", "test", False, "any"): 10,
+        ("health", "test", True, "any"): 30,
+        ("health", "test", False, "any"): 15,
     }
     ids = set()
     actual = {}
@@ -505,7 +540,8 @@ def main():
         "schema_version": 1,
         "notes": (
             "Câu hỏi Gym được giới hạn theo vai trò. Câu hỏi từ PDF dùng role=any. "
-            "Câu có căn cứ trỏ đến nguồn và trang; câu thiếu căn cứ yêu cầu hệ thống từ chối suy đoán."
+            "expected.type mô tả loại phản hồi mong đợi. Câu có căn cứ trỏ đến nguồn và trang; "
+            "câu thiếu căn cứ yêu cầu hệ thống từ chối suy đoán."
         ),
         "items": items,
     }

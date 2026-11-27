@@ -21,6 +21,7 @@ class EmbeddingGemma2Provider(EmbeddingProvider):
         self.device = device or os.environ.get("GYMMASTER_EMBEDDING_DEVICE", "cpu")
         self._model: Any | None = None
         self._load_lock = threading.Lock()
+        self._encode_lock = threading.Lock()
 
     def _load_model(self):
         if self._model is not None:
@@ -79,7 +80,8 @@ class EmbeddingGemma2Provider(EmbeddingProvider):
         }
         if prompt_name is not None:
             options["prompt_name"] = prompt_name
-        vector = model.encode(text, **options).tolist()
+        with self._encode_lock:
+            vector = model.encode(text, **options).tolist()
         result = [float(value) for value in vector]
         if not result or not all(math.isfinite(value) for value in result):
             raise EmbeddingProviderError(
@@ -96,6 +98,34 @@ class EmbeddingGemma2Provider(EmbeddingProvider):
                 raise ValueError("Tiêu đề tài liệu không được để trống.")
             return self._encode(f"title: {title} | text: {text}")
         return self._encode(text, prompt_name="Document")
+
+    def embed_documents(self, documents: list[tuple[str, str]]) -> list[list[float]]:
+        """Batch-encode (title, text) pairs for building the local knowledge index."""
+        if not documents:
+            return []
+        inputs = []
+        for title, text in documents:
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError("Văn bản tài liệu không được để trống.")
+            if not isinstance(title, str) or not title.strip():
+                raise ValueError("Tiêu đề tài liệu không được để trống.")
+            inputs.append(f"title: {title} | text: {text}")
+        model = self._load_model()
+        with self._encode_lock:
+            vectors = model.encode(
+                inputs,
+                batch_size=8,
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            ).tolist()
+        result = [[float(value) for value in vector] for vector in vectors]
+        if len(result) != len(inputs) or any(
+            not vector or not all(math.isfinite(value) for value in vector)
+            for vector in result
+        ):
+            raise EmbeddingProviderError("Mô hình trả về embedding tài liệu không hợp lệ.")
+        return result
 
     def check(self) -> dict[str, Any]:
         query = self.embed_query("Kiểm tra kết nối mô hình GymMaster.")

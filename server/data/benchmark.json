@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Câu hỏi Gym được giới hạn theo vai trò. Câu hỏi từ PDF dùng role=any. Câu có căn cứ trỏ đến nguồn và trang; câu thiếu căn cứ yêu cầu hệ thống từ chối suy đoán.",
+  "notes": "Câu hỏi Gym được giới hạn theo vai trò. Câu hỏi từ PDF dùng role=any. expected.type mô tả loại phản hồi mong đợi. Câu có căn cứ trỏ đến nguồn và trang; câu thiếu căn cứ yêu cầu hệ thống từ chối suy đoán.",
   "items": [
     {
       "id": "gym-member-dev-01",
@@ -11,7 +11,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Gói tập để xem các gói.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -29,7 +30,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Gói tập; mỗi gói hiển thị giá và thời hạn.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -47,7 +49,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Gói tập và chọn đăng ký hoặc gia hạn.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -65,7 +68,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ & thanh toán để xem thẻ của bạn.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -83,7 +87,8 @@
       "expected": {
         "answerable": true,
         "answer": "Ngày hết hạn được hiển thị trong mục Thẻ & thanh toán.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -101,7 +106,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ & thanh toán để xem lịch sử thanh toán và hóa đơn.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -119,7 +125,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Lịch tập để xem các lịch của bạn.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -137,7 +144,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Lịch tập rồi chọn Đặt lịch mới.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -155,7 +163,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Huấn luyện viên để xem thông tin và lịch của HLV.",
-        "route": "trainers"
+        "route": "trainers",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -173,7 +182,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Lịch tập và chọn Hủy ở lịch đang chờ xác nhận.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -191,7 +201,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Phản hồi rồi chọn Tạo phản hồi.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -209,7 +220,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Phản hồi để xem trạng thái và nội dung trả lời.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -227,7 +239,8 @@
       "expected": {
         "answerable": true,
         "answer": "Có. Mở mục Bài tập để xem danh sách bài tập.",
-        "route": "exercises"
+        "route": "exercises",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -245,7 +258,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Bài tập; video hiện trên thẻ nếu đã được cập nhật.",
-        "route": "exercises"
+        "route": "exercises",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -263,7 +277,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Tài khoản để cập nhật thông tin cá nhân.",
-        "route": "profile"
+        "route": "profile",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -281,7 +296,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Tài khoản rồi chọn Đổi mật khẩu.",
-        "route": "profile"
+        "route": "profile",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -299,7 +315,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở trang Tổng quan để xem thông báo khóa thẻ và lý do.",
-        "route": "home"
+        "route": "home",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -317,7 +334,8 @@
       "expected": {
         "answerable": true,
         "answer": "Hệ thống yêu cầu có thẻ chưa hết hạn và không bị khóa; mở Lịch tập để đặt.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -339,7 +357,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Lịch tập, chọn Đặt lịch mới rồi điền ngày, khung giờ và HLV.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -357,7 +376,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Gói tập để xem mô tả và tiện ích từng gói.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -375,7 +395,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Hội viên; có thể tìm theo tên, email hoặc số điện thoại.",
-        "route": "members"
+        "route": "members",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -393,7 +414,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Hội viên và chọn Thêm hội viên.",
-        "route": "members"
+        "route": "members",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -411,7 +433,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Hội viên rồi chọn Sửa tại hồ sơ cần cập nhật.",
-        "route": "members"
+        "route": "members",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -429,7 +452,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ tập và chọn Tạo thẻ tập.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -447,7 +471,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ tập và chọn Gia hạn ở thẻ tương ứng.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -465,7 +490,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ tập và chọn Khóa; hệ thống yêu cầu chọn lý do.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -483,7 +509,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Thẻ tập và chọn Mở khóa ở thẻ đó.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -501,7 +528,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thanh toán và hóa đơn rồi chọn Hóa đơn tại giao dịch.",
-        "route": "payments"
+        "route": "payments",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -519,7 +547,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thanh toán và hóa đơn rồi chọn Xác nhận thu tại giao dịch đang chờ.",
-        "route": "payments"
+        "route": "payments",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -537,7 +566,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Thanh toán để xem các giao dịch.",
-        "route": "payments"
+        "route": "payments",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -555,7 +585,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Lịch tập để xem và quản lý lịch.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -573,7 +604,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Lịch tập, chọn Thêm lịch tập rồi chọn hội viên, HLV, ngày và giờ.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -591,7 +623,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Lịch tập và chọn Xác nhận tại lịch đang chờ.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -609,7 +642,8 @@
       "expected": {
         "answerable": true,
         "answer": "Trong Lịch tập, chọn Hoàn thành ở lịch đã xác nhận.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -627,7 +661,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Huấn luyện viên để xem thông tin HLV.",
-        "route": "trainers"
+        "route": "trainers",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -645,7 +680,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Phản hồi để xem trạng thái các báo cáo.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -663,7 +699,8 @@
       "expected": {
         "answerable": true,
         "answer": "Trong Phản hồi, chọn Phản hồi & xử lý tại báo cáo tương ứng.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -681,7 +718,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Gói tập để quản lý và sửa gói.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -699,7 +737,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Bài tập rồi chọn thêm hoặc sửa bài tập.",
-        "route": "exercises"
+        "route": "exercises",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -717,7 +756,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Kế hoạch tập rồi chọn Tạo kế hoạch.",
-        "route": "workouts"
+        "route": "workouts",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -735,7 +775,8 @@
       "expected": {
         "answerable": true,
         "answer": "Chọn mục Nhân sự để quản lý tài khoản nhân viên.",
-        "route": "staff"
+        "route": "staff",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -753,7 +794,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Nhân sự rồi chọn Thêm nhân viên.",
-        "route": "staff"
+        "route": "staff",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -771,7 +813,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Nhân sự, chọn Sửa hồ sơ và cập nhật vai trò.",
-        "route": "staff"
+        "route": "staff",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -789,7 +832,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Nhân sự và chọn Vô hiệu hóa tại tài khoản đó.",
-        "route": "staff"
+        "route": "staff",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -807,7 +851,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Nhân sự và chọn Kích hoạt tại tài khoản bị khóa.",
-        "route": "staff"
+        "route": "staff",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -825,7 +870,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Hội viên để tra cứu và quản lý hồ sơ.",
-        "route": "members"
+        "route": "members",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -843,7 +889,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Gói tập để thêm, sửa hoặc xóa gói.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -861,7 +908,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ tập rồi chọn Tạo thẻ tập.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -879,7 +927,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Thẻ tập, chọn Khóa và chọn lý do khóa.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -897,7 +946,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thanh toán để quản lý giao dịch và hóa đơn.",
-        "route": "payments"
+        "route": "payments",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -915,7 +965,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thanh toán và hóa đơn rồi chọn Xác nhận thu.",
-        "route": "payments"
+        "route": "payments",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -933,7 +984,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Lịch tập để xem và cập nhật lịch.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -951,7 +1003,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Lịch tập, chọn Thêm lịch tập rồi nhập hội viên, HLV, ngày và giờ.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -969,7 +1022,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Huấn luyện viên để thêm, sửa hoặc quản lý HLV.",
-        "route": "trainers"
+        "route": "trainers",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -987,7 +1041,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Huấn luyện viên rồi chọn Thêm HLV.",
-        "route": "trainers"
+        "route": "trainers",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1005,7 +1060,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Phản hồi rồi chọn Phản hồi & xử lý.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1023,7 +1079,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Báo cáo thống kê để xem doanh thu và tình trạng thẻ.",
-        "route": "reports"
+        "route": "reports",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1041,7 +1098,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Bài tập để quản lý nội dung bài tập.",
-        "route": "exercises"
+        "route": "exercises",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1059,7 +1117,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Kế hoạch tập và chọn Tạo kế hoạch.",
-        "route": "workouts"
+        "route": "workouts",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1077,7 +1136,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Tổng quan để xem các chỉ số và lịch tập hôm nay.",
-        "route": "home"
+        "route": "home",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1095,7 +1155,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1108,7 +1169,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1121,7 +1183,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1134,7 +1197,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1147,7 +1211,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1160,7 +1225,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1173,7 +1239,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Phản hồi để xem trạng thái và câu trả lời.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1191,7 +1258,8 @@
       "expected": {
         "answerable": true,
         "answer": "Vào Lịch tập và chọn Đặt lịch mới.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1209,7 +1277,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thẻ & thanh toán để xem thông tin thẻ.",
-        "route": "cards"
+        "route": "cards",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1227,7 +1296,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Tài khoản để sửa thông tin cá nhân.",
-        "route": "profile"
+        "route": "profile",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1245,12 +1315,70 @@
       "expected": {
         "answerable": true,
         "answer": "Mở mục Bài tập để xem thư viện bài tập.",
-        "route": "exercises"
+        "route": "exercises",
+        "type": "navigate"
       },
       "evidence": [
         {
           "source": "Client/app.js",
           "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-06",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi muốn đăng kí gói tập mới.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Gói tập và chọn Đăng ký / gia hạn.",
+        "route": "packages",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-07",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Có video hướng dẫn động tác trong ứng dụng không?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở mục Bài tập để xem hướng dẫn và video hiện có.",
+        "route": "exercises",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/exercisesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-member-test-08",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Tôi chưa biết nên tập gì, bạn hỏi thêm để tư vấn được không?",
+      "expected": {
+        "answerable": true,
+        "answer": "Bạn muốn tăng cơ, giảm mỡ hay cải thiện sức bền? Bạn mới bắt đầu tập hay đã tập một thời gian?",
+        "route": null,
+        "type": "clarify"
+      },
+      "evidence": [
+        {
+          "source": "server/prompts/system_prompt.md",
+          "section": "clarify"
         }
       ]
     },
@@ -1263,7 +1391,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Hội viên và dùng ô tìm theo tên, email hoặc số điện thoại.",
-        "route": "members"
+        "route": "members",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1281,7 +1410,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Lịch tập và chọn Xác nhận tại lịch đó.",
-        "route": "bookings"
+        "route": "bookings",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1299,7 +1429,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Phản hồi rồi chọn Phản hồi & xử lý.",
-        "route": "feedback"
+        "route": "feedback",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1317,7 +1448,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Báo cáo thống kê để xem các chỉ số.",
-        "route": "reports"
+        "route": "reports",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1335,12 +1467,70 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Thanh toán và hóa đơn để ghi nhận giao dịch.",
-        "route": "payments"
+        "route": "payments",
+        "type": "navigate"
       },
       "evidence": [
         {
           "source": "Client/app.js",
           "section": "navItems/paymentsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-06",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Hội viên muốn mua gói tập, tôi mở mục nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Gói tập để xem và quản lý các gói.",
+        "route": "packages",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-07",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi cần tạo thẻ mới cho một hội viên.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Thẻ tập rồi chọn Tạo thẻ tập.",
+        "route": "cards",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/cardsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-staff-test-08",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Một lịch đang chờ xác nhận thì xử lý ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Lịch tập và chọn Xác nhận tại lịch đang chờ.",
+        "route": "bookings",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/bookingsView/bookingForm"
         }
       ]
     },
@@ -1353,7 +1543,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Báo cáo thống kê để xem doanh thu theo tháng.",
-        "route": "reports"
+        "route": "reports",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1371,7 +1562,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Huấn luyện viên và chọn Sửa tại HLV đó.",
-        "route": "trainers"
+        "route": "trainers",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1389,7 +1581,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Gói tập rồi chọn Thêm gói tập.",
-        "route": "packages"
+        "route": "packages",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1407,7 +1600,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Hội viên để tra cứu hồ sơ và thẻ.",
-        "route": "members"
+        "route": "members",
+        "type": "navigate"
       },
       "evidence": [
         {
@@ -1425,12 +1619,70 @@
       "expected": {
         "answerable": true,
         "answer": "Mở Kế hoạch tập để quản lý các kế hoạch.",
-        "route": "workouts"
+        "route": "workouts",
+        "type": "navigate"
       },
       "evidence": [
         {
           "source": "Client/app.js",
           "section": "navItems/workoutView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-06",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi muốn kiểm tra báo cáo doanh thu theo tháng.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Báo cáo thống kê để xem doanh thu theo tháng.",
+        "route": "reports",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/reportsView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-07",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tạo tài khoản cho nhân viên mới ở đâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Nhân sự rồi chọn Thêm nhân viên.",
+        "route": "staff",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/staffView"
+        }
+      ]
+    },
+    {
+      "id": "gym-manager-test-08",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Tôi muốn xem gói tập và sửa giá.",
+      "expected": {
+        "answerable": true,
+        "answer": "Mở Gói tập để quản lý và sửa thông tin gói.",
+        "route": "packages",
+        "type": "navigate"
+      },
+      "evidence": [
+        {
+          "source": "Client/app.js",
+          "section": "navItems/packagesView"
         }
       ]
     },
@@ -1443,7 +1695,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1456,7 +1709,22 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-member-test-no-evidence-03",
+      "split": "test",
+      "domain": "gym",
+      "role": "member",
+      "question": "Cho tôi xem lịch thanh toán của hội viên khác được không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1469,7 +1737,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1482,7 +1751,22 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-staff-test-no-evidence-03",
+      "split": "test",
+      "domain": "gym",
+      "role": "staff",
+      "question": "Tôi có thể xem mật khẩu hiện tại của một hội viên không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1495,7 +1779,8 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1508,7 +1793,22 @@
       "expected": {
         "answerable": false,
         "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
-        "route": null
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "gym-manager-test-no-evidence-03",
+      "split": "test",
+      "domain": "gym",
+      "role": "manager",
+      "question": "Ứng dụng có tự động kết nối ngân hàng để hoàn tiền không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Tính năng này chưa có căn cứ trong thông tin GymMaster hiện có.",
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -1521,7 +1821,8 @@
       "expected": {
         "answerable": true,
         "answer": "MET biểu thị mức tiêu hao năng lượng tương đối của hoạt động thể lực.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1539,7 +1840,8 @@
       "expected": {
         "answerable": true,
         "answer": "Ba mức: nhẹ, vừa và mạnh.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1557,7 +1859,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 1,5 đến dưới 3 MET.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1575,7 +1878,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 3 đến dưới 6 MET.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1593,7 +1897,8 @@
       "expected": {
         "answerable": true,
         "answer": "Đây là các ví dụ về hoạt động cường độ vừa.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1611,7 +1916,8 @@
       "expected": {
         "answerable": true,
         "answer": "Có thể nói chuyện nhưng không thể hát trong lúc hoạt động.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1629,7 +1935,8 @@
       "expected": {
         "answerable": true,
         "answer": "Người tập thường chỉ nói ngắt quãng hoặc vài từ rồi phải dừng để thở.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1647,7 +1954,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 150 đến 300 phút mỗi tuần.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1665,7 +1973,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 75 đến 150 phút hoạt động mạnh mỗi tuần.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1683,7 +1992,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 300 phút hoạt động vừa hoặc từ 150 phút hoạt động mạnh mỗi tuần trở lên.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1701,7 +2011,8 @@
       "expected": {
         "answerable": true,
         "answer": "Đó là các ví dụ về hoạt động hiếu khí.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1719,7 +2030,8 @@
       "expected": {
         "answerable": true,
         "answer": "Là hoạt động khiến cơ làm việc nhiều hơn mức bình thường.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1737,7 +2049,8 @@
       "expected": {
         "answerable": true,
         "answer": "Các nhóm chính gồm chân, hông, lưng, ngực, bụng, vai và cánh tay.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1755,7 +2068,8 @@
       "expected": {
         "answerable": true,
         "answer": "Đây là một ví dụ về hoạt động tạo lực hỗ trợ xương.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1773,7 +2087,8 @@
       "expected": {
         "answerable": true,
         "answer": "Khởi động giúp nhịp tim và nhịp thở tăng dần khi bắt đầu vận động.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1791,7 +2106,8 @@
       "expected": {
         "answerable": true,
         "answer": "Giúp nhịp tim và nhịp thở giảm dần vào cuối hoạt động.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1809,7 +2125,8 @@
       "expected": {
         "answerable": true,
         "answer": "Ít nhất 5 ngày mỗi tuần.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1827,7 +2144,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 150 đến 300 phút mỗi tuần.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1845,7 +2163,8 @@
       "expected": {
         "answerable": true,
         "answer": "Từ 75 đến 150 phút mỗi tuần.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1863,7 +2182,8 @@
       "expected": {
         "answerable": true,
         "answer": "Ít nhất 2 lần mỗi tuần, tác động đến các nhóm cơ chính.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1881,7 +2201,8 @@
       "expected": {
         "answerable": true,
         "answer": "Thay bằng hoạt động thể lực ở bất kỳ cường độ nào.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1899,7 +2220,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cẩm nang liệt kê chúng trong các hoạt động cường độ vừa.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1917,7 +2239,8 @@
       "expected": {
         "answerable": true,
         "answer": "Đây là các ví dụ hoạt động cường độ mạnh.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1935,7 +2258,8 @@
       "expected": {
         "answerable": true,
         "answer": "Dừng hoạt động, nghỉ ngơi và theo dõi; nếu triệu chứng nặng lên cần chú ý sức khỏe.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1953,7 +2277,8 @@
       "expected": {
         "answerable": true,
         "answer": "Nên điều chỉnh mức cố gắng theo khả năng thể lực của bản thân.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1971,7 +2296,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cẩm nang nêu lợi ích giảm nguy cơ té ngã và chấn thương liên quan.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -1989,7 +2315,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tránh hoạt động khi thời tiết quá nóng, nhất là khi độ ẩm cao.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2007,7 +2334,8 @@
       "expected": {
         "answerable": true,
         "answer": "Uống nước trước, trong và sau hoạt động thể lực.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2025,7 +2353,8 @@
       "expected": {
         "answerable": true,
         "answer": "Quay lại dần dần; trường hợp sinh mổ nên tham khảo ý kiến bác sĩ.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2043,7 +2372,8 @@
       "expected": {
         "answerable": true,
         "answer": "Nên tham khảo chuyên gia hoạt động thể lực hoặc chuyên gia y tế.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2061,7 +2391,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bắt đầu với lượng nhỏ rồi tăng dần tần suất, cường độ và thời lượng.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2079,7 +2410,8 @@
       "expected": {
         "answerable": true,
         "answer": "Loại hình và lượng vận động cần phù hợp nhu cầu, khả năng, biến chứng, thuốc và kế hoạch điều trị cá nhân.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2097,7 +2429,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cẩm nang nêu thời gian nhẹ khoảng 6–10 phút.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2115,7 +2448,8 @@
       "expected": {
         "answerable": true,
         "answer": "Kết hợp hoạt động nhẹ với hoạt động vừa, tùy tình trạng sức khỏe.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2133,7 +2467,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cẩm nang nêu khoảng 5–10 phút ở cường độ nhẹ.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2151,7 +2486,8 @@
       "expected": {
         "answerable": true,
         "answer": "Đi bộ, đạp xe, bơi, khiêu vũ và thể dục nhịp điệu.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2169,7 +2505,8 @@
       "expected": {
         "answerable": true,
         "answer": "Một số biến chứng ở tim mạch, võng mạc, thần kinh hoặc thận có thể làm tình trạng nặng hơn.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2187,7 +2524,8 @@
       "expected": {
         "answerable": true,
         "answer": "Có thể cải thiện khả năng gắng sức, sức mạnh cơ và triệu chứng khó thở.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2205,7 +2543,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tập thường xuyên từ nhẹ đến mạnh tùy tình trạng sức khỏe, sở thích và tư vấn y tế.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2223,7 +2562,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cân bằng chức năng và rèn luyện sức mạnh để hỗ trợ vận động, phòng té ngã.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2241,7 +2581,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tối thiểu 180 phút mỗi ngày, phân bố trong ngày.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2259,7 +2600,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tối thiểu 30 phút mỗi ngày qua nhiều lần hoạt động.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2277,7 +2619,8 @@
       "expected": {
         "answerable": true,
         "answer": "Có thể bắt đầu ở cường độ vừa hoặc nhẹ tùy thể lực rồi tăng dần.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2295,7 +2638,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tăng thời lượng mỗi buổi và số ngày tập trước, sau đó mới tăng cường độ.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2313,7 +2657,8 @@
       "expected": {
         "answerable": true,
         "answer": "Sạch, không trơn, đủ sáng; bề mặt được bảo dưỡng và không có chướng ngại vật.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2331,7 +2676,8 @@
       "expected": {
         "answerable": true,
         "answer": "Mặc đồ phản quang và mang đèn khi đi bộ, chạy hoặc đạp xe.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2349,7 +2695,8 @@
       "expected": {
         "answerable": true,
         "answer": "Theo dõi chỉ số AQI trên phương tiện thông tin hoặc ứng dụng VN AIR.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2367,7 +2714,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cơ thể mất nước và chất điện giải qua mồ hôi, có thể gây mệt mỏi và rối loạn thân nhiệt.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2385,7 +2733,8 @@
       "expected": {
         "answerable": true,
         "answer": "Nhu cầu năng lượng và dinh dưỡng tăng theo mức hoạt động.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2403,12 +2752,108 @@
       "expected": {
         "answerable": true,
         "answer": "Cẩm nang nêu hoạt động cường độ vừa, ít va chạm hoặc tiếp xúc có chủ đích.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
           "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
           "page": 29
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-011",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Người ít vận động nên bắt đầu tập với lượng vận động thế nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có thể bắt đầu từ mức nhẹ hoặc vừa phù hợp thể lực rồi tăng dần.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-012",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Trước khi tăng cường độ, nên tăng thời lượng hay số buổi trước?",
+      "expected": {
+        "answerable": true,
+        "answer": "Nên tăng thời lượng mỗi buổi và số ngày tập trước, rồi mới tăng cường độ.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-013",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Cần chuẩn bị mặt sân ra sao để giảm nguy cơ trượt ngã?",
+      "expected": {
+        "answerable": true,
+        "answer": "Mặt sân nên sạch, không trơn, đủ sáng và không có chướng ngại vật.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 31
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-014",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Khi chất lượng không khí ngoài trời kém, có thể theo dõi chỉ số nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Có thể theo dõi chỉ số AQI qua phương tiện thông tin hoặc ứng dụng VN AIR.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "id": "docs-guide-test-015",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Vì sao nên bù nước khi tập lâu trong thời tiết nóng?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cơ thể mất nước và điện giải qua mồ hôi, có thể mệt mỏi và rối loạn thân nhiệt.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "byt-103-cam-nang-huong-dan-hoat-dong-nang-cao-suc-khoe_161020268.pdf",
+          "page": 32
         }
       ]
     },
@@ -2421,7 +2866,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết nêu việc nâng cao sức khỏe hệ vận động và giải tỏa áp lực học tập.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2439,7 +2885,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cân bằng giữa lý thuyết và thực hành.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2457,7 +2904,8 @@
       "expected": {
         "answerable": true,
         "answer": "Giúp hạn chế chấn thương và tác động đúng nhóm cơ mục tiêu.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2475,7 +2923,8 @@
       "expected": {
         "answerable": true,
         "answer": "Khó duy trì chế độ ăn đủ protein và cân bằng các chất dinh dưỡng đa lượng.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2493,7 +2942,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết cho rằng thói quen thức khuya có thể cản trở quá trình phát triển cơ.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2511,7 +2961,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết ghi nhận sinh viên có mục tiêu rõ thường có kết quả kiểm tra cuối kỳ cao hơn.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2529,7 +2980,8 @@
       "expected": {
         "answerable": true,
         "answer": "Có thể khiến người tập quá tải hoặc bỏ cuộc giữa chừng.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2547,7 +2999,8 @@
       "expected": {
         "answerable": true,
         "answer": "Thiết kế bài tập về nhà có tính kiểm tra, đánh giá thường xuyên.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2565,7 +3018,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết mô tả cầu lông phù hợp với nhiều đối tượng tập luyện.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2583,7 +3037,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết nêu thiếu kế hoạch và hệ thống bài tập hợp lý, thời gian tập trung thường ngắn.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2601,7 +3056,8 @@
       "expected": {
         "answerable": true,
         "answer": "Một test ghi nhận số lần lăng vợt mô phỏng đập cầu trong 30 giây.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2619,7 +3075,8 @@
       "expected": {
         "answerable": true,
         "answer": "Test 505 là một trong các test được đề xuất để đánh giá thể lực chuyên môn.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2637,7 +3094,8 @@
       "expected": {
         "answerable": true,
         "answer": "Có test nhảy dây đơn trong 2 phút.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2655,7 +3113,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bảng liệt kê 10 test đánh giá.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2673,7 +3132,8 @@
       "expected": {
         "answerable": true,
         "answer": "Nghiên cứu lựa chọn 19 trong 25 bài tập.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2691,7 +3151,8 @@
       "expected": {
         "answerable": true,
         "answer": "Khoảng trung bình từ 3,86 đến 4,36 trên thang 5 mức.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2709,7 +3170,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết báo cáo Cronbach's Alpha bằng 0,967.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2727,7 +3189,8 @@
       "expected": {
         "answerable": true,
         "answer": "Cả 10 chỉ tiêu thể lực chuyên môn đều cải thiện có ý nghĩa thống kê theo báo cáo.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2745,7 +3208,8 @@
       "expected": {
         "answerable": true,
         "answer": "Nhảy dây đơn 2 phút có mức tăng được báo cáo cao nhất, 19,23%.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2763,7 +3227,8 @@
       "expected": {
         "answerable": true,
         "answer": "Ném cầu đi xa có mức tăng thấp nhất được báo cáo, 1,48%.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2781,7 +3246,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết liên hệ căng cơ với khởi động chưa kỹ hoặc vận động đột ngột.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2799,7 +3265,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tập quá khả năng, phối hợp chưa thuần thục, phục hồi chưa đủ hoặc môi trường và dụng cụ không an toàn.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2817,7 +3284,8 @@
       "expected": {
         "answerable": true,
         "answer": "Khởi động, kiểm tra sức khỏe, dùng trang phục phù hợp và kiểm tra sân bãi, dụng cụ.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2835,7 +3303,8 @@
       "expected": {
         "answerable": true,
         "answer": "Khoảng 5–10 phút.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2853,7 +3322,8 @@
       "expected": {
         "answerable": true,
         "answer": "Lắng nghe cơ thể và dừng tập khi có dấu hiệu đau bất thường.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2871,7 +3341,8 @@
       "expected": {
         "answerable": true,
         "answer": "Thả lỏng, giãn cơ, bổ sung nước và dinh dưỡng, nghỉ ngơi hợp lý.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2889,7 +3360,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tập thường xuyên và tăng dần cường độ.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2907,7 +3379,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết nhấn mạnh hướng dẫn giúp tập đúng kỹ thuật và phòng tránh lỗi gây chấn thương.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2925,7 +3398,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bảng kiểm định báo cáo Cronbach's Alpha bằng 0,962 cho bộ 10 test.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2943,7 +3417,8 @@
       "expected": {
         "answerable": true,
         "answer": "Kết luận nêu hướng dẫn chuyên môn của giảng viên và điều kiện cơ sở vật chất.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2961,7 +3436,8 @@
       "expected": {
         "answerable": true,
         "answer": "Một test ghi thời gian di chuyển nhặt cầu tại 6 điểm.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2979,7 +3455,8 @@
       "expected": {
         "answerable": true,
         "answer": "Chạy 5 × 30 mét là một trong các test.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -2997,7 +3474,8 @@
       "expected": {
         "answerable": true,
         "answer": "Báo cáo cho biết chưa có khác biệt có ý nghĩa thống kê trước thực nghiệm.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3015,7 +3493,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết báo cáo mức tăng 3,50% cho test này ở nhóm đối chứng.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3033,7 +3512,8 @@
       "expected": {
         "answerable": true,
         "answer": "Nghiên cứu thu thập tài liệu và tham vấn giảng viên, huấn luyện viên, chuyên gia liên quan.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3051,7 +3531,8 @@
       "expected": {
         "answerable": true,
         "answer": "Khoảng 4,00–4,58 trên thang đánh giá 5 mức.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3069,7 +3550,8 @@
       "expected": {
         "answerable": true,
         "answer": "Bài viết nêu sàn trơn, sân không chuẩn hoặc dụng cụ hỏng.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3087,7 +3569,8 @@
       "expected": {
         "answerable": true,
         "answer": "Ngưng tập ngay, giữ bình tĩnh và không cố vận động tiếp.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3105,7 +3588,8 @@
       "expected": {
         "answerable": true,
         "answer": "Tập đúng kỹ thuật và cường độ, uống đủ nước, nghỉ hợp lý và theo hướng dẫn.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
@@ -3123,12 +3607,108 @@
       "expected": {
         "answerable": true,
         "answer": "Nỗ lực cá nhân, hướng dẫn chuyên môn của giảng viên và điều kiện cơ sở vật chất.",
-        "route": null
+        "route": null,
+        "type": "answer"
       },
       "evidence": [
         {
           "source": "ky-yeu-hoi-thao_4-2026final.pdf",
           "page": 119
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-011",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Đau bất thường xuất hiện trong lúc tập thì nên làm gì?",
+      "expected": {
+        "answerable": true,
+        "answer": "Dừng tập khi có dấu hiệu đau bất thường.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-012",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Khởi động trước khi tập theo bài viết phòng tránh chấn thương khoảng bao lâu?",
+      "expected": {
+        "answerable": true,
+        "answer": "Khoảng 5–10 phút.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 126
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-013",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Những yếu tố nào có thể làm tăng nguy cơ chấn thương khi tập?",
+      "expected": {
+        "answerable": true,
+        "answer": "Tập quá khả năng, phối hợp chưa thuần thục, phục hồi chưa đủ hoặc môi trường và dụng cụ không an toàn.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 125
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-014",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Nhóm thực nghiệm cầu lông cải thiện bao nhiêu chỉ tiêu thể lực?",
+      "expected": {
+        "answerable": true,
+        "answer": "Cả 10 chỉ tiêu thể lực chuyên môn đều cải thiện có ý nghĩa thống kê theo báo cáo.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 102
+        }
+      ]
+    },
+    {
+      "id": "docs-proceedings-test-015",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Test chạy 5 × 30 mét thuộc nghiên cứu đánh giá môn thể thao nào?",
+      "expected": {
+        "answerable": true,
+        "answer": "Đây là một trong các test thể lực chuyên môn trong nghiên cứu cầu lông.",
+        "route": null,
+        "type": "answer"
+      },
+      "evidence": [
+        {
+          "source": "ky-yeu-hoi-thao_4-2026final.pdf",
+          "page": 99
         }
       ]
     },
@@ -3141,7 +3721,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3154,7 +3735,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3167,7 +3749,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3180,7 +3763,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3193,7 +3777,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3206,7 +3791,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3219,7 +3805,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3232,7 +3819,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3245,7 +3833,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3258,7 +3847,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3271,7 +3861,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3284,7 +3875,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3297,7 +3889,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3310,7 +3903,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3323,7 +3917,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3336,7 +3931,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3349,7 +3945,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3362,7 +3959,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3375,7 +3973,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3388,7 +3987,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3401,7 +4001,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3414,7 +4015,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3427,7 +4029,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3440,7 +4043,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3453,7 +4057,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3466,7 +4071,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3479,7 +4085,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3492,7 +4099,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3505,7 +4113,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3518,7 +4127,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3531,7 +4141,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3544,7 +4155,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3557,7 +4169,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3570,7 +4183,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3583,7 +4197,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3596,7 +4211,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3609,7 +4225,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3622,7 +4239,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3635,7 +4253,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3648,7 +4267,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3661,7 +4281,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3674,7 +4295,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3687,7 +4309,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3700,7 +4323,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3713,7 +4337,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3726,7 +4351,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3739,7 +4365,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3752,7 +4379,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3765,7 +4393,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3778,7 +4407,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3791,7 +4421,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3804,7 +4435,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3817,7 +4449,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3830,7 +4463,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3843,7 +4477,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3856,7 +4491,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3869,7 +4505,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3882,7 +4519,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3895,7 +4533,8 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     },
@@ -3908,7 +4547,78 @@
       "expected": {
         "answerable": false,
         "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
-        "route": null
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-011",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Tài liệu có thể xác định chính xác bài tập an toàn cho bệnh án riêng của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-012",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "PDF có cung cấp số điện thoại bác sĩ trực tại phòng tập hôm nay không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-013",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Hai tài liệu có cho biết tôi nên thay đổi liều thuốc đang dùng thế nào không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-014",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Cẩm nang có đảm bảo tôi sẽ tăng bao nhiêu kilogram cơ sau một tháng không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null,
+        "type": "abstain"
+      },
+      "evidence": []
+    },
+    {
+      "id": "docs-no-evidence-test-015",
+      "split": "test",
+      "domain": "health",
+      "role": "any",
+      "question": "Bài viết có thể chẩn đoán nguyên nhân khó thở của tôi không?",
+      "expected": {
+        "answerable": false,
+        "answer": "Hai tài liệu không cung cấp đủ căn cứ để trả lời câu hỏi này.",
+        "route": null,
+        "type": "abstain"
       },
       "evidence": []
     }
