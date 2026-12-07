@@ -194,6 +194,19 @@ def get_card(card_id):
     return card
 
 
+def has_booking_package(member_id, package_id, require_staff_confirmation):
+    sql = """SELECT c.id FROM cards c
+             WHERE c.member_id=? AND c.package_id=? AND c.locked=0 AND c.expires_at>=?"""
+    values = [member_id, package_id, date.today().isoformat()]
+    if require_staff_confirmation:
+        sql += """ AND (c.staff_id IS NOT NULL OR EXISTS (
+                       SELECT 1 FROM payments p
+                       WHERE p.card_id=c.id AND p.payment_type='Đăng ký'
+                         AND p.status='Đã thanh toán' AND p.staff_id IS NOT NULL
+                   ))"""
+    return record(sql + " LIMIT 1", values) is not None
+
+
 def next_card_id():
     return db().execute(
         """SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM cards WHERE id=1) THEN 1
@@ -817,9 +830,9 @@ def confirm_payment(payment_id):
     payment = record("SELECT * FROM payments WHERE id=?", (payment_id,))
     if not payment:
         abort(404, description="Không tìm thấy giao dịch.")
-    if payment["status"] != "Chờ thanh toán":
-        abort(409, description="Giao dịch không ở trạng thái chờ thanh toán.")
-    if payment["payment_type"] == "Gia hạn":
+    if payment["status"] not in ("Chờ thanh toán", "Đã thanh toán") or payment["staff_id"]:
+        abort(409, description="Giao dịch đã được xác nhận hoặc không thể xác nhận.")
+    if payment["payment_type"] == "Gia hạn" and payment["status"] == "Chờ thanh toán":
         card = get_card(payment["card_id"])
         from calendar import monthrange
         current = max(date_value(card["expires_at"], "hết hạn"), date.today())
@@ -903,8 +916,9 @@ def manage_trainer(trainer_id):
 @login_required()
 def bookings():
     user = request.environ["gym_user"]
-    sql = """SELECT b.*,u.name AS member_name,t.name AS trainer_name
-             FROM bookings b JOIN users u ON u.id=b.member_id JOIN trainers t ON t.id=b.trainer_id"""
+    sql = """SELECT b.*,u.name AS member_name,t.name AS trainer_name,p.name AS package_name
+             FROM bookings b JOIN users u ON u.id=b.member_id JOIN trainers t ON t.id=b.trainer_id
+             LEFT JOIN packages p ON p.id=b.package_id"""
     values = ()
     if user["role"] == "member":
         sql += " WHERE b.member_id=?"
@@ -916,20 +930,26 @@ def bookings():
 @login_required()
 def create_booking():
     data = body()
-    required(data, "trainer_id", "booking_date", "booking_time")
+    required(data, "trainer_id", "package_id", "booking_date", "booking_time")
     user = request.environ["gym_user"]
     member_id = int(data.get("member_id", user["id"]))
+    try:
+        package_id = int(data["package_id"])
+    except (TypeError, ValueError):
+        abort(400, description="Gói tập không hợp lệ.")
     if user["role"] == "member" and member_id != user["id"]:
         abort(403, description="Bạn chỉ có thể đặt lịch cho chính mình.")
     if not record("SELECT id FROM users WHERE id=? AND role='member'", (member_id,)):
         abort(404, description="Không tìm thấy hội viên.")
     if not record("SELECT id FROM trainers WHERE id=?", (data["trainer_id"],)):
         abort(404, description="Không tìm thấy huấn luyện viên.")
+    get_package(package_id)
     if date_value(data["booking_date"], "tập") < date.today():
         abort(400, description="Ngày tập không được ở quá khứ.")
-    if not record("SELECT id FROM cards WHERE member_id=? AND locked=0 AND expires_at>=? LIMIT 1",
-                  (member_id, date.today().isoformat())):
-        abort(400, description="Hội viên chưa có thẻ còn hạn, không thể đặt lịch.")
+    if not has_booking_package(member_id, package_id, user["role"] == "member"):
+        if user["role"] == "member":
+            abort(400, description="Gói tập phải có thẻ còn hạn và được nhân viên xác nhận trước khi đặt lịch.")
+        abort(400, description="Hội viên chưa có thẻ còn hạn cho gói tập đã chọn.")
     if record(
         """SELECT id FROM bookings WHERE trainer_id=? AND booking_date=? AND booking_time=?
            AND status!='Đã hủy' LIMIT 1""",
@@ -938,15 +958,16 @@ def create_booking():
         abort(409, description="Huấn luyện viên đã có lịch ở khung giờ này.")
     status = "Chờ xác nhận" if user["role"] == "member" else "Đã xác nhận"
     cursor = db().execute(
-        """INSERT INTO bookings (member_id,trainer_id,booking_date,booking_time,note,status)
-           VALUES (?,?,?,?,?,?)""",
-        (member_id, data["trainer_id"], data["booking_date"], data["booking_time"],
+        """INSERT INTO bookings (member_id,package_id,trainer_id,booking_date,booking_time,note,status)
+           VALUES (?,?,?,?,?,?,?)""",
+        (member_id, package_id, data["trainer_id"], data["booking_date"], data["booking_time"],
          data.get("note", "").strip(), status),
     )
     db().commit()
     return jsonify(item=record(
-        """SELECT b.*,u.name AS member_name,t.name AS trainer_name FROM bookings b
-           JOIN users u ON u.id=b.member_id JOIN trainers t ON t.id=b.trainer_id WHERE b.id=?""",
+        """SELECT b.*,u.name AS member_name,t.name AS trainer_name,p.name AS package_name FROM bookings b
+           JOIN users u ON u.id=b.member_id JOIN trainers t ON t.id=b.trainer_id
+           LEFT JOIN packages p ON p.id=b.package_id WHERE b.id=?""",
         (cursor.lastrowid,),
     )), 201
 
@@ -974,11 +995,21 @@ def manage_booking(booking_id):
                 abort(400, description="Trạng thái lịch không hợp lệ.")
             db().execute("UPDATE bookings SET status=? WHERE id=?", (data["status"], booking_id))
         else:
-            required(data, "member_id", "trainer_id", "booking_date", "booking_time")
+            required(data, "member_id", "package_id", "trainer_id", "booking_date", "booking_time")
+            try:
+                member_id = int(data["member_id"])
+                package_id = int(data["package_id"])
+            except (TypeError, ValueError):
+                abort(400, description="Hội viên hoặc gói tập không hợp lệ.")
+            if not record("SELECT id FROM users WHERE id=? AND role='member'", (member_id,)):
+                abort(404, description="Không tìm thấy hội viên.")
+            get_package(package_id)
+            if not has_booking_package(member_id, package_id, False):
+                abort(400, description="Hội viên chưa có thẻ còn hạn cho gói tập đã chọn.")
             db().execute(
-                """UPDATE bookings SET member_id=?,trainer_id=?,booking_date=?,booking_time=?,note=?
+                """UPDATE bookings SET member_id=?,package_id=?,trainer_id=?,booking_date=?,booking_time=?,note=?
                    WHERE id=?""",
-                (data["member_id"], data["trainer_id"], data["booking_date"], data["booking_time"],
+                (member_id, package_id, data["trainer_id"], data["booking_date"], data["booking_time"],
                  data.get("note", "").strip(), booking_id),
             )
     db().commit()

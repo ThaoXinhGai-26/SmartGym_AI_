@@ -59,6 +59,10 @@ const tag = status => {
     ? "ok" : ["Hết hạn", "Bị khóa", "Đã hủy"].includes(status) ? "error" : "warn";
   return `<span class="tag ${cls}">${esc(status)}</span>`;
 };
+const paymentDisplayStatus = payment =>
+  payment.status === "Đã thanh toán" && !payment.staff_id ? "Chờ xác nhận" : payment.status;
+const paymentNeedsConfirmation = payment =>
+  !payment.staff_id && ["Chờ thanh toán", "Đã thanh toán"].includes(payment.status);
 const button = (label, action, style = "secondary") =>
   `<button class="button ${style} small" onclick="${action}">${label}</button>`;
 
@@ -370,7 +374,8 @@ function cardsView() {
   if (state.user.role === "member")   return `${header("Thẻ & thanh toán")}<div class="card">${cardTable(state.cards, true)}</div>
   <div class="card"><h3>Lịch sử thanh toán</h3>${table(["Mã", "Gói", "Ngày", "Tổng tiền", "Phương thức", "Trạng thái", "Hóa đơn"],
     state.payments.map(payment => [`TT${payment.id}`, esc(payment.package_name), dateText(payment.paid_at), money(payment.amount),
-      esc(payment.method), tag(payment.status), payment.status === "Đã thanh toán" ? button("In hóa đơn", `printInvoice(${payment.id})`) : "—"]))}</div>`;
+      esc(payment.method), tag(paymentDisplayStatus(payment)),
+      payment.status === "Đã thanh toán" && payment.staff_id ? button("In hóa đơn", `printInvoice(${payment.id})`) : "—"]))}</div>`;
   return `${header("Quản lý thẻ tập", `<button class="button" onclick="cardForm()">+ Tạo thẻ tập</button>`)}<div class="card">${cardTable(state.cards)}</div>`;
 }
 
@@ -378,15 +383,16 @@ function paymentsView() {
   return `${header("Thanh toán & hóa đơn", `<button class="button" onclick="paymentForm()">+ Ghi nhận thanh toán</button>`)}
   <div class="card">${table(["Mã", "Hội viên", "Gói", "Ngày", "Tổng tiền", "Phương thức", "Trạng thái", "Thao tác"],
     state.payments.map(payment => [`TT${payment.id}`, esc(payment.member_name), esc(payment.package_name), dateText(payment.paid_at),
-      money(payment.amount), esc(payment.method), tag(payment.status),
-      `<div class="actions">${button("Hóa đơn", `printInvoice(${payment.id})`)}${payment.status === "Chờ thanh toán" ? button("Xác nhận thu", `confirmPayment(${payment.id})`) : ""}${payment.status === "Đã thanh toán" ? button("Hủy", `cancelPayment(${payment.id})`, "danger") : ""}</div>`]))}</div>`;
+      money(payment.amount), esc(payment.method), tag(paymentDisplayStatus(payment)),
+      `<div class="actions">${button("Hóa đơn", `printInvoice(${payment.id})`)}${paymentNeedsConfirmation(payment) ? button(payment.status === "Chờ thanh toán" ? "Xác nhận thu" : "Xác nhận giao dịch", `confirmPayment(${payment.id})`) : ""}${payment.status === "Đã thanh toán" ? button("Hủy", `cancelPayment(${payment.id})`, "danger") : ""}</div>`]))}</div>`;
 }
 
 function bookingsView() {
   const member = state.user.role === "member";
   return `${header(member ? "Đặt lịch tập" : "Quản lý lịch tập", `<button class="button" onclick="bookingForm()">+ ${member ? "Đặt lịch mới" : "Thêm lịch tập"}</button>`)}
-    <div class="card">${table(["Mã", "Ngày", "Giờ", ...(member ? [] : ["Hội viên"]), "HLV", "Nội dung", "Trạng thái", "Thao tác"],
+    <div class="card">${table(["Mã", "Ngày", "Giờ", "Gói tập", ...(member ? [] : ["Hội viên"]), "HLV", "Nội dung", "Trạng thái", "Thao tác"],
       state.bookings.map(booking => [`L${booking.id}`, dateText(booking.booking_date), booking.booking_time,
+        esc(booking.package_name || "—"),
         ...(member ? [] : [esc(booking.member_name)]), esc(booking.trainer_name), esc(booking.note), tag(booking.status),
         `<div class="actions">${booking.status === "Chờ xác nhận" ? (member ? button("Hủy", `cancelBooking(${booking.id})`, "danger") : button("Xác nhận", `setBooking(${booking.id},'Đã xác nhận')`)) : ""}
         ${!member && booking.status === "Đã xác nhận" ? button("Hoàn thành", `setBooking(${booking.id},'Hoàn thành')`) : ""}
@@ -595,14 +601,45 @@ function trainerForm(id) {
 function bookingForm() {
   const isMember = state.user.role === "member";
   const members = state.members.filter(item => item.role === "member");
+  const activeCards = state.cards.filter(card => !card.locked && card.expires_at >= today());
+  const memberPackages = memberId => [...new Map(activeCards
+    .filter(card => card.member_id === Number(memberId))
+    .map(card => [card.package_id, [card.package_id, card.package_name]])).values()];
+  const packageOptions = isMember
+    ? [...new Map(activeCards
+      .filter(card => card.member_id === state.user.id && (
+        card.staff_id || state.payments.some(payment =>
+          payment.card_id === card.id && payment.payment_type === "Đăng ký"
+          && payment.status === "Đã thanh toán" && payment.staff_id
+        )
+      ))
+      .map(card => [card.package_id, [card.package_id, card.package_name]])).values()]
+    : [];
   const form = formModal("Đặt lịch tập", [
     ...(!isMember ? [{ key: "member_id", label: "Hội viên", type: "select", required: true, options: members.map(item => [item.id, item.name]) }] : []),
+    { key: "package_id", label: "Gói tập", type: "select", required: true, options: packageOptions },
     { key: "trainer_id", label: "Huấn luyện viên", type: "select", required: true, options: state.trainers.map(item => [item.id, `${item.name} · ${item.specialty}`]) },
     { key: "booking_date", label: "Ngày tập", type: "date", required: true, default: today() },
     { key: "booking_time", label: "Khung giờ", type: "select", options: ["06:00","07:30","09:00","10:30","13:30","15:00","17:00","18:30","20:00"].map(value => [value, value]) },
     { key: "note", label: "Nội dung / ghi chú", type: "textarea", full: true }
-  ]);
+  ], {}, "Đặt lịch", isMember
+    ? "Chọn gói tập còn hạn đã được nhân viên xác nhận."
+    : "Chọn gói tập mà hội viên đã đăng ký.");
   form.dataset.endpoint = "/bookings";
+  if (!isMember) {
+    const memberSelect = $("#edit-form [name='member_id']");
+    const packageSelect = $("#edit-form [name='package_id']");
+    const updatePackages = () => {
+      const selectedPackage = packageSelect.value;
+      const options = memberPackages(memberSelect.value);
+      packageSelect.innerHTML = options.map(([id, name]) =>
+        `<option value="${esc(id)}">${esc(name)}</option>`
+      ).join("");
+      if (options.some(([id]) => String(id) === selectedPackage)) packageSelect.value = selectedPackage;
+    };
+    memberSelect.addEventListener("change", updatePackages);
+    updatePackages();
+  }
 }
 
 function feedbackForm() {

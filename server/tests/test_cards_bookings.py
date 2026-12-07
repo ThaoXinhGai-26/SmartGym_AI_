@@ -1,8 +1,8 @@
 from datetime import date, datetime, timedelta, timezone
 
+from tests.support import GymMasterTestCase
 from database import connect
 
-from tests.support import GymMasterTestCase
 
 class CardsAndBookingsApiTests(GymMasterTestCase):
 
@@ -179,6 +179,91 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
         remaining_ids = [item["id"] for item in self.client.get("/api/cards").json["items"]]
         self.assertNotIn(card_id, remaining_ids)
 
+    def test_member_cannot_book_new_online_membership_until_staff_confirms_payment(self):
+        registration = self.client.post(
+            "/api/register",
+            json={
+                "name": "Hội viên mới",
+                "email": "hoivienmoi@gym.vn",
+                "phone": "0912345678",
+                "password": "123456",
+            },
+        )
+        self.assertEqual(registration.status_code, 201)
+        checkout = self.client.post(
+            "/api/checkout",
+            json={"package_id": 1, "method": "qr"},
+        )
+        self.assertEqual(checkout.status_code, 201)
+        payment = checkout.json["item"]
+        self.assertEqual(payment["status"], "Đã thanh toán")
+
+        booking = {
+            "package_id": 1,
+            "trainer_id": 1,
+            "booking_date": (date.today() + timedelta(days=10)).isoformat(),
+            "booking_time": "23:58",
+        }
+        response = self.client.post("/api/bookings", json=booking)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("nhân viên xác nhận", response.json["error"])
+
+        self.client.post("/api/logout", json={})
+        self.login("nhanvien@gym.vn")
+        confirmed = self.client.put(f"/api/payments/{payment['id']}", json={})
+        self.assertEqual(confirmed.status_code, 200)
+        self.assertIsNotNone(confirmed.json["item"]["staff_id"])
+
+        self.client.post("/api/logout", json={})
+        self.login("hoivienmoi@gym.vn")
+        response = self.client.post("/api/bookings", json=booking)
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json["item"]["package_name"], "Starter")
+
+    def test_member_can_choose_one_of_multiple_active_packages_for_booking(self):
+        self.login("nhanvien@gym.vn")
+        today = date.today()
+        card = self.client.post(
+            "/api/cards",
+            json={
+                "member_id": 1,
+                "package_id": 1,
+                "issued_at": today.isoformat(),
+                "expires_at": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        self.assertEqual(card.status_code, 201)
+        card_id = card.json["item"]["id"]
+
+        self.client.post("/api/logout", json={})
+        self.login("nguoitap@gym.vn")
+        booking = {
+            "package_id": 1,
+            "trainer_id": 1,
+            "booking_date": (today + timedelta(days=50)).isoformat(),
+            "booking_time": "06:00",
+        }
+        unrelated_package = dict(booking, package_id=3)
+        rejected = self.client.post("/api/bookings", json=unrelated_package)
+        self.assertEqual(rejected.status_code, 400)
+
+        created = self.client.post("/api/bookings", json=booking)
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.json["item"]["package_id"], 1)
+        self.assertEqual(created.json["item"]["package_name"], "Starter")
+        self.assertEqual(
+            self.client.get("/api/bookings").json["items"][-1]["package_name"],
+            "Starter",
+        )
+        self.client.put(
+            f"/api/bookings/{created.json['item']['id']}",
+            json={"status": "Đã hủy"},
+        )
+
+        self.client.post("/api/logout", json={})
+        self.login("nhanvien@gym.vn")
+        self.assertEqual(self.client.delete(f"/api/cards/{card_id}").status_code, 200)
+
     def test_staff_can_delete_cancelled_booking(self):
         self.login("nhanvien@gym.vn")
         booking_date = (date.today() + timedelta(days=10)).isoformat()
@@ -186,6 +271,7 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
             "/api/bookings",
             json={
                 "member_id": 1,
+                "package_id": 2,
                 "trainer_id": 1,
                 "booking_date": booking_date,
                 "booking_time": "23:59",

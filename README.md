@@ -39,12 +39,80 @@ API nằm dưới `/api`; ví dụ `GET /api/packages`, `POST /api/login`, `GET 
 
 ## Chạy kiểm thử
 
-Từ thư mục gốc dự án, chạy:
+Các kiểm thử chạy trên SQLite tạm riêng, không ghi đè cơ sở dữ liệu ứng dụng trong `server/gymmaster.sqlite3`.
+
+### Chuẩn bị môi trường test
+
+Chạy lần đầu bằng `run.bat` để tạo `.venv` và cài đầy đủ thư viện. Sau đó từ thư mục gốc dự án, dùng:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s server\tests -t server -p "test_*.py" -v
 ```
 
+Hoặc chạy từng chức năng bằng tên file test:
+
+| Chức năng | Lệnh |
+| --- | --- |
+| Truy cập, đăng nhập, dashboard | `..\.venv\Scripts\python.exe -m unittest tests.test_access -v` |
+| Trợ lý AI, embedding | `..\.venv\Scripts\python.exe -m unittest tests.test_assistant -v` |
+| Benchmark và luồng chatbot RAG | `..\.venv\Scripts\python.exe -m unittest tests.test_assistant_benchmark -v` |
+| Thẻ hội viên và lịch đặt tập | `..\.venv\Scripts\python.exe -m unittest tests.test_cards_bookings -v` |
+| Hội viên, gói tập và bài tập | `..\.venv\Scripts\python.exe -m unittest tests.test_members_packages_exercises -v` |
+| Thanh toán và phản hồi | `..\.venv\Scripts\python.exe -m unittest tests.test_payments_feedback -v` |
+| Khởi tạo và khóa bí mật hệ thống | `..\.venv\Scripts\python.exe -m unittest tests.test_system -v` |
+
+Các lệnh trên chạy sau khi mở thư mục `server`:
+
+```powershell
+Set-Location server
+```
+
+Chạy một lớp test cụ thể từ thư mục `server`:
+
+```powershell
+..\.venv\Scripts\python.exe -m unittest tests.test_access.AccessAndDashboardApiTests -v
+..\.venv\Scripts\python.exe -m unittest tests.test_cards_bookings.CardsAndBookingsApiTests -v
+..\.venv\Scripts\python.exe -m unittest tests.test_assistant.AssistantApiTests -v
+..\.venv\Scripts\python.exe -m unittest tests.test_assistant_benchmark.AssistantBenchmarkChatTests -v
+```
+
+Chạy một test case duy nhất từ thư mục `server`:
+
+```powershell
+..\.venv\Scripts\python.exe -m unittest tests.test_access.AccessAndDashboardApiTests.test_seeded_account_can_login_and_read_packages -v
+..\.venv\Scripts\python.exe -m unittest tests.test_assistant.AssistantApiTests.test_manager_can_check_embedding_model -v
+..\.venv\Scripts\python.exe -m unittest tests.test_cards_bookings.CardsAndBookingsApiTests.test_locked_card_is_deleted_after_seven_days -v
+..\.venv\Scripts\python.exe -m unittest tests.test_members_packages_exercises.MembersPackagesAndExercisesApiTests.test_staff_can_add_youtube_video_to_exercise -v
+..\.venv\Scripts\python.exe -m unittest tests.test_payments_feedback.PaymentsAndFeedbackApiTests.test_member_checkout_is_persisted_and_only_visible_to_owner -v
+```
+
+### Kiểm thử cục bộ end-to-end
+
+1. Chạy ứng dụng:
+
+```powershell
+.\run.bat
+```
+
+2. Mở `http://127.0.0.1:5000` và đăng nhập bằng tài khoản mẫu:
+   - Hội viên: `nguoitap@gym.vn` / `123456`
+   - Nhân viên: `nhanvien@gym.vn` / `123456`
+   - Quản lý: `quanly@gym.vn` / `123456`
+
+3. Kiểm tra nhanh API bằng PowerShell trong khi ứng dụng đang chạy:
+
+```powershell
+Invoke-RestMethod -Method Get -Uri http://127.0.0.1:5000/api/packages
+```
+
+Kết quả mong đợi là danh sách gói tập ở dạng JSON. Đăng nhập để kiểm tra API cần quyền:
+
+```powershell
+$session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+$body = '{"email":"quanly@gym.vn","password":"123456"}'
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/login -WebSession $session -ContentType "application/json" -Body $body
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/assistant/model-check -WebSession $session
+```
 ## EmbeddingGemma 2 local
 
 Provider trong `server/providers/` nạp mô hình Sentence Transformers từ `D:\Models\embeddinggemma-2` theo mặc định và không tải mô hình từ Internet. Có thể đặt đường dẫn khác bằng biến môi trường `GYMMASTER_EMBEDDING_MODEL_PATH`. Mặc định chạy trên CPU; có thể đặt `GYMMASTER_EMBEDDING_DEVICE=cuda` nếu môi trường PyTorch có GPU CUDA. Encoder hình ảnh và âm thanh được tắt vì ứng dụng chỉ tạo embedding văn bản.

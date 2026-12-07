@@ -67,6 +67,7 @@ def create_tables(db: sqlite3.Connection) -> None:
         CREATE TABLE IF NOT EXISTS bookings (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             member_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            package_id INTEGER REFERENCES packages(id),
             trainer_id INTEGER NOT NULL REFERENCES trainers(id),
             booking_date TEXT NOT NULL,
             booking_time TEXT NOT NULL,
@@ -121,6 +122,9 @@ def migrate_schema(db: sqlite3.Connection) -> None:
     db.execute(
         "UPDATE cards SET locked_at=CURRENT_TIMESTAMP WHERE locked=1 AND locked_at IS NULL"
     )
+    booking_columns = {row["name"] for row in db.execute("PRAGMA table_info(bookings)").fetchall()}
+    if "package_id" not in booking_columns:
+        db.execute("ALTER TABLE bookings ADD COLUMN package_id INTEGER REFERENCES packages(id)")
     feedback_columns = {
         row["name"] for row in db.execute("PRAGMA table_info(feedback)").fetchall()
     }
