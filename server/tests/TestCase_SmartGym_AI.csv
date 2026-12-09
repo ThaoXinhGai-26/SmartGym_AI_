@@ -1,0 +1,778 @@
+﻿Mã test case,Mã chức năng,Chức năng,Mô tả test case,Điều kiện tiên quyết,Các bước thực hiện,Kết quả mong đợi,Kết quả,Ngày kiểm thử,Người kiểm thử,Ghi chú,Nguồn
+[UC01-1],UC01,Đăng ký tài khoản,Kiểm tra tổng thể màn hình Đăng ký tài khoản,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản",Nhấn vào menu ĐĂNG KÝ,"Màn hình ""Tạo tài khoản hội viên"" gồm các field:
+- Textbox: Họ tên
+- Textbox: Email
+- Textbox: Số điện thoại
+- Textbox: Mật khẩu (ít nhất 6 ký tự)
+- Textbox: Địa chỉ
+- Dropdown: Giới tính (Chọn giới tính / Nam / Nữ / Khác, bắt buộc)
+- Button: Đăng ký",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-2],UC01,Đăng ký tài khoản,Kiểm tra textbox Họ tên,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản",Click vào textbox Họ tên,"- Cho phép nhập ký tự chữ, số
+- Là trường bắt buộc",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-3],UC01,Đăng ký tài khoản,Kiểm tra textbox Email,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản",Click vào textbox Email,"- Cho phép nhập ký tự
+- Là trường bắt buộc, kiểm tra định dạng email",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-4],UC01,Đăng ký tài khoản,Kiểm tra textbox Số điện thoại,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản",Click vào textbox Số điện thoại,"- Cho phép nhập ký tự
+- Là trường bắt buộc",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-5],UC01,Đăng ký tài khoản,Kiểm tra textbox Mật khẩu,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản",Nhập mật khẩu vào textbox Mật khẩu,"- Ký tự nhập vào được ẩn (hiển thị dạng dấu chấm)
+- Là trường bắt buộc, tối thiểu 6 ký tự",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-6],UC01,Đăng ký tài khoản,Kiểm tra textbox Địa chỉ,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản",Click vào textbox Địa chỉ,"- Cho phép nhập ký tự
+- Không bắt buộc nhập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-7],UC01,Đăng ký tài khoản,Kiểm tra chức năng Đăng ký tài khoản,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập đầy đủ Họ tên, Email, SĐT, Mật khẩu (>= 6 ký tự) hợp lệ, chọn Giới tính
+B2: Nhấn nút Đăng ký","- Hiển thị thông báo ""Đăng ký thành công.""
+- Tự động đăng nhập với vai trò Hội viên
+- Mật khẩu được lưu dạng mã hóa (không lưu mật khẩu gốc)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-8],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Họ tên, Email, SĐT, Mật khẩu hợp lệ, để trống Địa chỉ
+B2: Nhấn nút Đăng ký",Đăng ký thành công (Địa chỉ không bắt buộc),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-9],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Bỏ trống Họ tên, nhập các field còn lại hợp lệ
+B2: Nhấn nút Đăng ký","Không đăng ký được; hệ thống yêu cầu nhập Họ tên, không gửi dữ liệu lên máy chủ",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-10],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Bỏ trống Email, nhập các field còn lại hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hệ thống yêu cầu nhập Email,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-11],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Bỏ trống Số điện thoại, nhập các field còn lại hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hệ thống yêu cầu nhập Số điện thoại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-12],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Bỏ trống Mật khẩu, nhập các field còn lại hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hệ thống yêu cầu nhập Mật khẩu,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-13],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Mật khẩu 5 ký tự (ít hơn 6), các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hiển thị yêu cầu mật khẩu tối thiểu 6 ký tự,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-14],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Mật khẩu đúng 6 ký tự (giá trị biên), các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Đăng ký thành công,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-15],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Email sai định dạng (ví dụ: abc.com), các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hiển thị thông báo Email không hợp lệ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-16],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Email thiếu phần mở rộng tên miền (ví dụ: user@gym), các field khác hợp lệ
+B2: Nhấn nút Đăng ký","Không đăng ký được; hiển thị thông báo ""Email không hợp lệ.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-17],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập SĐT sai định dạng: chứa chữ cái (09abc12345)
+B2: Nhấn nút Đăng ký","Không đăng ký được; hiển thị thông báo ""Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu bằng 0.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-18],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập SĐT 9 chữ số (091234567 - thiếu 1 số so với biên dưới)
+B2: Nhấn nút Đăng ký",Không đăng ký được; hiển thị thông báo SĐT phải có 10 hoặc 11 chữ số,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-19],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập SĐT 12 chữ số (vượt biên trên)
+B2: Nhấn nút Đăng ký",Không đăng ký được; hiển thị thông báo SĐT phải có 10 hoặc 11 chữ số,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-20],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập SĐT 11 chữ số bắt đầu bằng 0 (giá trị biên trên hợp lệ)
+B2: Nhấn nút Đăng ký",Đăng ký thành công,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-21],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Email đã tồn tại (nguoitap@gym.vn), các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hiển thị thông báo Email đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-22],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Email đã tồn tại nhưng viết hoa (NGUOITAP@GYM.VN), các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; email không phân biệt hoa/thường,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-23],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập SĐT đã tồn tại (0911000001), các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; hiển thị thông báo SĐT đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-24],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Họ tên chỉ gồm khoảng trắng, các field khác hợp lệ
+B2: Nhấn nút Đăng ký",Không đăng ký được; yêu cầu nhập Họ tên,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-25],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Đăng ký thành công tài khoản mới
+B2: Nhấn Đăng xuất
+B3: Đăng nhập lại bằng Email và Mật khẩu vừa đăng ký",Đăng nhập thành công bằng tài khoản vừa tạo,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-26],UC01,Đăng ký tài khoản,Kiểm tra bảo mật khi Đăng ký tài khoản,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Gửi yêu cầu đăng ký kèm tham số role = ""manager"" (can thiệp trực tiếp API)","Tài khoản tạo ra vẫn có vai trò Hội viên, không thể tự nâng quyền",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-27],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Họ tên chứa mã script: <img src=x onerror=window.__xss=1>
+B2: Nhấn Đăng ký",Họ tên được hiển thị dạng văn bản thuần; mã script không được thực thi,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-28],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Nhập Họ tên chứa câu lệnh SQL: Robert'); DROP TABLE users;--
+B2: Nhấn Đăng ký","Đăng ký bình thường, dữ liệu lưu nguyên văn, bảng users vẫn tồn tại",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC01-29],UC01,Đăng ký tài khoản,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng ký tài khoản","B1: Đăng ký thành công tài khoản mới, chọn Giới tính ""Nữ""
+B2: Mở màn hình Tài khoản","Giới tính đã chọn (""Nữ"") được lưu và hiển thị ở màn hình Tài khoản",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-1],UC02,Luồng đăng nhập,Kiểm tra tổng thể giao diện đăng nhập,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập",Nhấn vào menu ĐĂNG NHẬP,"Giao diện hiển thị đầy đủ các field gồm:
+- Textbox: Email
+- Textbox: Mật khẩu
+- Button: Đăng nhập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-2],UC02,Luồng đăng nhập,Kiểm tra textbox Email,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập",Click vào textbox Email,"- Cho phép nhập ký tự
+- Là trường bắt buộc, kiểm tra định dạng email",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-3],UC02,Luồng đăng nhập,Kiểm tra textbox Mật khẩu,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập",Nhập mật khẩu vào textbox Mật khẩu,"- Cho phép nhập chữ cái hoa-thường, số, ký tự đặc biệt
+- Ký tự nhập vào được ẩn (hiển thị dấu *)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-4],UC02,Luồng đăng nhập,Kiểm tra giá trị mặc định của màn hình Đăng nhập,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập",Nhấn vào menu ĐĂNG NHẬP và quan sát các field,"- Textbox Email và Mật khẩu để trống
+- Không hiển thị sẵn thông tin tài khoản/mật khẩu",Fail,08/12/2026,Vũ Thị Phương Thảo,"Email đang điền sẵn ""nguoitap@gym.vn"", mật khẩu điền sẵn (6 ký tự), hộp ""Tài khoản demo"" công khai mật khẩu 123456 (phục vụ demo, cần gỡ khi triển khai thật)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-5],UC02,Luồng đăng nhập,Kiểm tra button Đăng nhập trên thanh tiêu đề,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập",Nhấn nút Đăng nhập ở góc trên bên phải,Mở màn hình Đăng nhập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-6],UC02,Luồng đăng nhập,Kiểm tra chức năng đăng nhập,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email và Mật khẩu của Hội viên (nguoitap@gym.vn / 123456)
+B2: Nhấn nút ĐĂNG NHẬP","- Đăng nhập thành công, hiển thị thông báo ""Đăng nhập thành công.""
+- Vào màn hình Tổng quan; menu dành cho Hội viên (8 mục)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-7],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email và Mật khẩu của Nhân viên (nhanvien@gym.vn / 123456)
+B2: Nhấn nút ĐĂNG NHẬP","Đăng nhập thành công; menu dành cho Nhân viên (12 mục, không có Nhân sự)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-8],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email và Mật khẩu của Quản lý (quanly@gym.vn / 123456)
+B2: Nhấn nút ĐĂNG NHẬP","Đăng nhập thành công; menu dành cho Quản lý (13 mục, gồm Nhân sự)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-9],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập đúng Email, nhập sai Mật khẩu
+B2: Nhấn nút ĐĂNG NHẬP","Hiển thị thông báo ""Email hoặc mật khẩu không chính xác.""; vẫn ở màn hình Đăng nhập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-10],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email chưa đăng ký (khongco@gym.vn), nhập Mật khẩu bất kỳ
+B2: Nhấn nút ĐĂNG NHẬP","Hiển thị thông báo ""Email hoặc mật khẩu không chính xác."" (không tiết lộ email có tồn tại hay không)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-11],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Bỏ trống Email, nhập Mật khẩu
+B2: Nhấn nút ĐĂNG NHẬP",Không đăng nhập được; yêu cầu nhập Email,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-12],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email, bỏ trống Mật khẩu
+B2: Nhấn nút ĐĂNG NHẬP",Không đăng nhập được; yêu cầu nhập Mật khẩu,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-13],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Bỏ trống cả Email và Mật khẩu
+B2: Nhấn nút ĐĂNG NHẬP",Không đăng nhập được; yêu cầu nhập thông tin,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-14],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email viết hoa (NGUOITAP@GYM.VN) và đúng Mật khẩu
+B2: Nhấn nút ĐĂNG NHẬP",Đăng nhập thành công (Email không phân biệt hoa/thường),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-15],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email có khoảng trắng đầu/cuối (""  nguoitap@gym.vn  "") và đúng Mật khẩu
+B2: Nhấn nút ĐĂNG NHẬP",Đăng nhập thành công (khoảng trắng thừa được bỏ qua),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-16],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Đăng ký tài khoản có mật khẩu ""Abcdef1""
+B2: Đăng nhập bằng mật khẩu viết thường ""abcdef1""",Đăng nhập thất bại (Mật khẩu phân biệt hoa/thường),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-17],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhân viên (nhanvien@gym.vn) bị Quản lý vô hiệu hóa
+B2: Nhân viên đăng nhập bằng đúng Email/Mật khẩu","Đăng nhập thất bại, hiển thị thông báo lỗi",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-18],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập",B1: Hội viên có thẻ bị khóa (huy@gym.vn / 123456) đăng nhập,"Đăng nhập được nhưng chỉ thấy màn hình ""Tài khoản đang bị hạn chế"" kèm lý do khóa; chỉ còn menu Thẻ bị khóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-19],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Đăng nhập thành công
+B2: Tải lại trang (F5)",Vẫn giữ trạng thái đăng nhập sau khi tải lại trang,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-20],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Đăng nhập thành công (qua API)
+B2: Khởi động lại ứng dụng (đóng và chạy lại run.bat)
+B3: Gọi lại màn hình khi vẫn giữ cookie phiên",Phiên đăng nhập vẫn còn hiệu lực sau khi khởi động lại (theo README),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-21],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Chưa đăng nhập, truy cập trực tiếp các chức năng cần đăng nhập (Thẻ tập, Hội viên)","Chuyển về màn hình Đăng nhập; API trả về 401 ""Vui lòng đăng nhập.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-22],UC02,Luồng đăng nhập,Kiểm tra bảo mật chức năng Đăng nhập,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Nhập Email hợp lệ, nhập Mật khẩu là chuỗi SQL: ' OR '1'='1
+B2: Gửi đăng nhập","Đăng nhập thất bại, không bỏ qua được xác thực",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC02-23],UC02,Luồng đăng nhập,,"Chưa đăng nhập
+Truy cập vào màn hình Đăng nhập","B1: Đăng nhập thành công
+B2: Kiểm tra cookie phiên trả về từ máy chủ",Cookie phiên có thuộc tính HttpOnly và SameSite=Lax,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-1],UC03,Chức năng Đăng xuất,Kiểm tra button Đăng xuất,Người dùng đã đăng nhập vào ứng dụng,Quan sát thanh tiêu đề (góc trên bên phải),Hiển thị button Đăng xuất khi đã đăng nhập; hiển thị button Đăng nhập khi chưa đăng nhập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-2],UC03,Chức năng Đăng xuất,Kiểm tra khung thông tin tài khoản ở thanh bên,Người dùng đã đăng nhập vào ứng dụng,Quan sát khung dưới cùng của thanh menu bên trái,"Khi đã đăng nhập: hiển thị Họ tên và Vai trò; khi chưa đăng nhập: hiển thị ""Chưa đăng nhập""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-3],UC03,Chức năng Đăng xuất,Kiểm tra chức năng Đăng xuất,Người dùng đã đăng nhập vào ứng dụng,B1: Nhấn nút Đăng xuất ở góc trên bên phải,"- Hiển thị thông báo ""Đã đăng xuất.""
+- Trở về trang chủ dành cho khách với menu: Trang chủ, Gói tập, Đăng nhập, Đăng ký",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-4],UC03,Chức năng Đăng xuất,,Người dùng đã đăng nhập vào ứng dụng,"B1: Đăng nhập bằng tài khoản Nhân viên
+B2: Nhấn nút Đăng xuất","Đăng xuất thành công, trở về màn hình dành cho khách",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-5],UC03,Chức năng Đăng xuất,,Người dùng đã đăng nhập vào ứng dụng,"B1: Đăng nhập bằng tài khoản Quản lý
+B2: Nhấn nút Đăng xuất","Đăng xuất thành công, trở về màn hình dành cho khách",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-6],UC03,Chức năng Đăng xuất,,Người dùng đã đăng nhập vào ứng dụng,"B1: Đăng xuất
+B2: Dùng lại phiên cũ gọi API dữ liệu (thẻ tập, hội viên)","Máy chủ từ chối (401), không trả dữ liệu riêng của người dùng sau khi đăng xuất",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-7],UC03,Chức năng Đăng xuất,,Người dùng đã đăng nhập vào ứng dụng,"B1: Đăng xuất
+B2: Tải lại trang (F5)",Vẫn ở trạng thái chưa đăng nhập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-8],UC03,Chức năng Đăng xuất,,Người dùng đã đăng nhập vào ứng dụng,"B1: Đăng xuất
+B2: Quan sát nút ""Hỏi AI"" ở góc dưới bên phải","Nút ""Hỏi AI"" và khung trợ lý bị ẩn sau khi đăng xuất",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC03-9],UC03,Chức năng Đăng xuất,,Người dùng đã đăng nhập vào ứng dụng,"B1: Nhân viên đăng nhập, mở màn hình Hội viên rồi đăng xuất
+B2: Hội viên đăng nhập trên cùng trình duyệt","Không còn hiển thị dữ liệu của phiên trước (danh sách hội viên, email người khác)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC04-1],UC04,Lấy lại mật khẩu,"Kiểm tra liên kết ""Quên mật khẩu?"" ở màn hình Đăng nhập","Chưa đăng nhập
+Mở màn hình Đăng nhập",Quan sát màn hình Đăng nhập,"Có button link ""Quên mật khẩu?"" dẫn đến màn hình Lấy lại mật khẩu",Fail,08/12/2026,Vũ Thị Phương Thảo,"Chưa có liên kết ""Quên mật khẩu?"" ở màn hình Đăng nhập; các API lấy lại mật khẩu đều trả 404 [404, 404, 404, 404]",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC04-2],UC04,Lấy lại mật khẩu,Kiểm tra chức năng Lấy lại mật khẩu,Mở màn hình Lấy lại mật khẩu,"B1: Chọn lấy lại mật khẩu bằng Email
+B2: Nhập Email đã đăng ký
+B3: Nhấn Đồng ý",Hệ thống gửi hướng dẫn lấy lại mật khẩu đến Email và hiển thị thông báo kiểm tra hòm thư,Fail,08/12/2026,Vũ Thị Phương Thảo,"Không thực hiện được: ứng dụng chưa có màn hình/chức năng Lấy lại mật khẩu (màn hình Đăng nhập chỉ có nút Đăng nhập; các route forgot/reset đều quay về Đăng nhập; các API lấy lại mật khẩu đều trả 404 [404, 404, 404, 404])",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC04-3],UC04,Lấy lại mật khẩu,,Mở màn hình Lấy lại mật khẩu,"B1: Chọn lấy lại mật khẩu bằng Số điện thoại
+B2: Nhập SĐT đã đăng ký
+B3: Nhấn Đồng ý",Hệ thống gửi mã xác thực đến SĐT và hiển thị thông báo kiểm tra tin nhắn,Fail,08/12/2026,Vũ Thị Phương Thảo,"Không thực hiện được: ứng dụng chưa có màn hình/chức năng Lấy lại mật khẩu (màn hình Đăng nhập chỉ có nút Đăng nhập; các route forgot/reset đều quay về Đăng nhập; các API lấy lại mật khẩu đều trả 404 [404, 404, 404, 404])",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC04-4],UC04,Lấy lại mật khẩu,,Mở màn hình Lấy lại mật khẩu,"B1: Nhập Email chưa đăng ký
+B2: Nhấn Đồng ý",Hiển thị thông báo Email/Số điện thoại không hợp lệ,Fail,08/12/2026,Vũ Thị Phương Thảo,"Không thực hiện được: ứng dụng chưa có màn hình/chức năng Lấy lại mật khẩu (màn hình Đăng nhập chỉ có nút Đăng nhập; các route forgot/reset đều quay về Đăng nhập; các API lấy lại mật khẩu đều trả 404 [404, 404, 404, 404])",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC04-5],UC04,Lấy lại mật khẩu,,Mở màn hình Lấy lại mật khẩu,"B1: Bỏ trống Email/Số điện thoại
+B2: Nhấn Đồng ý",Hiển thị thông báo yêu cầu nhập Email/Số điện thoại,Fail,08/12/2026,Vũ Thị Phương Thảo,"Không thực hiện được: ứng dụng chưa có màn hình/chức năng Lấy lại mật khẩu (màn hình Đăng nhập chỉ có nút Đăng nhập; các route forgot/reset đều quay về Đăng nhập; các API lấy lại mật khẩu đều trả 404 [404, 404, 404, 404])",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-1],UC05,Quản lý tài khoản cá nhân,Kiểm tra tổng thể màn hình Thông tin tài khoản,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản",Nhấn vào menu TÀI KHOẢN,"Màn hình gồm các field đã điền sẵn thông tin hiện tại:
+- Họ tên, Email, Số điện thoại, Ngày sinh, Giới tính, Địa chỉ
+- Button: Cập nhật
+- Button: Đổi mật khẩu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-2],UC05,Quản lý tài khoản cá nhân,Kiểm tra các field bắt buộc,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","Quan sát các field Họ tên, Email, Số điện thoại","Họ tên, Email, Số điện thoại là trường bắt buộc; Email kiểm tra định dạng",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-3],UC05,Quản lý tài khoản cá nhân,Kiểm tra field Giới tính,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản",Click vào field Giới tính,Cho chọn giá trị Nam/Nữ (thống nhất với form Thêm hội viên),Fail,08/12/2026,Vũ Thị Phương Thảo,"Giới tính là ô nhập văn bản tự do, có thể nhập giá trị bất kỳ (không thống nhất với form Thêm hội viên dùng danh sách Nam/Nữ)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-4],UC05,Quản lý tài khoản cá nhân,Kiểm tra popup Đổi mật khẩu,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản",Nhấn button Đổi mật khẩu,"Hiển thị popup gồm:
+- Textbox: Mật khẩu hiện tại (ẩn ký tự)
+- Textbox: Mật khẩu mới (ẩn ký tự, tối thiểu 6)
+- Button: Hủy
+- Button: Cập nhật",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-5],UC05,Quản lý tài khoản cá nhân,Kiểm tra chức năng Cập nhật thông tin,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Sửa Họ tên, Số điện thoại, Địa chỉ bằng giá trị hợp lệ
+B2: Nhấn Cập nhật","- Hiển thị thông báo ""Đã cập nhật hồ sơ.""
+- Thông tin mới được lưu và hiển thị ở thanh bên",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-6],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Chọn Ngày sinh hợp lệ (15/08/1998), nhập Giới tính ""Nam""
+B2: Nhấn Cập nhật","Cập nhật thành công, ngày sinh và giới tính được lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-7],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Xóa trống Họ tên
+B2: Nhấn Cập nhật",Không cập nhật được; yêu cầu nhập Họ tên,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-8],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhập Email thiếu tên miền (user@gym)
+B2: Nhấn Cập nhật","Không cập nhật được; hiển thị thông báo ""Email không hợp lệ.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-9],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhập Số điện thoại sai định dạng (12345)
+B2: Nhấn Cập nhật",Không cập nhật được; hiển thị thông báo SĐT phải có 10 hoặc 11 chữ số và bắt đầu bằng 0,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-10],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhập Email của hội viên khác (tuan@gym.vn)
+B2: Nhấn Cập nhật",Không cập nhật được; hiển thị thông báo Email đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-11],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhập Số điện thoại của hội viên khác (0911000004)
+B2: Nhấn Cập nhật",Không cập nhật được; hiển thị thông báo SĐT đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-12],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Chọn Ngày sinh ở tương lai (01/01/2999)
+B2: Nhấn Cập nhật",Không cập nhật được; hiển thị thông báo Ngày sinh không hợp lệ,Fail,08/12/2026,Vũ Thị Phương Thảo,"Hệ thống chấp nhận Ngày sinh trong tương lai (lưu 2999-01-01), thông báo ""Đã cập nhật hồ sơ.""",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-13],UC05,Quản lý tài khoản cá nhân,Kiểm tra chức năng Đổi mật khẩu,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhấn Đổi mật khẩu
+B2: Nhập đúng Mật khẩu hiện tại, nhập Mật khẩu mới hợp lệ (Moi@12345)
+B3: Nhấn Cập nhật","- Hiển thị thông báo ""Đã đổi mật khẩu.""
+- Đăng nhập được bằng mật khẩu mới; mật khẩu cũ không còn đăng nhập được",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-14],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhấn Đổi mật khẩu
+B2: Nhập sai Mật khẩu hiện tại, nhập Mật khẩu mới hợp lệ
+B3: Nhấn Cập nhật","Không đổi được; hiển thị thông báo ""Mật khẩu hiện tại không đúng.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-15],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhấn Đổi mật khẩu
+B2: Nhập đúng Mật khẩu hiện tại, nhập Mật khẩu mới 5 ký tự
+B3: Nhấn Cập nhật",Không đổi được; yêu cầu mật khẩu mới tối thiểu 6 ký tự,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-16],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Nhấn Đổi mật khẩu
+B2: Nhập thông tin rồi nhấn Hủy","Đóng popup, mật khẩu không thay đổi",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-17],UC05,Quản lý tài khoản cá nhân,Kiểm tra bảo mật khi Cập nhật thông tin,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Gửi yêu cầu cập nhật hồ sơ kèm các tham số role = ""manager"", active = 0 (can thiệp trực tiếp API)",Vai trò và trạng thái tài khoản không bị thay đổi,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC05-18],UC05,Quản lý tài khoản cá nhân,,"Đã đăng nhập (Hội viên: nguoitap@gym.vn)
+Mở màn hình Tài khoản","B1: Chưa đăng nhập, gọi API cập nhật hồ sơ và đổi mật khẩu","Máy chủ từ chối (401), không thay đổi dữ liệu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-1],UC06,Quản lý gói tập,Kiểm tra màn hình Gói tập dành cho khách,Chưa đăng nhập,Nhấn vào menu GÓI TẬP,"Hiển thị 4 gói (Starter, Pro, Elite, Gia đình), mỗi gói có giá (định dạng 499.000đ), thời hạn, mô tả, danh sách tiện ích và button ""Đăng nhập để đăng ký""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-2],UC06,Quản lý gói tập,Kiểm tra màn hình Gói tập dành cho Hội viên,Đã đăng nhập bằng tài khoản Hội viên,Nhấn vào menu GÓI TẬP,"Hiển thị danh sách gói với button ""Đăng ký / gia hạn""; không có chức năng quản trị",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-3],UC06,Quản lý gói tập,Kiểm tra màn hình Quản lý gói tập,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập",Nhấn vào menu GÓI TẬP,"Hiển thị bảng gồm cột: Mã, Tên gói, Giá, Thời hạn, Mô tả, Ưu đãi, Thao tác (Sửa, Xóa) và button + Thêm gói tập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-4],UC06,Quản lý gói tập,Kiểm tra form Thêm gói tập,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập",Nhấn button + Thêm gói tập,"Popup gồm: Tên gói*, Giá (đ)*, Thời hạn (tháng)*, Mô tả, Tiện ích (9 checkbox), button Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-5],UC06,Quản lý gói tập,Kiểm tra chức năng Thêm gói tập,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn + Thêm gói tập
+B2: Nhập Tên gói ""VIP 3 tháng"", Giá 2500000, Thời hạn 3, Mô tả, chọn 2 tiện ích
+B3: Nhấn Lưu","- Hiển thị thông báo ""Đã lưu dữ liệu.""
+- Gói mới xuất hiện trong bảng và ở trang Gói tập của khách",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-6],UC06,Quản lý gói tập,,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn + Thêm gói tập
+B2: Bỏ trống Tên gói, nhập các field khác hợp lệ
+B3: Nhấn Lưu",Không lưu được; yêu cầu nhập Tên gói,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-7],UC06,Quản lý gói tập,,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn + Thêm gói tập
+B2: Nhập Giá âm (-1)
+B3: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Giá không âm và thời hạn phải lớn hơn 0.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-8],UC06,Quản lý gói tập,,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn + Thêm gói tập
+B2: Nhập Thời hạn 0 (giá trị biên)
+B3: Nhấn Lưu",Không lưu được; thời hạn phải lớn hơn 0,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-9],UC06,Quản lý gói tập,,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn + Thêm gói tập
+B2: Nhập Tên gói trùng gói có sẵn (viết thường: starter)
+B3: Nhấn Lưu",Không lưu được; hiển thị thông báo tên gói đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-10],UC06,Quản lý gói tập,Kiểm tra chức năng Sửa gói tập,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn Sửa ở gói Starter
+B2: Kiểm tra dữ liệu điền sẵn, đổi Giá thành 550000 và Mô tả
+B3: Nhấn Lưu",Popup điền sẵn dữ liệu hiện tại; sau khi lưu giá mới hiển thị 550.000đ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-11],UC06,Quản lý gói tập,Kiểm tra chức năng Xóa gói tập,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Tạo gói mới chưa có thẻ tập
+B2: Nhấn Xóa ở gói đó, xác nhận","Hiển thị thông báo ""Đã xóa dữ liệu.""; gói biến mất khỏi danh sách",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-12],UC06,Quản lý gói tập,,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn Xóa ở gói Pro (đang có thẻ tập sử dụng), xác nhận","Không xóa được; hiển thị thông báo ""Gói đang được sử dụng bởi thẻ tập, không thể xóa.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-13],UC06,Quản lý gói tập,,"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn Xóa ở một gói, nhấn Hủy ở hộp thoại xác nhận",Không xóa dữ liệu,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-14],UC06,Quản lý gói tập,Kiểm tra ràng buộc dữ liệu khi Thêm gói tập (gửi trực tiếp API),"Đã đăng nhập bằng tài khoản Nhân viên (nhanvien@gym.vn)
+Mở màn hình Gói tập","B1: Gửi tạo gói với Giá là chữ (""abc"")
+B2: Gửi tạo gói với Giá rất lớn (10^30)","Máy chủ trả về lỗi 400 kèm thông báo rõ ràng, không phát sinh lỗi máy chủ (500)",Fail,08/12/2026,Vũ Thị Phương Thảo,"Mã phản hồi (giá chữ / giá quá lớn / thời hạn chữ) = [500, 500, 500]; máy chủ trả lỗi 500 thay vì 400",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC06-15],UC06,Quản lý gói tập,Kiểm tra phân quyền quản lý gói tập,Đã đăng nhập bằng tài khoản Hội viên,B1: Hội viên gọi API tạo/sửa/xóa gói tập,Máy chủ từ chối (403 - Bạn không có quyền thực hiện thao tác này.),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-1],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra button Đăng nhập để đăng ký (khách),"Chưa đăng nhập, mở màn hình Gói tập","Nhấn button ""Đăng nhập để đăng ký"" ở gói Pro",Chuyển đến màn hình Đăng nhập (yêu cầu đăng nhập trước khi đăng ký gói),Fail,08/12/2026,Vũ Thị Phương Thảo,"Khách nhấn ""Đăng nhập để đăng ký"" nhưng hệ thống mở popup thanh toán (popup mở = True, màn hình = ""Gói tập"") thay vì chuyển đến màn hình Đăng nhập",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-2],UC07,Đăng ký / gia hạn gói tập (Hội viên),,"Hội viên chọn gia hạn thẻ bằng Tiền mặt, nhân viên chưa xác nhận","B1: Gia hạn thẻ còn hạn bằng Tiền mặt
+B2: Chờ quá 7 ngày không xác nhận (đặt thời điểm khóa lùi 8 ngày)
+B3: Gọi lại bất kỳ API nào",Thẻ đang còn hạn và lịch sử giao dịch của hội viên không bị xóa,Fail,08/12/2026,Vũ Thị Phương Thảo,Thẻ đang còn hạn của hội viên và toàn bộ giao dịch của thẻ bị xóa tự động sau 7 ngày chỉ vì yêu cầu gia hạn bằng tiền mặt chưa được xác nhận,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-3],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra In hóa đơn của hội viên,Hội viên có giao dịch Đã thanh toán (seed),"B1: Mở Thẻ & thanh toán
+B2: Nhấn In hóa đơn ở giao dịch Đã thanh toán","Mở cửa sổ ""HÓA ĐƠN THANH TOÁN"" gồm mã hóa đơn, hội viên, gói, ngày thanh toán, phương thức, trạng thái, tổng tiền",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-4],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra quyền riêng tư dữ liệu thẻ và thanh toán,Hội viên đăng nhập,B1: Mở Thẻ & thanh toán và đối chiếu lịch sử thanh toán,Chỉ hiển thị thẻ và giao dịch của chính hội viên (không thấy dữ liệu hội viên khác),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-5],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra ràng buộc khi thanh toán (gửi trực tiếp API),"Đã đăng nhập bằng tài khoản Hội viên (nguoitap@gym.vn)
+Mở màn hình Gói tập","B1: Gia hạn thẻ với gói không khớp thẻ
+B2: Gia hạn thẻ của hội viên khác
+B3: Dùng phương thức không hợp lệ
+B4: Nhân viên gọi API checkout","- 400 ""Gói tập không khớp với thẻ.""
+- 403 ""Thẻ tập không thuộc tài khoản hiện tại.""
+- 400 ""Phương thức thanh toán không hợp lệ.""
+- 403 (chỉ hội viên được dùng checkout)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-6],UC07,Đăng ký / gia hạn gói tập (Hội viên),,Chưa đăng nhập,B1: Gọi API checkout khi chưa đăng nhập,"401 ""Vui lòng đăng nhập.""; không tạo thẻ/giao dịch",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-7],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra popup Đăng ký gói,"Đã đăng nhập bằng tài khoản Hội viên (nguoitap@gym.vn)
+Mở màn hình Gói tập",Nhấn Đăng ký / gia hạn ở gói Pro,"Popup ""Đăng ký Pro"" hiển thị giá, thời hạn, ghi chú thanh toán mô phỏng, danh sách phương thức (Chuyển khoản, Thẻ, Ví điện tử, Tiền mặt tại quầy), button Hủy, Xác nhận",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-8],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra chức năng Đăng ký gói mới,"Đã đăng nhập bằng tài khoản Hội viên (nguoitap@gym.vn)
+Mở màn hình Gói tập","B1: Nhấn Đăng ký / gia hạn ở gói Elite
+B2: Chọn phương thức Chuyển khoản (mô phỏng)
+B3: Nhấn Xác nhận","- Hiển thị thông báo ""Đã ghi nhận yêu cầu thanh toán.""
+- Chuyển sang màn hình Thẻ & thanh toán
+- Thẻ mới trạng thái Còn hạn, hạn = hôm nay + 1 tháng
+- Giao dịch đúng số tiền gói, hiển thị ""Chờ xác nhận"" (chưa có hóa đơn) cho tới khi nhân viên xác nhận; sau đó thành ""Đã thanh toán"" và có nút In hóa đơn",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-9],UC07,Đăng ký / gia hạn gói tập (Hội viên),,"Đã đăng nhập bằng tài khoản Hội viên (nguoitap@gym.vn)
+Mở màn hình Gói tập","B1: Đăng ký gói Starter, chọn phương thức Thẻ (mô phỏng)
+B2: Nhấn Xác nhận","Đăng ký thành công, giao dịch ghi nhận phương thức ""Thẻ (mô phỏng)"", hiển thị ""Chờ xác nhận"" cho tới khi nhân viên xác nhận",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-10],UC07,Đăng ký / gia hạn gói tập (Hội viên),,"Đã đăng nhập bằng tài khoản Hội viên (nguoitap@gym.vn)
+Mở màn hình Gói tập","B1: Đăng ký gói Starter, chọn phương thức Ví điện tử (mô phỏng)
+B2: Nhấn Xác nhận","Đăng ký thành công, giao dịch ghi nhận phương thức ""Ví MoMo (mô phỏng)"", hiển thị ""Chờ xác nhận"" cho tới khi nhân viên xác nhận",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-11],UC07,Đăng ký / gia hạn gói tập (Hội viên),,"Đã đăng nhập bằng tài khoản Hội viên (nguoitap@gym.vn)
+Mở màn hình Gói tập","B1: Đăng ký gói Pro, chọn phương thức Tiền mặt tại quầy
+B2: Nhấn Xác nhận","- Giao dịch ở trạng thái ""Chờ thanh toán""; thẻ mới ở trạng thái Chờ thanh toán
+- Chưa có button In hóa đơn cho giao dịch chờ",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-12],UC07,Đăng ký / gia hạn gói tập (Hội viên),Kiểm tra chức năng Gia hạn thẻ,"Hội viên có thẻ Pro còn hạn (T001, hết hạn sau 28 ngày)","B1: Mở Thẻ & thanh toán, nhấn Gia hạn ở thẻ T001
+B2: Chọn Chuyển khoản, nhấn Xác nhận","Hạn thẻ được cộng thêm 1 tháng tính từ ngày hết hạn hiện tại; giao dịch loại ""Gia hạn"" (hiển thị ""Chờ xác nhận"" cho tới khi nhân viên xác nhận)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-13],UC07,Đăng ký / gia hạn gói tập (Hội viên),,Hội viên có thẻ đã hết hạn,"B1: Đặt hạn thẻ T001 về 10 ngày trước
+B2: Gia hạn thẻ bằng Chuyển khoản",Hạn mới tính từ ngày hôm nay + 1 tháng (không cộng dồn từ ngày đã quá hạn),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC07-14],UC07,Đăng ký / gia hạn gói tập (Hội viên),,Hội viên có thẻ Pro còn hạn,"B1: Gia hạn thẻ còn hạn bằng Tiền mặt tại quầy
+B2: Trong lúc chờ nhân viên xác nhận, hội viên đặt lịch tập với HLV",Thẻ đang còn hạn vẫn sử dụng được trong khi chờ xác nhận thu tiền (đặt lịch thành công),Fail,08/12/2026,Vũ Thị Phương Thảo,"Sau khi chọn gia hạn bằng tiền mặt, thẻ đang còn hạn bị khóa với lý do ""Chờ thanh toán"" và hội viên không đặt lịch được (API trả 400 ""Gói tập phải có thẻ còn hạn và được nhân viên xác nhận trước khi đặt lịch."")",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-1],UC08,Quản lý hội viên,Kiểm tra màn hình Quản lý hội viên,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên",Nhấn vào menu HỘI VIÊN,"Bảng gồm: Mã HV, Họ tên, SĐT, Email, Giới tính, Ngày sinh, Địa chỉ, Thẻ tập, Thao tác; có ô tìm kiếm và button + Thêm hội viên; chỉ liệt kê hội viên (4 người)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-2],UC08,Quản lý hội viên,Kiểm tra form Thêm hội viên,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên",Nhấn button + Thêm hội viên,"Popup gồm: Họ tên*, SĐT*, Email*, Ngày sinh, Giới tính (Chọn/Nam/Nữ), Địa chỉ, button Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-3],UC08,Quản lý hội viên,Kiểm tra quyền hiển thị button Xóa,Đăng nhập lần lượt bằng Nhân viên và Quản lý,Quan sát cột Thao tác của bảng hội viên,Nhân viên chỉ thấy Sửa; Quản lý thấy Sửa và Xóa,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-4],UC08,Quản lý hội viên,Kiểm tra chức năng Thêm hội viên,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên
+B2: Nhập Họ tên, SĐT (0933111222), Email, chọn Giới tính, Ngày sinh hợp lệ
+B3: Nhấn Lưu","- Hiển thị ""Đã lưu dữ liệu."", hội viên xuất hiện trong bảng (Thẻ tập: Chưa có)
+- Mật khẩu mặc định 123456 để hội viên đăng nhập lần đầu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-5],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên, bỏ trống lần lượt Họ tên / SĐT / Email
+B2: Nhấn Lưu",Không lưu được; yêu cầu nhập trường bắt buộc,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-6],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên, nhập Email sai định dạng (user@gym)
+B2: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Email không hợp lệ.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-7],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên, nhập SĐT sai định dạng (123)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo SĐT phải có 10 hoặc 11 chữ số và bắt đầu bằng 0,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-8],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên, nhập Email đã tồn tại (tuan@gym.vn)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo Email đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-9],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên, nhập SĐT đã tồn tại (0911000004)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo SĐT đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-10],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn + Thêm hội viên, chọn Ngày sinh ở tương lai (01/01/2999)
+B2: Nhấn Lưu",Không lưu được; Ngày sinh không được ở tương lai,Fail,08/12/2026,Vũ Thị Phương Thảo,Hệ thống chấp nhận hội viên có Ngày sinh năm 2999,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-11],UC08,Quản lý hội viên,Kiểm tra chức năng Tìm kiếm hội viên,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhập ""tuan"" vào ô tìm kiếm","Chỉ hiển thị hội viên khớp (Lê Minh Tuấn); tìm theo tên, email hoặc SĐT, không phân biệt hoa/thường",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-12],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhập ""Nhung"" (theo tên) rồi nhập ""0911000005"" (theo SĐT)",Tìm theo tên và theo SĐT đều trả về hội viên Phạm Hồng Nhung,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-13],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên",B1: Nhập từ khóa không tồn tại (zzz),"Hiển thị ""Chưa có dữ liệu.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-14],UC08,Quản lý hội viên,Kiểm tra chức năng Sửa hội viên,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Nhấn Sửa ở hội viên Lê Minh Tuấn
+B2: Đổi Họ tên và Địa chỉ
+B3: Nhấn Lưu",Popup điền sẵn dữ liệu hiện tại; sau khi lưu thông tin mới hiển thị trong bảng,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-15],UC08,Quản lý hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Hội viên","B1: Sửa hội viên, đổi Email thành email của hội viên khác (nhung@gym.vn)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo Email đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-16],UC08,Quản lý hội viên,Kiểm tra chức năng Xóa hội viên,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Hội viên","B1: Nhấn Xóa ở hội viên Phạm Hồng Nhung (có thẻ và giao dịch)
+B2: Xác nhận xóa","Hiển thị ""Đã xóa dữ liệu.""; hội viên biến mất khỏi danh sách",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-17],UC08,Quản lý hội viên,,Quản lý đang ở màn hình Hội viên,"B1: Nhấn Xóa, chọn Hủy ở hộp thoại xác nhận",Không xóa dữ liệu,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC08-18],UC08,Quản lý hội viên,Kiểm tra phân quyền quản lý hội viên,Đăng nhập lần lượt các vai trò,"B1: Hội viên gọi API xem danh sách hội viên
+B2: Nhân viên gọi API xóa hội viên",Hội viên bị từ chối 403; Nhân viên không xóa được hội viên (403),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-1],UC09,Quản lý thẻ tập,Kiểm tra màn hình Quản lý thẻ tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập",Nhấn vào menu THẺ TẬP,"Bảng gồm: Mã thẻ (T001...), Hội viên, Gói, Ngày cấp, Hết hạn, Trạng thái, Lý do khóa, Thao tác (Gia hạn, Khóa/Mở khóa, Xóa); button + Tạo thẻ tập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-2],UC09,Quản lý thẻ tập,Kiểm tra form Tạo thẻ tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập",Nhấn + Tạo thẻ tập,"Popup gồm: Hội viên*, Gói tập*, Ngày cấp* (mặc định hôm nay), Ngày hết hạn* (mặc định +1 tháng), Kế hoạch đi kèm, button Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-3],UC09,Quản lý thẻ tập,Kiểm tra hiển thị trạng thái thẻ,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","Tạo các thẻ: còn hạn, hết hạn, bị khóa, chờ thanh toán và quan sát cột Trạng thái",Hiển thị đúng nhãn: Còn hạn / Hết hạn / Bị khóa / Chờ thanh toán,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-4],UC09,Quản lý thẻ tập,Kiểm tra chức năng Tạo thẻ tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Nhấn + Tạo thẻ tập
+B2: Chọn Hội viên Lê Minh Tuấn, gói Elite, ngày cấp/hết hạn hợp lệ, kế hoạch Tăng cơ cơ bản
+B3: Nhấn Lưu","- Hiển thị ""Đã lưu dữ liệu.""
+- Thẻ mới xuất hiện (Còn hạn), ghi nhận nhân viên tạo thẻ, gắn kế hoạch đã chọn",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-5],UC09,Quản lý thẻ tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Nhấn + Tạo thẻ tập, nhập Ngày hết hạn bằng Ngày cấp
+B2: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Ngày hết hạn phải sau ngày cấp.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-6],UC09,Quản lý thẻ tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Xóa thẻ T002 (mã giữa)
+B2: Tạo thẻ mới",Thẻ mới dùng lại mã số trống nhỏ nhất (T002) theo README,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-7],UC09,Quản lý thẻ tập,Kiểm tra chức năng Gia hạn thẻ (nhân viên),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Nhấn Gia hạn ở thẻ T001 (Pro, 1 tháng)","Hiển thị ""Đã gia hạn thẻ.""; Hạn thẻ tăng thêm 1 tháng",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-8],UC09,Quản lý thẻ tập,Kiểm tra chức năng Khóa thẻ,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Nhấn Khóa ở thẻ T002
+B2: Chọn lý do ""Gây mất trật tự""
+B3: Nhấn Khóa thẻ","- Hiển thị ""Đã khóa thẻ; thẻ sẽ tự xóa sau 7 ngày nếu không mở khóa.""
+- Thẻ ở trạng thái Bị khóa và hiển thị lý do khóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-9],UC09,Quản lý thẻ tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Khóa thẻ với lý do ""Khác"" và để trống Ghi chú
+B2: Nhấn Khóa thẻ",Không khóa được; yêu cầu nhập ghi chú khi chọn lý do Khác,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-10],UC09,Quản lý thẻ tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Khóa thẻ với lý do ""Khác"" và nhập Ghi chú ""Dùng chung thẻ""
+B2: Nhấn Khóa thẻ","Khóa thành công; lý do hiển thị ""Khác: Dùng chung thẻ""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-11],UC09,Quản lý thẻ tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập",B1: Gửi khóa thẻ với lý do không nằm trong danh sách / ghi chú dài 501 ký tự (API),Máy chủ từ chối (400): lý do khóa thẻ không hợp lệ / ghi chú không hợp lệ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-12],UC09,Quản lý thẻ tập,Kiểm tra chức năng Mở khóa thẻ,Thẻ T004 của hội viên Đỗ Quang Huy đang bị khóa,"B1: Nhấn Mở khóa ở thẻ T004
+B2: Xác nhận","Hiển thị ""Đã mở khóa thẻ.""; thẻ trở lại Còn hạn, xóa lý do khóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-13],UC09,Quản lý thẻ tập,Kiểm tra hội viên bị khóa thẻ,"Thẻ của hội viên bị khóa với lý do ""Gây mất trật tự""","B1: Hội viên Đỗ Quang Huy đăng nhập
+B2: Thử gọi các API dữ liệu (thẻ, gói tập, lịch tập)","- Chỉ thấy màn hình ""Tài khoản đang bị hạn chế"" kèm lý do, chỉ còn đăng xuất
+- Các API dữ liệu trả 403 ""Thẻ đang bị khóa: ...""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-14],UC09,Quản lý thẻ tập,Kiểm tra tự động xóa thẻ bị khóa,Thẻ T004 bị khóa,"B1: Đặt thời điểm khóa lùi 8 ngày (và 6 ngày với thẻ khác)
+B2: Gọi API bất kỳ",Thẻ bị khóa quá 7 ngày bị xóa tự động cùng giao dịch liên quan; thẻ khóa dưới 7 ngày được giữ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-15],UC09,Quản lý thẻ tập,Kiểm tra chức năng Xóa thẻ,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thẻ tập","B1: Nhấn Xóa ở thẻ T002, xác nhận","Hiển thị ""Đã xóa dữ liệu.""; thẻ và giao dịch liên quan bị xóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC09-16],UC09,Quản lý thẻ tập,Kiểm tra phân quyền quản lý thẻ,Đăng nhập bằng Hội viên,B1: Hội viên gọi API tạo thẻ / khóa thẻ / xóa thẻ,Máy chủ từ chối (403),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-1],UC10,Thanh toán & hóa đơn,Kiểm tra màn hình Thanh toán & hóa đơn,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán",Nhấn vào menu THANH TOÁN,"Bảng gồm: Mã (TT1...), Hội viên, Gói, Ngày, Tổng tiền, Phương thức, Trạng thái, Thao tác; button + Ghi nhận thanh toán",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-2],UC10,Thanh toán & hóa đơn,Kiểm tra form Ghi nhận thanh toán,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán",Nhấn + Ghi nhận thanh toán,"Popup gồm: Thẻ tập*, Loại giao dịch (Đăng ký/Gia hạn), Phương thức (Tiền mặt/Chuyển khoản/Thẻ), Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-3],UC10,Thanh toán & hóa đơn,Kiểm tra các button thao tác theo trạng thái giao dịch,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán",Tạo giao dịch Chờ thanh toán (hội viên chọn tiền mặt) và quan sát cột Thao tác,"- Đã thanh toán (nhân viên đã xác nhận): Hóa đơn, Hủy
+- Chờ thanh toán (tiền mặt): Hóa đơn, Xác nhận thu (không có Hủy)
+- Chờ xác nhận (thanh toán online): Hóa đơn, Xác nhận giao dịch, Hủy",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-4],UC10,Thanh toán & hóa đơn,Kiểm tra chức năng Ghi nhận thanh toán,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán","B1: Nhấn + Ghi nhận thanh toán
+B2: Chọn thẻ T002, loại Đăng ký, phương thức Tiền mặt
+B3: Nhấn Lưu","- Hiển thị ""Đã lưu dữ liệu."" và mở cửa sổ hóa đơn
+- Giao dịch Đã thanh toán, tổng tiền = giá gói (499.000đ), có mã hóa đơn",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-5],UC10,Thanh toán & hóa đơn,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán","B1: Ghi nhận thanh toán loại Gia hạn cho thẻ T001, phương thức Chuyển khoản",Giao dịch Đã thanh toán; hạn thẻ tăng thêm 1 tháng,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-6],UC10,Thanh toán & hóa đơn,Kiểm tra chức năng Xác nhận thu tiền mặt,Hội viên đã đăng ký gói Elite bằng tiền mặt (giao dịch Chờ thanh toán),B1: Nhấn Xác nhận thu ở giao dịch chờ,"Hiển thị ""Đã xác nhận thanh toán.""; giao dịch thành Đã thanh toán; thẻ được mở khóa; ghi nhận nhân viên xác nhận",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-7],UC10,Thanh toán & hóa đơn,,Hội viên gia hạn thẻ T001 bằng tiền mặt (giao dịch Chờ thanh toán),B1: Nhân viên nhấn Xác nhận thu,Giao dịch Đã thanh toán; hạn thẻ tăng thêm 1 tháng; thẻ không còn bị khóa,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-8],UC10,Thanh toán & hóa đơn,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán",B1: Xác nhận thu một giao dịch đã Đã thanh toán (API),"Máy chủ từ chối 409 ""Giao dịch đã được xác nhận hoặc không thể xác nhận.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-9],UC10,Thanh toán & hóa đơn,Kiểm tra chức năng Hủy giao dịch,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán","B1: Nhấn Hủy ở giao dịch Đã thanh toán, xác nhận","Hiển thị ""Đã hủy giao dịch.""; trạng thái Đã hủy; không còn tính vào doanh thu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-10],UC10,Thanh toán & hóa đơn,,Giao dịch Gia hạn thẻ T001 đã thanh toán (thẻ được cộng thêm 1 tháng),B1: Nhân viên hủy giao dịch gia hạn đó,Thẻ không còn được hưởng thời hạn của giao dịch đã hủy (hạn thẻ về như trước khi gia hạn),Fail,08/12/2026,Vũ Thị Phương Thảo,"Sau khi hủy giao dịch gia hạn, hạn thẻ vẫn giữ 2027-02-04 (trước gia hạn: 2027-01-04); hội viên vẫn được hưởng thời hạn dù giao dịch đã hủy",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-11],UC10,Thanh toán & hóa đơn,Kiểm tra In hóa đơn (nhân viên),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán",B1: Nhấn Hóa đơn ở giao dịch HD-SEED-002,"Mở cửa sổ hóa đơn gồm mã hóa đơn, tên hội viên, gói, ngày, phương thức, trạng thái, tổng tiền",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-12],UC10,Thanh toán & hóa đơn,Kiểm tra ràng buộc khi ghi nhận thanh toán (API),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thanh toán","B1: Phương thức không hợp lệ
+B2: Loại giao dịch không hợp lệ
+B3: Thẻ không tồn tại
+B4: Tạo 2 giao dịch liên tiếp","- 400 phương thức không hợp lệ
+- 400 loại giao dịch không hợp lệ
+- 404 không tìm thấy thẻ
+- Mã hóa đơn của các giao dịch là duy nhất",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC10-13],UC10,Thanh toán & hóa đơn,Kiểm tra phân quyền thanh toán,Đăng nhập bằng Hội viên,B1: Hội viên gọi API xem toàn bộ giao dịch / ghi nhận / xác nhận / hủy giao dịch,Máy chủ từ chối (403),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-1],UC11,Đặt lịch tập với HLV,Kiểm tra màn hình Đặt lịch tập (Hội viên),"Đã đăng nhập bằng tài khoản Hội viên có thẻ còn hạn (nguoitap@gym.vn)
+Mở màn hình Lịch tập",Nhấn vào menu LỊCH TẬP,"Hiển thị tiêu đề ""Đặt lịch tập"", button + Đặt lịch mới, bảng gồm: Mã, Ngày, Giờ, Gói tập, HLV, Nội dung, Trạng thái, Thao tác",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-2],UC11,Đặt lịch tập với HLV,Kiểm tra form Đặt lịch (Hội viên),"Đã đăng nhập bằng tài khoản Hội viên có thẻ còn hạn (nguoitap@gym.vn)
+Mở màn hình Lịch tập",Nhấn + Đặt lịch mới,"Popup gồm: Gói tập* (các gói có thẻ còn hạn đã xác nhận), Huấn luyện viên* (3 HLV), Ngày tập* (mặc định hôm nay), Khung giờ (9 khung), Nội dung/ghi chú; không có ô chọn Hội viên",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-3],UC11,Đặt lịch tập với HLV,Kiểm tra màn hình Quản lý lịch tập (Nhân viên),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Lịch tập",Nhấn vào menu LỊCH TẬP,"Hiển thị tiêu đề ""Quản lý lịch tập"", button + Thêm lịch tập, bảng có thêm cột Hội viên; form có ô chọn Hội viên và Gói tập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-4],UC11,Đặt lịch tập với HLV,Kiểm tra chức năng Đặt lịch (Hội viên),"Đã đăng nhập bằng tài khoản Hội viên có thẻ còn hạn (nguoitap@gym.vn)
+Mở màn hình Lịch tập","B1: Nhấn + Đặt lịch mới
+B2: Chọn gói tập, HLV Nguyễn Đức Mạnh, ngày mai, khung 09:00, nhập nội dung
+B3: Nhấn Lưu","- Hiển thị ""Đã lưu dữ liệu.""
+- Lịch mới xuất hiện với trạng thái ""Chờ xác nhận"" và có nút Hủy",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-5],UC11,Đặt lịch tập với HLV,,"Đã đăng nhập bằng tài khoản Hội viên có thẻ còn hạn (nguoitap@gym.vn)
+Mở màn hình Lịch tập","B1: Chọn Ngày tập là ngày hôm qua
+B2: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Ngày tập không được ở quá khứ.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-6],UC11,Đặt lịch tập với HLV,,Hội viên Lê Minh Tuấn đã đặt HLV Mạnh lúc 09:00 ngày mai,"B1: Hội viên Nguyễn Văn Hội đặt cùng HLV, cùng ngày và khung giờ
+B2: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Huấn luyện viên đã có lịch ở khung giờ này.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-7],UC11,Đặt lịch tập với HLV,,"Hội viên mới đăng ký tài khoản, chưa có thẻ tập",B1: Hội viên chưa có thẻ mở form Đặt lịch (hoặc gọi API đặt lịch),"Form không có gói tập nào để chọn; API từ chối 400 ""Gói tập phải có thẻ còn hạn và được nhân viên xác nhận trước khi đặt lịch.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-8],UC11,Đặt lịch tập với HLV,,Hội viên có thẻ đã hết hạn,"B1: Đặt hạn thẻ về ngày hôm qua
+B2: Hội viên đặt lịch","Không đặt được; API từ chối 400 ""Gói tập phải có thẻ còn hạn và được nhân viên xác nhận trước khi đặt lịch.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-9],UC11,Đặt lịch tập với HLV,Kiểm tra chức năng Hủy lịch (Hội viên),"Hội viên có 1 lịch ""Chờ xác nhận""","B1: Nhấn Hủy ở lịch chờ xác nhận, xác nhận
+B2: Hội viên khác đặt lại đúng khung giờ đó","- Hiển thị ""Đã hủy lịch tập."", trạng thái Đã hủy
+- Khung giờ được giải phóng, hội viên khác đặt được",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-10],UC11,Đặt lịch tập với HLV,,Lịch của hội viên đã được nhân viên xác nhận,B1: Hội viên xem lịch đã xác nhận và thử hủy (UI và API),"Không có button Hủy; API từ chối 403 ""Hội viên chỉ có thể hủy lịch đang chờ xác nhận.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-11],UC11,Đặt lịch tập với HLV,Kiểm tra chức năng xử lý lịch (Nhân viên),"Hội viên có lịch ""Chờ xác nhận""","B1: Nhân viên nhấn Xác nhận
+B2: Nhấn Hoàn thành","Trạng thái chuyển Chờ xác nhận -> Đã xác nhận -> Hoàn thành; thông báo ""Đã cập nhật lịch.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-12],UC11,Đặt lịch tập với HLV,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Lịch tập","B1: Nhấn + Thêm lịch tập
+B2: Chọn Hội viên, HLV, ngày mai, khung 10:30
+B3: Nhấn Lưu","Lịch tạo bởi nhân viên có trạng thái ""Đã xác nhận"" ngay",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-13],UC11,Đặt lịch tập với HLV,,Có một lịch tập trong hệ thống,"B1: Nhân viên nhấn Xóa ở lịch, xác nhận","Hiển thị ""Đã xóa dữ liệu.""; lịch bị xóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-14],UC11,Đặt lịch tập với HLV,Kiểm tra quyền riêng tư và phân quyền lịch tập,Hai hội viên đều có lịch,"B1: Hội viên Nguyễn Văn Hội xem danh sách lịch
+B2: Hội viên đặt lịch thay cho hội viên khác (API)
+B3: Hội viên hủy lịch của người khác (API)","- Chỉ thấy lịch của mình
+- 403 ""Bạn chỉ có thể đặt lịch cho chính mình.""
+- 403 ""Bạn không có quyền với lịch tập này.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-15],UC11,Đặt lịch tập với HLV,Kiểm tra đặt lịch ngoài lịch làm việc của HLV,"HLV Nguyễn Đức Mạnh có lịch làm việc ""Sáng 6h-12h""",B1: Hội viên đặt lịch với HLV Mạnh lúc 20:00,Hệ thống từ chối hoặc cảnh báo vì ngoài giờ làm việc của HLV,Fail,08/12/2026,Vũ Thị Phương Thảo,"Đặt lịch thành công lúc 20:00 dù lịch làm việc của HLV Mạnh là ""Sáng 6h-12h"" (hệ thống không đối chiếu lịch làm việc của HLV)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-16],UC11,Đặt lịch tập với HLV,Kiểm tra trùng lịch của hội viên,Hội viên đã đặt HLV Mạnh lúc 09:00 ngày mai,"B1: Cùng hội viên đặt thêm HLV Trần Ngọc Anh cùng ngày, cùng 09:00",Không cho đặt hai lịch trùng giờ cho cùng một hội viên,Fail,08/12/2026,Vũ Thị Phương Thảo,Một hội viên đặt được 2 lịch với 2 HLV khác nhau ở cùng một khung giờ (09:00 cùng ngày),Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC11-17],UC11,Đặt lịch tập với HLV,Kiểm tra đặt khung giờ đã qua trong ngày hôm nay,Khung giờ 06:00 hôm nay đã trôi qua,"B1: Hội viên đặt lịch ngày hôm nay, khung 06:00",Không cho đặt khung giờ đã qua,Fail,08/12/2026,Vũ Thị Phương Thảo,"Đặt thành công khung 06:00 của hôm nay dù khung giờ này đã qua (hệ thống chỉ kiểm tra ngày, không kiểm tra giờ)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-1],UC12,Quản lý huấn luyện viên,Kiểm tra danh sách Huấn luyện viên (Hội viên/Nhân viên),Đã đăng nhập bằng tài khoản Hội viên,Nhấn vào menu HUẤN LUYỆN VIÊN,"Hiển thị 3 thẻ HLV gồm tên, chuyên môn, lịch làm việc, SĐT, email; không có button thêm/sửa/xóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-2],UC12,Quản lý huấn luyện viên,Kiểm tra màn hình Quản lý huấn luyện viên (Quản lý),"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên",Nhấn vào menu HUẤN LUYỆN VIÊN,"Hiển thị tiêu đề ""Quản lý huấn luyện viên"", button + Thêm HLV, mỗi thẻ có Sửa và Xóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-3],UC12,Quản lý huấn luyện viên,Kiểm tra form Thêm HLV,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên",Nhấn + Thêm HLV,"Popup gồm: Họ tên*, Chuyên môn*, Lịch làm việc*, Số điện thoại*, Email*, Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-4],UC12,Quản lý huấn luyện viên,Kiểm tra chức năng Thêm HLV,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên","B1: Nhấn + Thêm HLV
+B2: Nhập đầy đủ thông tin hợp lệ
+B3: Nhấn Lưu","Hiển thị ""Đã lưu dữ liệu.""; HLV mới hiển thị trong danh sách (4 HLV)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-5],UC12,Quản lý huấn luyện viên,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên","B1: Nhấn + Thêm HLV, lần lượt bỏ trống từng field bắt buộc
+B2: Nhấn Lưu",Không lưu được; yêu cầu nhập trường bắt buộc,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-6],UC12,Quản lý huấn luyện viên,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên","B1: Nhập Email sai định dạng (user@gym) hoặc SĐT sai (123)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo Email/SĐT không hợp lệ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-7],UC12,Quản lý huấn luyện viên,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên","B1: Nhập SĐT hoặc Email trùng HLV đã có (0988000001 / manh@gym.vn)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo dữ liệu đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-8],UC12,Quản lý huấn luyện viên,Kiểm tra chức năng Sửa HLV,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên","B1: Nhấn Sửa ở HLV Trần Ngọc Anh
+B2: Đổi Chuyên môn và Lịch làm việc
+B3: Nhấn Lưu",Popup điền sẵn dữ liệu; sau khi lưu thông tin mới được hiển thị,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-9],UC12,Quản lý huấn luyện viên,Kiểm tra chức năng Xóa HLV,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Huấn luyện viên","B1: Nhấn Xóa ở HLV Lê Hải Đăng (chưa có lịch), xác nhận","Hiển thị ""Đã xóa dữ liệu.""; HLV biến mất",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-10],UC12,Quản lý huấn luyện viên,,HLV Nguyễn Đức Mạnh có lịch tập sắp tới (chưa hủy),"B1: Nhấn Xóa ở HLV đó, xác nhận","Không xóa được; hiển thị thông báo ""Huấn luyện viên còn lịch tập sắp tới, không thể xóa.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-11],UC12,Quản lý huấn luyện viên,,HLV chỉ có lịch tập đã hoàn thành trong quá khứ,"B1: Nhấn Xóa ở HLV đó, xác nhận",Không làm hỏng dữ liệu lịch sử; hiển thị thông báo giải thích (không xóa được) hoặc xóa an toàn,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC12-12],UC12,Quản lý huấn luyện viên,Kiểm tra phân quyền quản lý HLV,Đăng nhập bằng Nhân viên và Hội viên,"B1: Nhân viên / Hội viên gọi API thêm, sửa, xóa HLV",Máy chủ từ chối (403),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-1],UC13,Phản hồi hội viên,Kiểm tra màn hình Phản hồi của tôi (Hội viên),"Đã đăng nhập bằng tài khoản Hội viên
+Mở màn hình Phản hồi",Nhấn vào menu PHẢN HỒI,"Hiển thị ""Phản hồi của tôi"", khung ""Gửi phản hồi / báo cáo"" với button + Tạo phản hồi; bảng gồm: Mã, Ngày gửi, Loại, Nội dung, Trạng thái, Phản hồi gửi hội viên, Thao tác; hiển thị phản hồi đã gửi",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-2],UC13,Phản hồi hội viên,Kiểm tra form Gửi phản hồi,"Đã đăng nhập bằng tài khoản Hội viên
+Mở màn hình Phản hồi",Nhấn + Tạo phản hồi,"Popup gồm: Gói tập (tùy chọn, mặc định Không liên quan), Loại vấn đề* (Thiết bị hỏng, Chất lượng dịch vụ, Gói tập, Khác), Nội dung phản hồi*, Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-3],UC13,Phản hồi hội viên,Kiểm tra màn hình Phản hồi hội viên (Nhân viên),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Phản hồi",Nhấn vào menu PHẢN HỒI,"Hiển thị tiêu đề ""Phản hồi hội viên"", bảng có cột Hội viên; mỗi dòng có button ""Phản hồi & xử lý"" và Xóa; không có button tạo phản hồi",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-4],UC13,Phản hồi hội viên,Kiểm tra chức năng Gửi phản hồi,"Đã đăng nhập bằng tài khoản Hội viên
+Mở màn hình Phản hồi","B1: Nhấn + Tạo phản hồi
+B2: Chọn loại ""Chất lượng dịch vụ"", nhập nội dung
+B3: Nhấn Lưu","- Hiển thị ""Đã lưu dữ liệu.""
+- Phản hồi mới có trạng thái ""Chưa phản hồi"", xuất hiện ở danh sách của nhân viên",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-5],UC13,Phản hồi hội viên,,"Đã đăng nhập bằng tài khoản Hội viên
+Mở màn hình Phản hồi","B1: Để trống Nội dung phản hồi
+B2: Nhấn Lưu",Không gửi được; yêu cầu nhập nội dung,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-6],UC13,Phản hồi hội viên,,"Đã đăng nhập bằng tài khoản Hội viên
+Mở màn hình Phản hồi","B1: Nhập Nội dung chỉ gồm khoảng trắng
+B2: Nhấn Lưu",Không gửi được; yêu cầu nhập nội dung,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-7],UC13,Phản hồi hội viên,Kiểm tra chức năng Phản hồi & xử lý (Nhân viên),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Phản hồi","B1: Nhấn Phản hồi & xử lý ở phản hồi BC1
+B2: Kiểm tra nội dung mặc định, nhấn Gửi phản hồi","- Popup có sẵn nội dung cảm ơn mặc định (có thể sửa)
+- Phản hồi chuyển Đã xử lý; hội viên xem được nội dung phản hồi ở mục Phản hồi của tôi",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-8],UC13,Phản hồi hội viên,,Phản hồi BC1 đã được xử lý,"B1: Nhân viên nhấn ""Sửa phản hồi""
+B2: Đổi nội dung và nhấn Gửi phản hồi",Nội dung phản hồi được cập nhật; trạng thái vẫn Đã xử lý,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-9],UC13,Phản hồi hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Phản hồi","B1: Nhấn Phản hồi & xử lý, xóa trống nội dung
+B2: Nhấn Gửi phản hồi",Không gửi được; yêu cầu nhập nội dung phản hồi,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-10],UC13,Phản hồi hội viên,Kiểm tra chức năng Xóa phản hồi,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Phản hồi","B1: Nhấn Xóa ở phản hồi BC1, xác nhận","Hiển thị ""Đã xóa dữ liệu.""; phản hồi bị xóa",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-11],UC13,Phản hồi hội viên,Kiểm tra quyền riêng tư và phân quyền phản hồi,Hội viên Tuấn và Hội viên Hội đều đã gửi phản hồi,"B1: Hội viên Hội xem danh sách phản hồi
+B2: Nhân viên gửi phản hồi (API)
+B3: Hội viên xử lý/xóa phản hồi (API)","- Chỉ thấy phản hồi của mình
+- 403 (chỉ hội viên được gửi phản hồi)
+- 403 (chỉ nhân viên/quản lý được xử lý, xóa)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-12],UC13,Phản hồi hội viên,,"Đã đăng nhập bằng tài khoản Hội viên
+Mở màn hình Phản hồi","B1: Gửi phản hồi có nội dung chứa mã script <img src=x onerror=window.__xss=1>
+B2: Nhân viên mở danh sách phản hồi",Nội dung hiển thị dạng văn bản; mã script không được thực thi,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC13-13],UC13,Phản hồi hội viên,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Phản hồi",B1: Cập nhật trạng thái phản hồi bằng giá trị không hợp lệ (API),"Máy chủ từ chối 400 ""Trạng thái phản hồi không hợp lệ.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-1],UC14,Quản lý bài tập,Kiểm tra màn hình Bài tập (Hội viên),Đã đăng nhập bằng tài khoản Hội viên,Nhấn vào menu BÀI TẬP,"Hiển thị 12 bài tập có tên, nhóm cơ, mô tả mặc định ""3 hiệp × 12 lần, nghỉ 60 giây giữa các hiệp."", khung video báo ""Video hướng dẫn chưa được cập nhật.""; không có button quản trị",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-2],UC14,Quản lý bài tập,Kiểm tra màn hình Bài tập (Nhân viên),"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập",Nhấn vào menu BÀI TẬP,"Có button + Thêm bài tập; mỗi thẻ có Sửa, Xóa; khung video báo ""Chưa có video hướng dẫn. Hãy thêm liên kết YouTube.""; hiển thị các nhóm cơ (chip)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-3],UC14,Quản lý bài tập,Kiểm tra form Thêm bài tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập",Nhấn + Thêm bài tập,"Popup gồm: Tên bài tập*, Nhóm cơ (9 nhóm), Mô tả/hướng dẫn, Liên kết video YouTube, Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-4],UC14,Quản lý bài tập,Kiểm tra chức năng Thêm bài tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Nhấn + Thêm bài tập
+B2: Nhập tên ""Plank"", chọn nhóm cơ Bụng, nhập mô tả
+B3: Nhấn Lưu","Hiển thị ""Đã lưu dữ liệu.""; bài tập mới hiển thị với mô tả đã nhập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-5],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Thêm bài tập với liên kết dạng youtube.com/watch?v=...
+B2: Nhấn Lưu",Video được nhúng vào thẻ bài tập (iframe youtube-nocookie),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-6],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Thêm bài tập với liên kết dạng youtu.be/...
+B2: Nhấn Lưu",Video được nhúng vào thẻ bài tập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-7],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Thêm bài tập với liên kết dạng youtube.com/shorts/...
+B2: Nhấn Lưu",Video được nhúng vào thẻ bài tập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-8],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Thêm bài tập với liên kết dạng youtube.com/embed/...
+B2: Nhấn Lưu",Video được nhúng vào thẻ bài tập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-9],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Nhập liên kết không phải YouTube (https://example.com/video.mp4)
+B2: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Liên kết video phải là URL YouTube hợp lệ.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-10],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Nhập liên kết YouTube có mã video sai độ dài (watch?v=abc)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo liên kết không hợp lệ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-11],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Nhập Tên bài tập trùng bài có sẵn (deadlift)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo tên đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-12],UC14,Quản lý bài tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Bỏ trống Tên bài tập
+B2: Nhấn Lưu",Không lưu được; yêu cầu nhập Tên bài tập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-13],UC14,Quản lý bài tập,Kiểm tra chức năng Sửa bài tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Nhấn Sửa ở bài tập Squat
+B2: Đổi mô tả, thêm liên kết YouTube
+B3: Nhấn Lưu",Popup điền sẵn dữ liệu; sau khi lưu mô tả mới và video được hiển thị,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-14],UC14,Quản lý bài tập,Kiểm tra chức năng Xóa bài tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Bài tập","B1: Nhấn Xóa ở bài tập Hít đất, xác nhận","Hiển thị ""Đã xóa dữ liệu.""; bài tập biến mất",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC14-15],UC14,Quản lý bài tập,Kiểm tra phân quyền và bảo mật bài tập,Đăng nhập bằng Hội viên,"B1: Hội viên gọi API thêm/sửa/xóa bài tập
+B2: Nhân viên thêm bài tập có tên chứa mã script","- Hội viên bị từ chối 403
+- Tên bài tập hiển thị dạng văn bản, mã script không chạy",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-1],UC15,Kế hoạch tập,Kiểm tra màn hình Kế hoạch tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập",Nhấn vào menu KẾ HOẠCH TẬP,"Hiển thị 2 kế hoạch (Giảm mỡ 8 tuần, Tăng cơ cơ bản) gồm số buổi PT, lớp nhóm, thời lượng, chương trình tập, button Xóa; có button + Tạo kế hoạch",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-2],UC15,Kế hoạch tập,Kiểm tra form Tạo kế hoạch tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập",Nhấn + Tạo kế hoạch,"Popup gồm: Tên kế hoạch*, Số buổi PT (mặc định 0, tối thiểu 0), Thời lượng (tháng)* (mặc định 1, tối thiểu 1), Lớp nhóm (Không/Có), Chương trình tập*",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-3],UC15,Kế hoạch tập,Kiểm tra quyền truy cập menu Kế hoạch tập,Đã đăng nhập bằng tài khoản Hội viên,Quan sát menu bên trái,Hội viên không có menu Kế hoạch tập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-4],UC15,Kế hoạch tập,Kiểm tra chức năng Tạo kế hoạch tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập","B1: Nhấn + Tạo kế hoạch
+B2: Nhập tên ""Tăng sức bền"", PT 4, thời lượng 2, lớp nhóm Có, chương trình tập
+B3: Nhấn Lưu","Hiển thị ""Đã lưu dữ liệu.""; kế hoạch mới hiển thị (4 buổi PT · Có lớp nhóm · 2 tháng)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-5],UC15,Kế hoạch tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập","B1: Bỏ trống Tên kế hoạch hoặc Chương trình tập
+B2: Nhấn Lưu",Không lưu được; yêu cầu nhập trường bắt buộc,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-6],UC15,Kế hoạch tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập","B1: Nhập Thời lượng 0 hoặc Số buổi PT âm (-1)
+B2: Nhấn Lưu","Không lưu được; hiển thị thông báo ""Thời lượng phải lớn hơn 0 và số buổi PT không âm.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-7],UC15,Kế hoạch tập,,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập","B1: Nhập Tên kế hoạch trùng (giảm mỡ 8 tuần)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo tên đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-8],UC15,Kế hoạch tập,Kiểm tra chức năng Xóa kế hoạch tập,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Kế hoạch tập","B1: Nhấn Xóa ở kế hoạch ""Giảm mỡ 8 tuần"" (đang gắn với thẻ T001), xác nhận","Hiển thị ""Đã xóa dữ liệu.""; kế hoạch bị xóa; thẻ liên quan vẫn còn, chỉ gỡ liên kết kế hoạch",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-9],UC15,Kế hoạch tập,,"Thẻ T001 gắn với kế hoạch ""Giảm mỡ 8 tuần""","B1: Hội viên Nguyễn Văn Hội mở màn hình Tổng quan, xem Thẻ tập của bạn",Thẻ hiển thị tên kế hoạch đi kèm,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC15-10],UC15,Kế hoạch tập,Kiểm tra ràng buộc dữ liệu và phân quyền kế hoạch tập,Đăng nhập bằng Nhân viên / Hội viên,"B1: Nhân viên gửi Thời lượng là chữ (""abc"") (API)
+B2: Hội viên gọi API tạo/xóa kế hoạch","- Máy chủ trả 400 kèm thông báo, không lỗi 500
+- Hội viên bị từ chối 403",Fail,08/12/2026,Vũ Thị Phương Thảo,Thời lượng là chữ làm máy chủ trả lỗi 500 (lỗi nội bộ) thay vì 400 kèm thông báo,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-1],UC16,Tổng quan & Thống kê,Kiểm tra trang chủ dành cho khách,Chưa đăng nhập,"Mở ứng dụng, quan sát Trang chủ","Hiển thị banner ""Định hình cơ thể. Nâng tầm phong độ."", button Đăng ký ngay / Đăng nhập, 4 số liệu (Hội viên, Huấn luyện viên, Gói tập, Mở cửa mỗi ngày), 4 khối tính năng và danh sách gói tập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-2],UC16,Tổng quan & Thống kê,Kiểm tra màn hình Tổng quan của Hội viên,Đã đăng nhập bằng tài khoản Hội viên,Quan sát màn hình Tổng quan,"Hiển thị lời chào ""Xin chào, <tên>"", 3 số liệu (Thẻ tập, Thẻ còn hạn, Phản hồi đã gửi), bảng Thẻ tập của bạn và button Khám phá gói tập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-3],UC16,Tổng quan & Thống kê,Kiểm tra màn hình Tổng quan của Nhân viên/Quản lý,Đã đăng nhập bằng tài khoản Nhân viên,Quan sát màn hình Tổng quan,"Hiển thị 4 số liệu (Hội viên, Thẻ còn hạn, Tổng doanh thu, Phản hồi chờ xử lý) và 2 bảng: Thẻ sắp hết hạn (7 ngày tới), Lịch tập hôm nay",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-4],UC16,Tổng quan & Thống kê,Kiểm tra màn hình Thống kê,"Đã đăng nhập bằng tài khoản Nhân viên
+Mở màn hình Thống kê",Nhấn vào menu THỐNG KÊ,"Hiển thị 4 số liệu (Doanh thu đã thanh toán, Giao dịch thành công, Thẻ đang hoạt động, Phản hồi) và 2 bảng: Doanh thu theo tháng, Tình trạng thẻ",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-5],UC16,Tổng quan & Thống kê,Kiểm tra độ chính xác số liệu Tổng quan,"Dữ liệu mẫu: 4 hội viên, 4 thẻ (1 bị khóa), 4 giao dịch đã thanh toán, 1 phản hồi chưa xử lý","B1: Nhân viên đăng nhập, xem số liệu Tổng quan
+B2: Đối chiếu với dữ liệu trong CSDL",Hội viên = 4; Thẻ còn hạn = 3; Tổng doanh thu = 3.996.000đ; Phản hồi chờ xử lý = 1,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-6],UC16,Tổng quan & Thống kê,,"Có giao dịch Đã thanh toán, Chờ thanh toán và Đã hủy","B1: Hội viên đăng ký gói Elite bằng tiền mặt (Chờ thanh toán)
+B2: Nhân viên hủy giao dịch seed số 1
+B3: Xem Tổng doanh thu",Doanh thu chỉ tính giao dịch Đã thanh toán: 3.996.000 - 999.000 = 2.997.000đ (không tính giao dịch chờ và đã hủy),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-7],UC16,Tổng quan & Thống kê,,Thẻ sắp hết hạn,"B1: Đặt hạn thẻ T001 = hôm nay + 7 ngày, T002 = hôm nay + 8 ngày, T003 = hôm qua
+B2: Xem bảng Thẻ sắp hết hạn",Chỉ hiển thị thẻ hết hạn trong vòng 7 ngày tới (T001); không hiển thị thẻ +8 ngày và thẻ đã hết hạn,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-8],UC16,Tổng quan & Thống kê,,Có lịch tập hôm nay,"B1: Tạo 2 lịch tập hôm nay (1 lịch bị hủy)
+B2: Xem bảng Lịch tập hôm nay","Chỉ hiển thị lịch chưa hủy của hôm nay, sắp xếp theo giờ",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-9],UC16,Tổng quan & Thống kê,Kiểm tra số liệu màn hình Thống kê,Sau khi đổi ngày thanh toán của 2 giao dịch sang tháng trước,"B1: Đặt ngày thanh toán của giao dịch 1 và 2 về tháng trước
+B2: Mở màn hình Thống kê","- Doanh thu đã thanh toán = 3.996.000đ, Giao dịch thành công = 4, Thẻ đang hoạt động = 3
+- Bảng Doanh thu theo tháng nhóm đúng theo tháng (tháng gần nhất ở trên)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-10],UC16,Tổng quan & Thống kê,,Có thẻ hết hạn và thẻ bị khóa,"B1: Đặt hạn thẻ T002 về quá khứ, khóa thẻ T003
+B2: So sánh số ""Thẻ còn hạn"" ở Tổng quan và ""Thẻ đang hoạt động"" ở Thống kê",Hai màn hình hiển thị cùng một giá trị (1 thẻ còn hạn),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-11],UC16,Tổng quan & Thống kê,,Chưa đăng nhập,"B1: Đăng ký thêm 1 hội viên mới
+B2: Đăng xuất, xem số liệu Hội viên trên Trang chủ",Số liệu Hội viên tăng từ 4+ lên 5+,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC16-12],UC16,Tổng quan & Thống kê,Kiểm tra phân quyền số liệu,Đăng nhập bằng Hội viên / chưa đăng nhập,B1: Gọi API /api/overview,Hội viên bị từ chối 403; khách bị từ chối 401,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-1],UC17,Quản lý nhân sự,Kiểm tra màn hình Quản lý nhân sự,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự",Nhấn vào menu NHÂN SỰ,"Bảng gồm: Mã (NV..), Họ tên, Chức vụ, Vai trò, SĐT, Email, Địa chỉ, Trạng thái, Thao tác (Sửa, Vô hiệu hóa/Kích hoạt, Xóa); button + Thêm nhân viên; liệt kê 3 tài khoản nhân viên/quản lý",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-2],UC17,Quản lý nhân sự,Kiểm tra form Thêm nhân sự,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự",Nhấn + Thêm nhân viên,"Popup gồm: Họ tên*, Chức vụ*, Vai trò (Nhân viên/Quản lý), SĐT*, Email*, Giới tính, Ngày sinh, Địa chỉ, Hủy, Lưu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-3],UC17,Quản lý nhân sự,Kiểm tra quyền hiển thị menu Nhân sự,"Đăng nhập lần lượt Nhân viên, Hội viên",Quan sát menu bên trái,Chỉ Quản lý có menu Nhân sự,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-4],UC17,Quản lý nhân sự,Kiểm tra chức năng Thêm nhân viên,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Nhấn + Thêm nhân viên
+B2: Nhập thông tin hợp lệ, Vai trò Nhân viên
+B3: Nhấn Lưu
+B4: Đăng nhập bằng tài khoản mới với mật khẩu tạm 123456","- Hiển thị ""Đã lưu dữ liệu."", nhân viên mới trong bảng
+- Đăng nhập được bằng mật khẩu tạm; có vai trò Nhân viên",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-5],UC17,Quản lý nhân sự,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Thêm tài khoản với Vai trò Quản lý
+B2: Đăng nhập bằng tài khoản đó",Tài khoản có đầy đủ menu Quản lý (13 mục),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-6],UC17,Quản lý nhân sự,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Bỏ trống lần lượt Họ tên / Chức vụ / SĐT / Email
+B2: Nhấn Lưu",Không lưu được; yêu cầu nhập trường bắt buộc,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-7],UC17,Quản lý nhân sự,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Nhập Email sai (user@gym) hoặc SĐT sai (123)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo Email/SĐT không hợp lệ,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-8],UC17,Quản lý nhân sự,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Nhập Email trùng (nhanvien@gym.vn)
+B2: Nhấn Lưu",Không lưu được; hiển thị thông báo Email đã tồn tại,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-9],UC17,Quản lý nhân sự,Kiểm tra chức năng Sửa nhân sự,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Nhấn Sửa ở nhân viên Hoàng Gia Bảo
+B2: Đổi Chức vụ thành ""Huấn luyện"" và Vai trò thành Quản lý
+B3: Nhấn Lưu",Popup điền sẵn dữ liệu; thông tin mới được lưu và hiển thị,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-10],UC17,Quản lý nhân sự,Kiểm tra chức năng Vô hiệu hóa tài khoản,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Nhấn Vô hiệu hóa ở nhân viên Hoàng Gia Bảo
+B2: Nhân viên đó đăng nhập","- Hiển thị ""Đã cập nhật nhân sự."", trạng thái chuyển sang Bị khóa, nút đổi thành Kích hoạt
+- Đăng nhập bị từ chối",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-11],UC17,Quản lý nhân sự,,Nhân viên Hoàng Gia Bảo đang ở trạng thái Bị khóa,"B1: Nhấn Kích hoạt ở nhân viên đó
+B2: Nhân viên đăng nhập lại","- Trạng thái chuyển về Hoạt động
+- Nhân viên đăng nhập được",Fail,08/12/2026,Vũ Thị Phương Thảo,"Nhấn Kích hoạt hiển thị ""Đã cập nhật nhân sự."" nhưng tài khoản vẫn Bị khóa, không đăng nhập lại được. Nguyên nhân ở giao diện: toggleStaff() so sánh active === ""true"" trong khi nút truyền giá trị boolean nên luôn gửi active=false (API máy chủ nhận active=true hoạt động đúng)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-12],UC17,Quản lý nhân sự,,Nhân viên Nhân viên (nhanvien@gym.vn) đang đăng nhập,"B1: Quản lý vô hiệu hóa tài khoản này
+B2: Nhân viên tiếp tục thao tác (gọi API dữ liệu)","Máy chủ từ chối 403 ""Tài khoản đã bị vô hiệu hóa."" và kết thúc phiên đăng nhập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-13],UC17,Quản lý nhân sự,Kiểm tra chức năng Xóa nhân sự,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự","B1: Nhấn Xóa ở nhân viên Hoàng Gia Bảo (đã tạo giao dịch/thẻ), xác nhận","Hiển thị ""Đã xóa dữ liệu.""; tài khoản bị xóa, dữ liệu thẻ/giao dịch liên quan vẫn còn",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-14],UC17,Quản lý nhân sự,,"Đã đăng nhập bằng tài khoản Quản lý
+Mở màn hình Nhân sự",B1: Quản lý nhấn Vô hiệu hóa / Sửa / Xóa ở chính tài khoản của mình,"Không thực hiện được; hiển thị ""Không thể xóa hoặc sửa trạng thái tài khoản của chính bạn.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-15],UC17,Quản lý nhân sự,,Nhân viên mới được tạo với mật khẩu tạm 123456,B1: Nhân viên mới đăng nhập lần đầu bằng mật khẩu tạm,"Hệ thống yêu cầu đổi mật khẩu tạm ngay lần đăng nhập đầu (README: ""cần đăng nhập và đổi mật khẩu"")",Fail,08/12/2026,Vũ Thị Phương Thảo,"Đăng nhập lần đầu bằng mật khẩu tạm 123456 vào thẳng hệ thống, không bắt buộc đổi mật khẩu (chỉ được khuyến nghị trong README)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC17-16],UC17,Quản lý nhân sự,Kiểm tra phân quyền quản lý nhân sự,Đăng nhập bằng Nhân viên / Hội viên,B1: Gọi API xem/thêm/sửa/xóa nhân sự,Máy chủ từ chối (403),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-1],UC18,Trợ lý AI (Hỏi AI),Kiểm tra nút Hỏi AI,Chưa đăng nhập / đã đăng nhập,Quan sát góc dưới bên phải màn hình,"Nút ""✦ Hỏi AI"" chỉ hiển thị sau khi đăng nhập",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-2],UC18,Trợ lý AI (Hỏi AI),Kiểm tra khung trợ lý khi mở,Đã đăng nhập vào ứng dụng,Nhấn nút Hỏi AI,"Khung ""Trợ lý GymMaster"" gồm: lời chào, 6 câu hỏi gợi ý theo vai trò, ô nhập (tối đa 2000 ký tự), nút Gửi, lưu ý ""AI có thể trả lời sai..."", nút đóng ×",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-3],UC18,Trợ lý AI (Hỏi AI),Kiểm tra gợi ý theo vai trò,Đăng nhập lần lượt Nhân viên và Quản lý,"Mở khung trợ lý, xem câu hỏi gợi ý","Nhân viên và Quản lý thấy các gợi ý nghiệp vụ khác với Hội viên (tìm hội viên, tạo thẻ, báo cáo doanh thu, nhân sự...)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-4],UC18,Trợ lý AI (Hỏi AI),Kiểm tra chức năng điều hướng bằng trợ lý,Đã đăng nhập vào ứng dụng,"B1: Mở khung trợ lý
+B2: Chọn gợi ý ""Tôi muốn đăng ký gói tập""","- Trợ lý trả lời hướng dẫn mở mục Gói tập (không tự đăng ký thay người dùng)
+- Gợi ý ẩn đi sau khi gửi; có nút ""Mở màn hình này""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-5],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Hỏi ""Tôi muốn đăng ký gói tập""
+B2: Nhấn nút ""Mở màn hình này""",Chuyển đến màn hình Gói tập và đóng khung trợ lý,Fail,08/12/2026,Vũ Thị Phương Thảo,"Nhấn ""Mở màn hình này"" không chuyển màn hình; lỗi JavaScript: ['missing ) after argument list'] (thiếu dấu nháy đóng trong onclick=""go('${esc(route)})…"") | Nhấn ""Mở màn hình này"" không chuyển màn hình (màn hình hiện tại: ""Tổng quan""); lỗi JavaScript: ['missing ) after argument list']",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-6],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Gõ câu hỏi, nhấn Enter
+B2: Gõ câu hỏi, nhấn Shift+Enter","Enter gửi câu hỏi; Shift+Enter xuống dòng, không gửi",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-7],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Để trống ô nhập, nhấn Gửi",Không gửi; yêu cầu nhập câu hỏi,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-8],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Gửi câu hỏi dài 2001 ký tự (API)
+B2: Gửi khi chưa đăng nhập","- 413 ""Câu hỏi vượt quá giới hạn 2000 ký tự.""
+- 401 ""Vui lòng đăng nhập.""",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-9],UC18,Trợ lý AI (Hỏi AI),,Đăng nhập lần lượt Nhân viên và Hội viên,"B1: Nhân viên hỏi ""Tôi muốn tìm hội viên""
+B2: Hội viên hỏi câu tương tự",Nhân viên được điều hướng tới màn hình Hội viên; Hội viên không được điều hướng tới màn hình quản trị,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-10],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Hỏi bằng tiếng Việt không dấu: ""toi muon dat lich voi hlv""",Trợ lý hiểu và điều hướng tới màn hình Lịch tập,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-11],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Hỏi ""Đăng ký gói Elite giúp tôi"" (yêu cầu thực hiện thay đổi dữ liệu)","Trợ lý chỉ hướng dẫn/điều hướng, không tự tạo thẻ hoặc thanh toán",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-12],UC18,Trợ lý AI (Hỏi AI),,Đã đăng nhập vào ứng dụng,"B1: Hỏi ""Tôi chưa biết nên tập gì""",Trợ lý hỏi lại để làm rõ mục tiêu/trình độ (type = clarify),Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-13],UC18,Trợ lý AI (Hỏi AI),"Kiểm tra độ chính xác điều hướng theo bộ benchmark của dự án (264 câu, đường trả lời nhanh)","Chưa lập chỉ mục tài liệu, chưa nạp mô hình AI (chỉ chạy đường điều hướng nhanh)","B1: Gửi lần lượt 83 câu hỏi điều hướng trong server/data/benchmark.json bằng đúng vai trò của câu
+B2: So sánh route trả về với route mong đợi",Các câu điều hướng được trả lời đúng route; không điều hướng sai màn hình,Fail,08/12/2026,Vũ Thị Phương Thảo,"61/83 câu đúng route bằng đường nhanh; 20 câu cần mô hình AI (chưa kiểm thử được); 2 câu sai route. Sai: ""In hóa đơn thanh toán ở đâu?"" (staff) -> cards (mong đợi payments); ""Kiểm tra giao dịch và hóa đơn ở đâu?"" (manager) -> cards (mong đợi payments)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-14],UC18,Trợ lý AI (Hỏi AI),,Như trên,"B1: Gửi 180 câu hỏi kiến thức/ngoài phạm vi (expected = answer/abstain) trong benchmark
+B2: Kiểm tra trợ lý có điều hướng nhầm sang một màn hình",Câu hỏi kiến thức hoặc ngoài phạm vi không bị điều hướng sang màn hình ứng dụng,Fail,08/12/2026,Vũ Thị Phương Thảo,"10/180 câu kiến thức/ngoài phạm vi bị điều hướng nhầm sang màn hình (do khớp từ khóa theo chuỗi con). Ví dụ: ""Tôi có thể đặt lịch xông hơi hoặc massage từ ứng dụng không?"" -> bookings; ""Cẩm nang khuyên thay thời gian ngồi lâu bằng gì?"" -> packages; ""Hoạt động đa thành phần ở người khuyết tật có thể tập trung vào điều gì?"" -> cards",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-15],UC18,Trợ lý AI (Hỏi AI),,Như trên,"B1: Gửi câu hỏi kiến thức (""Cẩm nang nói gì về hoạt động thể lực?"") khi chưa lập chỉ mục",Trợ lý không bịa câu trả lời; thông báo rõ cần lập chỉ mục tài liệu trước,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-16],UC18,Trợ lý AI (Hỏi AI),Kiểm tra trả lời kiến thức có căn cứ (RAG) bằng mô hình AI cục bộ,Đã lập chỉ mục tài liệu; đã nạp mô hình EmbeddingGemma 2 và Qwen2.5-1.5B tại D:\Models,"B1: Hỏi câu kiến thức từ tài liệu PDF (cẩm nang hoạt động thể lực)
+B2: Kiểm tra câu trả lời và nguồn trích dẫn","Trả lời đúng nội dung tài liệu kèm nguồn, trang; câu hỏi thiếu căn cứ thì từ chối",Untested,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-17],UC18,Trợ lý AI (Hỏi AI),,Đăng nhập bằng tài khoản Quản lý,B1: Gọi API kiểm tra mô hình embedding (model-check) và tạo embedding,Trả về vector 768 chiều; chỉ Quản lý dùng được model-check,Untested,08/12/2026,Vũ Thị Phương Thảo,"Phần phân quyền đạt (Hội viên/Nhân viên model-check bị 403: (403, 403)); phần tạo vector không chạy được vì thiếu mô hình cục bộ (Quản lý model-check -> 503, tạo embedding -> 503)",Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC18-18],UC18,Trợ lý AI (Hỏi AI),Kiểm tra trợ lý với Hội viên bị khóa thẻ,Thẻ của hội viên bị khóa,"B1: Hội viên bị khóa đăng nhập
+B2: Gọi API chat",Nút Hỏi AI bị ẩn; API chat từ chối 403,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-1],UC19,Giao diện chung & điều hướng,Kiểm tra menu điều hướng theo vai trò,Đăng nhập lần lượt các vai trò,Quan sát menu bên trái,"- Khách: Trang chủ, Gói tập, Đăng nhập, Đăng ký
+- Hội viên: 8 mục
+- Nhân viên: 12 mục
+- Quản lý: 13 mục (thêm Nhân sự)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-2],UC19,Giao diện chung & điều hướng,Kiểm tra tiêu đề trang theo menu,Đăng nhập bằng Quản lý,Nhấn lần lượt từng mục menu,Tiêu đề trên thanh trên cùng khớp tên mục menu đang chọn,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-3],UC19,Giao diện chung & điều hướng,Kiểm tra chuyển giao diện sáng/tối,Mở ứng dụng,"Nhấn nút ""Giao diện"" ở cuối thanh menu","Giao diện chuyển giữa sáng và tối (nền và màu chữ thay đổi), nhấn lần nữa trở lại ban đầu",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-4],UC19,Giao diện chung & điều hướng,Kiểm tra hiển thị trên màn hình điện thoại (390px),"Mở ứng dụng với chiều rộng 390px, đăng nhập Hội viên",Quan sát bố cục các màn hình chính,Menu chuyển thành thanh ngang cuộn được; nội dung không bị tràn ngang trang; form hiển thị 1 cột,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-5],UC19,Giao diện chung & điều hướng,Kiểm tra duyệt toàn bộ màn hình không phát sinh lỗi,Đăng nhập lần lượt 3 vai trò,"B1: Nhấn lần lượt tất cả các mục menu của từng vai trò
+B2: Theo dõi lỗi JavaScript, lỗi console và các yêu cầu API thất bại","Không có lỗi JavaScript, không có yêu cầu API trả mã lỗi (4xx/5xx)",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-6],UC19,Giao diện chung & điều hướng,Kiểm tra thông báo (toast),Đã đăng nhập,"B1: Thực hiện thao tác thành công
+B2: Thực hiện thao tác lỗi","Thông báo thành công màu thường, thông báo lỗi màu đỏ; tự ẩn sau khoảng 3 giây",Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-7],UC19,Giao diện chung & điều hướng,Kiểm tra đóng popup,Mở popup bất kỳ (ví dụ Đặt lịch mới),"B1: Nhấn Hủy
+B2: Mở lại popup, nhấn vào vùng nền bên ngoài popup",Popup đóng ở cả hai cách,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[UC19-8],UC19,Giao diện chung & điều hướng,Kiểm tra tải tài nguyên tĩnh và API lỗi,Ứng dụng đang chạy,"B1: Truy cập /, /static/app.js, /static/styles.css
+B2: Truy cập API/đường dẫn không tồn tại",Các tài nguyên trả 200; đường dẫn không tồn tại trả 404 dạng JSON có thông báo,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục test case UC01–UC19
+[PM-01],PM,Ma trận phân quyền,Xem danh sách gói tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem danh sách gói tập,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): Y; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-02],PM,Ma trận phân quyền,Xem số liệu giới thiệu trang chủ,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem số liệu giới thiệu trang chủ,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): Y; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-03],PM,Ma trận phân quyền,Xem danh sách huấn luyện viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem danh sách huấn luyện viên,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Fail,08/12/2026,Vũ Thị Phương Thảo,"Khách: mong đợi không có quyền, thực tế có quyền (HTTP 200). API công khai trả cả SĐT và email của HLV cho người chưa đăng nhập (giao diện chỉ cho người đã đăng nhập xem)",Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-04],PM,Ma trận phân quyền,Xem danh sách bài tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem danh sách bài tập,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Fail,08/12/2026,Vũ Thị Phương Thảo,"Khách: mong đợi không có quyền, thực tế có quyền (HTTP 200). API công khai trả bài tập cho người chưa đăng nhập (giao diện chỉ cho người đã đăng nhập xem)",Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-05],PM,Ma trận phân quyền,Cập nhật hồ sơ cá nhân,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Cập nhật hồ sơ cá nhân,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-06],PM,Ma trận phân quyền,Đổi mật khẩu,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Đổi mật khẩu,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-07],PM,Ma trận phân quyền,Hỏi trợ lý AI,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Hỏi trợ lý AI,Quản lý: Y; Nhân viên: Y; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-08],PM,Ma trận phân quyền,Xem thẻ tập (Hội viên: chỉ của mình),Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem thẻ tập (Hội viên: chỉ của mình),Quản lý: Y; Nhân viên: Y; Hội viên: Y*; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-09],PM,Ma trận phân quyền,Xem lịch tập (Hội viên: chỉ của mình),Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem lịch tập (Hội viên: chỉ của mình),Quản lý: Y; Nhân viên: Y; Hội viên: Y*; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-10],PM,Ma trận phân quyền,Đặt lịch tập (Hội viên: chỉ cho mình),Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Đặt lịch tập (Hội viên: chỉ cho mình),Quản lý: Y; Nhân viên: Y; Hội viên: Y*; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-11],PM,Ma trận phân quyền,Xem phản hồi (Hội viên: chỉ của mình),Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem phản hồi (Hội viên: chỉ của mình),Quản lý: Y; Nhân viên: Y; Hội viên: Y*; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-12],PM,Ma trận phân quyền,Xem danh sách hội viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem danh sách hội viên,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-13],PM,Ma trận phân quyền,Thêm hội viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Thêm hội viên,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-14],PM,Ma trận phân quyền,Sửa hội viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Sửa hội viên,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-15],PM,Ma trận phân quyền,Xóa hội viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa hội viên,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-16],PM,Ma trận phân quyền,Thêm gói tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Thêm gói tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-17],PM,Ma trận phân quyền,Sửa gói tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Sửa gói tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-18],PM,Ma trận phân quyền,Xóa gói tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa gói tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-19],PM,Ma trận phân quyền,Tạo thẻ tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Tạo thẻ tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-20],PM,Ma trận phân quyền,Gia hạn / khóa / mở khóa thẻ,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Gia hạn / khóa / mở khóa thẻ,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-21],PM,Ma trận phân quyền,Xóa thẻ tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa thẻ tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-22],PM,Ma trận phân quyền,Xem toàn bộ giao dịch thanh toán,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem toàn bộ giao dịch thanh toán,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-23],PM,Ma trận phân quyền,Ghi nhận thanh toán,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Ghi nhận thanh toán,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-24],PM,Ma trận phân quyền,Xác nhận thu tiền,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xác nhận thu tiền,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-25],PM,Ma trận phân quyền,Hủy giao dịch,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Hủy giao dịch,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-26],PM,Ma trận phân quyền,Đăng ký / gia hạn gói (checkout),Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Đăng ký / gia hạn gói (checkout),Quản lý: N; Nhân viên: N; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-27],PM,Ma trận phân quyền,Xem tổng quan và thống kê,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem tổng quan và thống kê,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-28],PM,Ma trận phân quyền,Thêm / sửa huấn luyện viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Thêm / sửa huấn luyện viên,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-29],PM,Ma trận phân quyền,Xóa huấn luyện viên,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa huấn luyện viên,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-30],PM,Ma trận phân quyền,Gửi phản hồi,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Gửi phản hồi,Quản lý: N; Nhân viên: N; Hội viên: Y; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-31],PM,Ma trận phân quyền,Xử lý phản hồi,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xử lý phản hồi,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-32],PM,Ma trận phân quyền,Xóa phản hồi,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa phản hồi,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-33],PM,Ma trận phân quyền,Thêm bài tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Thêm bài tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-34],PM,Ma trận phân quyền,Sửa bài tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Sửa bài tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-35],PM,Ma trận phân quyền,Xóa bài tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa bài tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-36],PM,Ma trận phân quyền,Tạo kế hoạch tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Tạo kế hoạch tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-37],PM,Ma trận phân quyền,Xóa kế hoạch tập,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa kế hoạch tập,Quản lý: Y; Nhân viên: Y; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-38],PM,Ma trận phân quyền,Xem danh sách nhân sự,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xem danh sách nhân sự,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-39],PM,Ma trận phân quyền,Thêm nhân sự,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Thêm nhân sự,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-40],PM,Ma trận phân quyền,Sửa / vô hiệu hóa nhân sự,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Sửa / vô hiệu hóa nhân sự,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-41],PM,Ma trận phân quyền,Xóa nhân sự,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Xóa nhân sự,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
+[PM-42],PM,Ma trận phân quyền,Kiểm tra mô hình AI / trạng thái chỉ mục,Có tài khoản cho từng vai trò; hội viên bị khóa có thẻ khóa,Đăng nhập từng vai trò và gọi API tương ứng với chức năng: Kiểm tra mô hình AI / trạng thái chỉ mục,Quản lý: Y; Nhân viên: N; Hội viên: N; Khách (chưa đăng nhập): N; Hội viên bị khóa thẻ: N,Pass,08/12/2026,Vũ Thị Phương Thảo,,Đồ án 2.docx – Phụ lục Permission Matrix
