@@ -46,7 +46,10 @@ Các kiểm thử chạy trên SQLite tạm riêng, không ghi đè cơ sở d�
 Chạy lần đầu bằng `run.bat` để tạo `.venv` và cài đầy đủ thư viện. Sau đó từ thư mục gốc dự án, dùng:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s server\tests -t server -p "test_*.py" -v
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r server\requirements.txt
+python -m unittest discover -s server\tests -t server -p "test_*.py" -v
 ```
 
 Hoặc chạy từng chức năng bằng tên file test:
