@@ -2,6 +2,29 @@ from tests.support import GymMasterTestCase
 
 class PaymentsAndFeedbackApiTests(GymMasterTestCase):
 
+    def test_member_cannot_send_feedback_about_unregistered_package(self):
+        self.login("nguoitap@gym.vn")
+        rejected = self.client.post(
+            "/api/feedback",
+            json={
+                "package_id": 1,
+                "category": "Gói tập",
+                "content": "Phản hồi gói chưa đăng ký",
+            },
+        )
+        self.assertEqual(rejected.status_code, 400)
+        self.assertIn("gói tập đã đăng ký", rejected.json["error"])
+
+        accepted = self.client.post(
+            "/api/feedback",
+            json={
+                "package_id": 2,
+                "category": "Gói tập",
+                "content": "Phản hồi gói đã đăng ký",
+            },
+        )
+        self.assertEqual(accepted.status_code, 201)
+
     def test_feedback_response_is_visible_to_member(self):
         self.login("nguoitap@gym.vn")
         created = self.client.post(

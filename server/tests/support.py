@@ -1,16 +1,22 @@
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
 
 _test_data = tempfile.TemporaryDirectory(prefix="gymmaster-test-")
-os.environ["GYMMASTER_DB"] = os.path.join(_test_data.name, "test.sqlite3")
+_test_db = os.path.join(_test_data.name, "test.sqlite3")
+os.environ["GYMMASTER_DB"] = _test_db
 
 from starter.app import app
+from database.initialization import initialize
 
 
 class GymMasterTestCase(unittest.TestCase):
     def setUp(self):
+        for suffix in ("", "-wal", "-shm", "-journal"):
+            Path(_test_db + suffix).unlink(missing_ok=True)
+        initialize()
         app.config.update(TESTING=True)
         self.client = app.test_client()
 

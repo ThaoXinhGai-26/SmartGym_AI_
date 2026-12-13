@@ -89,7 +89,7 @@ def seed_demo_data(db: sqlite3.Connection) -> None:
     trainers = [
         ("Nguyễn Đức Mạnh", "0988000001", "manh@gym.vn", "Tăng cơ, Powerlifting", "Sáng 6h-12h"),
         ("Trần Ngọc Anh", "0988000002", "anh@gym.vn", "Yoga, Giảm cân", "Chiều 13h-21h"),
-        ("Lê Hải Đăng", "0988000003", "dang@gym.vn", "Cardio, HIIT", "Cả ngày"),
+        ("Lê Hải Đăng", "0988000003", "dang@gym.vn", "Cardio, HIIT", "Cả ngày 6h-21h"),
     ]
     for trainer in trainers:
         db.execute(

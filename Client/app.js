@@ -111,7 +111,9 @@ function formModal(title, fields, initial = {}, saveLabel = "Lưu", description 
       } else if (field.type === "textarea") {
         input = `<textarea name="${esc(field.key)}" ${required}>${esc(value)}</textarea>`;
       } else {
-        input = `<input name="${esc(field.key)}" type="${esc(field.type || "text")}" value="${esc(value)}" ${required} ${field.min !== undefined ? `min="${field.min}"` : ""}>`;
+        const min = field.min === "today" ? today() : field.min;
+        const max = field.max === "today" ? today() : field.max;
+        input = `<input name="${esc(field.key)}" type="${esc(field.type || "text")}" value="${esc(value)}" ${required} ${min !== undefined ? `min="${esc(min)}"` : ""} ${max !== undefined ? `max="${esc(max)}"` : ""}>`;
       }
       return `<div style="${field.full ? "grid-column:1/-1" : ""}"><label>${esc(field.label)}${field.required ? " *" : ""}</label>${input}</div>`;
     }).join("")}</div><div class="modal-actions"><button type="button" class="button secondary" onclick="closeModal()">Hủy</button><button class="button">${esc(saveLabel)}</button></div>
@@ -119,6 +121,15 @@ function formModal(title, fields, initial = {}, saveLabel = "Lưu", description 
   $("#edit-form").onsubmit = async event => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const invalidBirthdateField = fields.find(field =>
+      field.key === "birthdate" &&
+      data.birthdate &&
+      (field.max === "today" ? data.birthdate > today() : field.max && data.birthdate > field.max)
+    );
+    if (invalidBirthdateField) {
+      toast("Ngày sinh không được là ngày trong tương lai.", true);
+      return;
+    }
     const endpoint = event.currentTarget.dataset.endpoint || "";
     const method = event.currentTarget.dataset.method || "POST";
     fields.filter(field => field.type === "checkboxes").forEach(field => {
@@ -462,7 +473,7 @@ function loginView() {
 }
 
 function registerView() {
-  return `<div class="card login-card"><h2>Tạo tài khoản hội viên</h2><form onsubmit="register(event)"><label>Họ tên</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Số điện thoại</label><input name="phone" required><label>Mật khẩu (ít nhất 6 ký tự)</label><input name="password" type="password" minlength="6" required><label>Địa chỉ</label><input name="address"><br><br><button class="button full">Đăng ký</button></form></div>`;
+  return `<div class="card login-card"><h2>Tạo tài khoản hội viên</h2><form onsubmit="register(event)"><label>Họ tên</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Số điện thoại</label><input name="phone" required><label>Mật khẩu (ít nhất 6 ký tự)</label><input name="password" type="password" minlength="6" required><label>Giới tính</label><select name="gender" required><option value="">Chọn giới tính</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select><label>Địa chỉ</label><input name="address"><br><br><button class="button full">Đăng ký</button></form></div>`;
 }
 
 function profileView() {
@@ -557,7 +568,7 @@ function memberForm(id) {
   const item = id ? state.members.find(value => value.id === id) : {};
   const form = formModal(id ? "Sửa hội viên" : "Thêm hội viên", [
     { key: "name", label: "Họ tên", required: true }, { key: "phone", label: "Số điện thoại", required: true },
-    { key: "email", label: "Email", type: "email", required: true }, { key: "birthdate", label: "Ngày sinh", type: "date" },
+    { key: "email", label: "Email", type: "email", required: true }, { key: "birthdate", label: "Ngày sinh", type: "date", max: "today" },
     { key: "gender", label: "Giới tính", type: "select", options: [["", "Chọn"], ["Nam", "Nam"], ["Nữ", "Nữ"]] },
     { key: "address", label: "Địa chỉ" }
   ], item);
@@ -615,17 +626,71 @@ function bookingForm() {
       ))
       .map(card => [card.package_id, [card.package_id, card.package_name]])).values()]
     : [];
+  const allBookingTimes = ["06:00","07:30","09:00","10:30","13:30","15:00","17:00","18:30","20:00","21:00"];
+  const trainerNameById = Object.fromEntries(state.trainers.map(trainer => [trainer.id, trainer]));
+  const clockMinutes = value => {
+    const [hour, minute] = value.split(":").map(Number);
+    return hour * 60 + minute;
+  };
+  const scheduleRanges = schedule => {
+    const text = (schedule || "").toLowerCase().replace(/[–—]/g, "-");
+    if (text.includes("cả ngày") || text.includes("toàn ngày")) return [[360, 1260]];
+    const rangeMatches = [...text.matchAll(/(\d{1,2}(?:[:.]\d{2}|h(?:\s*\d{2})?)?)\s*-\s*(\d{1,2}(?:[:.]\d{2}|h(?:\s*\d{2})?)?)?/gi)];
+    const ranges = rangeMatches.map(match => {
+      const parseClock = value => {
+        if (!value) return null;
+        const normalized = value.replace(".", ":").trim();
+        if (/h/i.test(normalized)) {
+          const hourMinute = normalized.match(/^(\d{1,2})h(?:\s*(\d{2}))?$/i);
+          if (!hourMinute) return null;
+          return Number(hourMinute[1]) * 60 + Number(hourMinute[2] || 0);
+        }
+        const colon = normalized.match(/^(\d{1,2})(?::(\d{2}))?$/);
+        if (!colon) return null;
+        const hour = Number(colon[1]);
+        const minute = Number(colon[2] || 0);
+        return hour * 60 + minute;
+      };
+      return [parseClock(match[1]), parseClock(match[2])];
+    }).filter(range => range[0] !== null && range[1] !== null);
+    if (ranges.length) return ranges;
+    if (text.includes("sáng")) return [[360, 720]];
+    if (text.includes("chiều")) return [[780, 1260]];
+    if (text.includes("tối")) return [[1020, 1260]];
+    return [];
+  };
+  const availableTimes = trainerId => {
+    const trainer = trainerNameById[Number(trainerId)];
+    if (!trainer) return [];
+    const ranges = scheduleRanges(trainer.schedule);
+    return allBookingTimes.filter(time => {
+      const minutes = clockMinutes(time);
+      return ranges.some(([start, end]) => minutes >= start && minutes <= end);
+    });
+  };
   const form = formModal("Đặt lịch tập", [
     ...(!isMember ? [{ key: "member_id", label: "Hội viên", type: "select", required: true, options: members.map(item => [item.id, item.name]) }] : []),
     { key: "package_id", label: "Gói tập", type: "select", required: true, options: packageOptions },
     { key: "trainer_id", label: "Huấn luyện viên", type: "select", required: true, options: state.trainers.map(item => [item.id, `${item.name} · ${item.specialty}`]) },
     { key: "booking_date", label: "Ngày tập", type: "date", required: true, default: today() },
-    { key: "booking_time", label: "Khung giờ", type: "select", options: ["06:00","07:30","09:00","10:30","13:30","15:00","17:00","18:30","20:00"].map(value => [value, value]) },
+    { key: "booking_time", label: "Khung giờ", type: "select", options: allBookingTimes.map(value => [value, value]) },
     { key: "note", label: "Nội dung / ghi chú", type: "textarea", full: true }
   ], {}, "Đặt lịch", isMember
     ? "Chọn gói tập còn hạn đã được nhân viên xác nhận."
     : "Chọn gói tập mà hội viên đã đăng ký.");
   form.dataset.endpoint = "/bookings";
+  const trainerSelect = $("#edit-form [name='trainer_id']");
+  const timeSelect = $("#edit-form [name='booking_time']");
+  const updateTimes = () => {
+    const selectedTime = timeSelect.value;
+    const times = availableTimes(trainerSelect.value);
+    timeSelect.innerHTML = times.map(value =>
+      `<option value="${esc(value)}">${esc(value)}</option>`
+    ).join("");
+    if (times.includes(selectedTime)) timeSelect.value = selectedTime;
+  };
+  trainerSelect.addEventListener("change", updateTimes);
+  updateTimes();
   if (!isMember) {
     const memberSelect = $("#edit-form [name='member_id']");
     const packageSelect = $("#edit-form [name='package_id']");
@@ -643,8 +708,13 @@ function bookingForm() {
 }
 
 function feedbackForm() {
+  const registeredPackageOptions = [...new Map(
+    state.cards
+      .filter(card => card.member_id === state.user.id)
+      .map(card => [card.package_id, [card.package_id, card.package_name]])
+  ).values()];
   const form = formModal("Gửi phản hồi dịch vụ", [
-    { key: "package_id", label: "Gói tập", type: "select", options: [["", "Không liên quan"], ...state.packages.map(item => [item.id, item.name])] },
+    { key: "package_id", label: "Gói tập", type: "select", options: [["", "Không liên quan"], ...registeredPackageOptions] },
     { key: "category", label: "Loại vấn đề", type: "select", required: true, options: ["Thiết bị hỏng", "Chất lượng dịch vụ", "Gói tập", "Khác"].map(value => [value, value]) },
     { key: "content", label: "Nội dung phản hồi", type: "textarea", required: true, full: true }
   ]);

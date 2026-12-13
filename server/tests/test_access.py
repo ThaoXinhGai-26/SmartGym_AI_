@@ -20,6 +20,16 @@ class AccessAndDashboardApiTests(GymMasterTestCase):
         response = self.client.get("/api/members")
         self.assertEqual(response.status_code, 403)
 
+    def test_trainer_and_exercise_lists_require_login(self):
+        for endpoint in ("/api/trainers", "/api/exercises"):
+            with self.subTest(endpoint=endpoint):
+                self.assertEqual(self.client.get(endpoint).status_code, 401)
+
+        self.login("nguoitap@gym.vn")
+        for endpoint in ("/api/trainers", "/api/exercises"):
+            with self.subTest(endpoint=endpoint):
+                self.assertEqual(self.client.get(endpoint).status_code, 200)
+
     def test_staff_dashboard_apis_load(self):
         self.login("nhanvien@gym.vn")
         for endpoint in (

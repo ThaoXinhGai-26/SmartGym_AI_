@@ -6,6 +6,21 @@ from database import connect
 
 class CardsAndBookingsApiTests(GymMasterTestCase):
 
+    def test_member_registration_saves_selected_gender(self):
+        registration = self.client.post(
+            "/api/register",
+            json={
+                "name": "Hội viên kiểm tra giới tính",
+                "email": "gender-test@gym.vn",
+                "phone": "0999999998",
+                "password": "123456",
+                "gender": "Nữ",
+            },
+        )
+
+        self.assertEqual(registration.status_code, 201)
+        self.assertEqual(registration.json["user"]["gender"], "Nữ")
+
     def test_staff_can_extend_lock_unlock_and_delete_card(self):
         self.login("nhanvien@gym.vn")
         today = date.today()
@@ -100,6 +115,57 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
                 connection.commit()
             finally:
                 connection.close()
+
+    def test_member_cannot_book_outside_trainer_working_hours(self):
+        self.login("nhanvien@gym.vn")
+        today = date.today()
+        card = self.client.post(
+            "/api/cards",
+            json={
+                "member_id": 1,
+                "package_id": 1,
+                "issued_at": today.isoformat(),
+                "expires_at": (today + timedelta(days=30)).isoformat(),
+            },
+        )
+        self.assertEqual(card.status_code, 201)
+
+        self.client.post("/api/logout", json={})
+        self.login("nguoitap@gym.vn")
+        rejected = self.client.post(
+            "/api/bookings",
+            json={
+                "package_id": 1,
+                "trainer_id": 1,
+                "booking_date": (today + timedelta(days=5)).isoformat(),
+                "booking_time": "13:30",
+            },
+        )
+        self.assertEqual(rejected.status_code, 400)
+        self.assertIn("ngoài giờ làm việc", rejected.json["error"])
+
+        rejected_afternoon = self.client.post(
+            "/api/bookings",
+            json={
+                "package_id": 1,
+                "trainer_id": 2,
+                "booking_date": (today + timedelta(days=6)).isoformat(),
+                "booking_time": "10:30",
+            },
+        )
+        self.assertEqual(rejected_afternoon.status_code, 400)
+        self.assertIn("ngoài giờ làm việc", rejected_afternoon.json["error"])
+
+        accepted = self.client.post(
+            "/api/bookings",
+            json={
+                "package_id": 1,
+                "trainer_id": 3,
+                "booking_date": (today + timedelta(days=7)).isoformat(),
+                "booking_time": "21:00",
+            },
+        )
+        self.assertEqual(accepted.status_code, 201)
 
     def test_staff_can_lock_card_without_reason_is_rejected(self):
         self.login("nhanvien@gym.vn")
@@ -202,7 +268,7 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
             "package_id": 1,
             "trainer_id": 1,
             "booking_date": (date.today() + timedelta(days=10)).isoformat(),
-            "booking_time": "23:58",
+            "booking_time": "10:30",
         }
         response = self.client.post("/api/bookings", json=booking)
         self.assertEqual(response.status_code, 400)
@@ -274,7 +340,7 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
                 "package_id": 2,
                 "trainer_id": 1,
                 "booking_date": booking_date,
-                "booking_time": "23:59",
+                "booking_time": "07:30",
                 "note": "Kiểm thử xóa lịch đã hủy",
             },
         )

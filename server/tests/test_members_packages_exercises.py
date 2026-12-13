@@ -1,6 +1,22 @@
 from tests.support import GymMasterTestCase
+from datetime import date, timedelta
 
 class MembersPackagesAndExercisesApiTests(GymMasterTestCase):
+
+    def test_member_rejects_future_birthdate(self):
+        self.login("nhanvien@gym.vn")
+        tomorrow = (date.today() + timedelta(days=1)).isoformat()
+        response = self.client.post(
+            "/api/members",
+            json={
+                "name": "Hội viên tương lai",
+                "email": "future-member@gym.vn",
+                "phone": "0911888888",
+                "birthdate": tomorrow,
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Ngày sinh không được", response.json["error"])
 
     def test_staff_can_create_a_member(self):
         self.login("nhanvien@gym.vn")

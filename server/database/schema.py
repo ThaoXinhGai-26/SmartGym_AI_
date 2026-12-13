@@ -122,6 +122,9 @@ def migrate_schema(db: sqlite3.Connection) -> None:
     db.execute(
         "UPDATE cards SET locked_at=CURRENT_TIMESTAMP WHERE locked=1 AND locked_at IS NULL"
     )
+    db.execute(
+        "UPDATE trainers SET schedule='Cả ngày 6h-21h' WHERE schedule='Cả ngày'"
+    )
     booking_columns = {row["name"] for row in db.execute("PRAGMA table_info(bookings)").fetchall()}
     if "package_id" not in booking_columns:
         db.execute("ALTER TABLE bookings ADD COLUMN package_id INTEGER REFERENCES packages(id)")

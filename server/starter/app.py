@@ -235,6 +235,88 @@ def date_value(value, field):
         abort(400, description=f"Ngày {field} không hợp lệ (YYYY-MM-DD).")
 
 
+def parse_clock(value):
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(r"(\d{1,2})(?::(\d{2})|h(?:\s*(\d{2}))?)?", value.strip(), re.IGNORECASE)
+    if not match:
+        return None
+    hour = int(match.group(1))
+    minute = int(match.group(2) or match.group(3) or 0)
+    if hour > 23 or minute > 59:
+        return None
+    return hour * 60 + minute
+
+
+def trainer_schedule_ranges(schedule):
+    if not isinstance(schedule, str):
+        return []
+    normalized = schedule.lower().replace("–", "-").replace("—", "-")
+    if "cả ngày" in normalized or "toàn ngày" in normalized:
+        return [(6 * 60, 21 * 60)]
+
+    ranges = []
+    pattern = re.compile(
+        r"(\d{1,2}(?:[:.]\d{2}|h(?:\s*\d{2})?)?)\s*-\s*"
+        r"(\d{1,2}(?:[:.]\d{2}|h(?:\s*\d{2})?)?)",
+        re.IGNORECASE,
+    )
+    for start_text, end_text in pattern.findall(normalized):
+        start_text = start_text.replace(".", ":")
+        end_text = end_text.replace(".", ":")
+        start = parse_clock(start_text)
+        end = parse_clock(end_text)
+        if start is not None and end is not None and end > start:
+            ranges.append((start, end))
+    if ranges:
+        return ranges
+
+    if "sáng" in normalized:
+        return [(6 * 60, 12 * 60)]
+    if "chiều" in normalized:
+        return [(13 * 60, 21 * 60)]
+    if "tối" in normalized:
+        return [(17 * 60, 21 * 60)]
+    return []
+
+
+def validate_trainer_schedule(trainer_id, booking_time):
+    trainer = record("SELECT name,schedule FROM trainers WHERE id=?", (trainer_id,))
+    if not trainer:
+        abort(404, description="Không tìm thấy huấn luyện viên.")
+
+    if not re.fullmatch(r"\d{2}:\d{2}", str(booking_time)):
+        abort(400, description="Giờ tập không hợp lệ (HH:MM).")
+    try:
+        hour, minute = (int(part) for part in str(booking_time).split(":"))
+    except ValueError:
+        abort(400, description="Giờ tập không hợp lệ (HH:MM).")
+    if hour > 23 or minute > 59:
+        abort(400, description="Giờ tập không hợp lệ (HH:MM).")
+
+    minutes = hour * 60 + minute
+    ranges = trainer_schedule_ranges(trainer["schedule"])
+    if not ranges:
+        abort(400, description=f"Lịch làm việc của {trainer['name']} chưa xác định được giờ làm.")
+    if not any(start <= minutes <= end for start, end in ranges):
+        allowed = ", ".join(
+            f"{start // 60:02d}:{start % 60:02d}-{end // 60:02d}:{end % 60:02d}"
+            for start, end in ranges
+        )
+        abort(
+            400,
+            description=f"Giờ tập nằm ngoài giờ làm việc của {trainer['name']} ({allowed}).",
+        )
+
+
+def valid_birthdate(data):
+    birthdate = data.get("birthdate")
+    if birthdate:
+        parsed = date_value(birthdate, "sinh")
+        if parsed > date.today():
+            abort(400, description="Ngày sinh không được là ngày trong tương lai.")
+
+
 @app.route("/")
 def index():
     return send_from_directory(CLIENT_DIR, "index.html")
@@ -491,6 +573,7 @@ def create_member():
     data = body()
     required(data, "name", "email", "phone")
     valid_contact(data)
+    valid_birthdate(data)
     cursor = db().execute(
         """INSERT INTO users (name,email,phone,password_hash,role,gender,birthdate,address)
            VALUES (?,?,?,?,'member',?,?,?)""",
@@ -511,6 +594,7 @@ def update_member(member_id):
     data = body()
     required(data, "name", "email", "phone")
     valid_contact(data)
+    valid_birthdate(data)
     target = record("SELECT id FROM users WHERE id=? AND role='member'", (member_id,))
     if not target:
         abort(404, description="Không tìm thấy hội viên.")
@@ -870,6 +954,7 @@ def cancel_payment(payment_id):
 
 
 @app.get("/api/trainers")
+@login_required()
 def trainers():
     return jsonify(items=records("SELECT * FROM trainers ORDER BY id"))
 
@@ -943,6 +1028,11 @@ def create_booking():
         abort(404, description="Không tìm thấy hội viên.")
     if not record("SELECT id FROM trainers WHERE id=?", (data["trainer_id"],)):
         abort(404, description="Không tìm thấy huấn luyện viên.")
+    try:
+        trainer_id = int(data["trainer_id"])
+    except (TypeError, ValueError):
+        abort(400, description="Huấn luyện viên không hợp lệ.")
+    validate_trainer_schedule(trainer_id, data["booking_time"])
     get_package(package_id)
     if date_value(data["booking_date"], "tập") < date.today():
         abort(400, description="Ngày tập không được ở quá khứ.")
@@ -999,6 +1089,7 @@ def manage_booking(booking_id):
             try:
                 member_id = int(data["member_id"])
                 package_id = int(data["package_id"])
+                trainer_id = int(data["trainer_id"])
             except (TypeError, ValueError):
                 abort(400, description="Hội viên hoặc gói tập không hợp lệ.")
             if not record("SELECT id FROM users WHERE id=? AND role='member'", (member_id,)):
@@ -1006,10 +1097,19 @@ def manage_booking(booking_id):
             get_package(package_id)
             if not has_booking_package(member_id, package_id, False):
                 abort(400, description="Hội viên chưa có thẻ còn hạn cho gói tập đã chọn.")
+            if date_value(data["booking_date"], "tập") < date.today():
+                abort(400, description="Ngày tập không được ở quá khứ.")
+            validate_trainer_schedule(trainer_id, data["booking_time"])
+            if record(
+                """SELECT id FROM bookings WHERE trainer_id=? AND booking_date=? AND booking_time=?
+                  AND status!='Đã hủy' AND id!=? LIMIT 1""",
+                (trainer_id, data["booking_date"], data["booking_time"], booking_id),
+            ):
+                abort(409, description="Huấn luyện viên đã có lịch ở khung giờ này.")
             db().execute(
                 """UPDATE bookings SET member_id=?,package_id=?,trainer_id=?,booking_date=?,booking_time=?,note=?
                    WHERE id=?""",
-                (member_id, package_id, data["trainer_id"], data["booking_date"], data["booking_time"],
+                (member_id, package_id, trainer_id, data["booking_date"], data["booking_time"],
                  data.get("note", "").strip(), booking_id),
             )
     db().commit()
@@ -1035,10 +1135,23 @@ def feedback_list():
 def create_feedback():
     data = body()
     required(data, "category", "content")
+    package_id = data.get("package_id")
+    if package_id not in ("", None):
+        try:
+            package_id = int(package_id)
+        except (TypeError, ValueError):
+            abort(400, description="Gói tập không hợp lệ.")
+        if not record(
+            "SELECT id FROM cards WHERE member_id=? AND package_id=? LIMIT 1",
+            (request.environ["gym_user"]["id"], package_id),
+        ):
+            abort(400, description="Bạn chỉ có thể phản hồi về gói tập đã đăng ký.")
+    else:
+        package_id = None
     cursor = db().execute(
         """INSERT INTO feedback (member_id,package_id,created_at,category,content)
            VALUES (?,?,?,?,?)""",
-        (request.environ["gym_user"]["id"], data.get("package_id") or None, date.today().isoformat(),
+        (request.environ["gym_user"]["id"], package_id, date.today().isoformat(),
          data["category"].strip(), data["content"].strip()),
     )
     db().commit()
@@ -1070,6 +1183,7 @@ def manage_feedback(feedback_id):
 
 
 @app.get("/api/exercises")
+@login_required()
 def exercise_list():
     return jsonify(items=records("SELECT * FROM exercises ORDER BY id"))
 
