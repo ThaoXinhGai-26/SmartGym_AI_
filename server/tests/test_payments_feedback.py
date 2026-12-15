@@ -60,7 +60,7 @@ class PaymentsAndFeedbackApiTests(GymMasterTestCase):
         self.assertEqual(response.json["item"]["status"], "Chờ thanh toán")
         cards = self.client.get("/api/cards")
         self.assertEqual(cards.status_code, 200)
-        self.assertTrue(any(card["package_id"] == 1 for card in cards.json["items"]))
+        self.assertFalse(any(card["package_id"] == 1 for card in cards.json["items"]))
         payments = self.client.get("/api/my-payments")
         self.assertEqual(payments.status_code, 200)
         self.assertEqual(payments.json["items"][0]["status"], "Chờ thanh toán")

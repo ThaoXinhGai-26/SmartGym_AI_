@@ -7,19 +7,55 @@ from database import connect
 class CardsAndBookingsApiTests(GymMasterTestCase):
 
     def test_member_registration_saves_selected_gender(self):
-        registration = self.client.post(
-            "/api/register",
-            json={
+        registration = self.register_with_otp(
+            {
                 "name": "Hội viên kiểm tra giới tính",
                 "email": "gender-test@gym.vn",
                 "phone": "0999999998",
                 "password": "123456",
                 "gender": "Nữ",
-            },
+                "birthdate": "1998-08-15",
+            }
         )
 
         self.assertEqual(registration.status_code, 201)
         self.assertEqual(registration.json["user"]["gender"], "Nữ")
+
+    def test_member_can_register_different_packages_but_not_duplicate_active_package(self):
+        self.login("nguoitap@gym.vn")
+        first = self.client.post(
+            "/api/checkout",
+            json={"package_id": 1, "method": "cash"},
+        )
+        self.assertEqual(first.status_code, 201)
+
+        duplicate = self.client.post(
+            "/api/checkout",
+            json={"package_id": 1, "method": "qr"},
+        )
+        self.assertEqual(duplicate.status_code, 409)
+        self.assertIn("đã có gói này còn hạn", duplicate.json["error"])
+
+        different = self.client.post(
+            "/api/checkout",
+            json={"package_id": 3, "method": "qr"},
+        )
+        self.assertEqual(different.status_code, 201)
+
+    def test_staff_cannot_create_duplicate_active_package_card(self):
+        self.login("nhanvien@gym.vn")
+        payload = {
+            "member_id": 1,
+            "package_id": 2,
+            "issued_at": date.today().isoformat(),
+            "expires_at": (date.today() + timedelta(days=30)).isoformat(),
+        }
+        rejected = self.client.post("/api/cards", json=payload)
+        self.assertEqual(rejected.status_code, 409)
+
+        payload["package_id"] = 1
+        accepted = self.client.post("/api/cards", json=payload)
+        self.assertEqual(accepted.status_code, 201)
 
     def test_staff_can_extend_lock_unlock_and_delete_card(self):
         self.login("nhanvien@gym.vn")
@@ -69,7 +105,7 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
             for card_id in temporary_ids:
                 connection.execute(
                     """INSERT INTO cards (id,member_id,package_id,issued_at,expires_at)
-                       VALUES (?,1,1,?,?)""",
+                       VALUES (?,1,3,?,?)""",
                     (card_id, date.today().isoformat(),
                      (date.today() + timedelta(days=30)).isoformat()),
                 )
@@ -246,14 +282,14 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
         self.assertNotIn(card_id, remaining_ids)
 
     def test_member_cannot_book_new_online_membership_until_staff_confirms_payment(self):
-        registration = self.client.post(
-            "/api/register",
-            json={
+        registration = self.register_with_otp(
+            {
                 "name": "Hội viên mới",
                 "email": "hoivienmoi@gym.vn",
                 "phone": "0912345678",
                 "password": "123456",
-            },
+                "birthdate": "1998-08-15",
+            }
         )
         self.assertEqual(registration.status_code, 201)
         checkout = self.client.post(
@@ -263,6 +299,9 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
         self.assertEqual(checkout.status_code, 201)
         payment = checkout.json["item"]
         self.assertEqual(payment["status"], "Đã thanh toán")
+        self.assertFalse(any(
+            card["id"] == payment["card_id"] for card in self.client.get("/api/cards").json["items"]
+        ))
 
         booking = {
             "package_id": 1,
@@ -282,6 +321,11 @@ class CardsAndBookingsApiTests(GymMasterTestCase):
 
         self.client.post("/api/logout", json={})
         self.login("hoivienmoi@gym.vn")
+        card = next(
+            card for card in self.client.get("/api/cards").json["items"]
+            if card["id"] == payment["card_id"]
+        )
+        self.assertEqual(card["locked"], 0)
         response = self.client.post("/api/bookings", json=booking)
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json["item"]["package_name"], "Starter")

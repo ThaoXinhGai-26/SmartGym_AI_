@@ -95,6 +95,30 @@ def create_tables(db: sqlite3.Connection) -> None:
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS password_reset_otps (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            code_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            consumed_at TEXT
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_password_reset_active_user
+            ON password_reset_otps(user_id) WHERE consumed_at IS NULL;
+        CREATE TABLE IF NOT EXISTS registration_otps (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            code_hash TEXT NOT NULL,
+            payload TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            consumed_at TEXT
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_registration_active_contact
+            ON registration_otps(email, phone) WHERE consumed_at IS NULL;
         """
     )
 

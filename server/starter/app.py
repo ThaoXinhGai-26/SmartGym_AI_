@@ -1,6 +1,9 @@
 import json
+import hashlib
+import hmac
 import os
 import re
+import secrets
 import sqlite3
 import threading
 import time
@@ -32,6 +35,8 @@ CARD_LOCK_REASONS = (
     "Nguy cơ mất an toàn",
     "Khác",
 )
+MINIMUM_MEMBER_AGE = 13
+ALLOWED_GENDERS = ("Nam", "Nữ", "Khác")
 
 
 def db():
@@ -207,6 +212,17 @@ def has_booking_package(member_id, package_id, require_staff_confirmation):
     return record(sql + " LIMIT 1", values) is not None
 
 
+def reject_duplicate_active_package(member_id, package_id):
+    duplicate = record(
+        """SELECT id FROM cards
+           WHERE member_id=? AND package_id=? AND expires_at>=?
+           LIMIT 1""",
+        (member_id, package_id, date.today().isoformat()),
+    )
+    if duplicate:
+        abort(409, description="Hội viên đã có gói này còn hạn. Vui lòng gia hạn thẻ hiện tại.")
+
+
 def next_card_id():
     return db().execute(
         """SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM cards WHERE id=1) THEN 1
@@ -313,8 +329,24 @@ def valid_birthdate(data):
     birthdate = data.get("birthdate")
     if birthdate:
         parsed = date_value(birthdate, "sinh")
-        if parsed > date.today():
+        today = date.today()
+        if parsed > today:
             abort(400, description="Ngày sinh không được là ngày trong tương lai.")
+        age = today.year - parsed.year - ((today.month, today.day) < (parsed.month, parsed.day))
+        if age < MINIMUM_MEMBER_AGE:
+            abort(400, description=f"Hội viên phải từ {MINIMUM_MEMBER_AGE} tuổi trở lên mới được đăng ký tập.")
+
+
+def valid_gender(data):
+    gender = data.get("gender", "")
+    if gender is None:
+        gender = ""
+    if not isinstance(gender, str):
+        abort(400, description="Giới tính không hợp lệ. Vui lòng chọn Nam, Nữ hoặc Khác.")
+    gender = gender.strip()
+    if gender and gender not in ALLOWED_GENDERS:
+        abort(400, description="Giới tính không hợp lệ. Vui lòng chọn Nam, Nữ hoặc Khác.")
+    data["gender"] = gender
 
 
 @app.route("/")
@@ -454,18 +486,210 @@ def logout():
     return jsonify(status="ok")
 
 
-@app.post("/api/register")
-def register():
+@app.post("/api/forgot-password")
+def forgot_password():
     data = body()
-    required(data, "name", "email", "phone", "password")
+    required(data, "email", "phone")
+    if not isinstance(data["email"], str) or not isinstance(data["phone"], str):
+        abort(400, description="Email và số điện thoại không hợp lệ.")
+    email = data["email"].strip()
+    phone = data["phone"].strip()
+    user = record(
+        """SELECT id FROM users
+           WHERE email=? COLLATE NOCASE AND phone=? AND role='member' AND active=1""",
+        (email, phone),
+    )
+    otp = f"{secrets.randbelow(1_000_000):06d}"
+    now = datetime.now(timezone.utc)
+    if user:
+        db().execute(
+            """UPDATE password_reset_otps SET consumed_at=?
+               WHERE user_id=? AND consumed_at IS NULL""",
+            (now.isoformat(timespec="seconds"), user["id"]),
+        )
+        db().execute(
+            """INSERT INTO password_reset_otps (user_id,code_hash,created_at,expires_at)
+               VALUES (?,?,?,?)""",
+            (user["id"], password_reset_otp_hash(user["id"], otp),
+             now.isoformat(timespec="seconds"),
+             (now + timedelta(minutes=5)).isoformat(timespec="seconds")),
+        )
+        db().commit()
+    return jsonify(
+        message="Mã OTP mô phỏng đã được tạo. Mã có hiệu lực trong 5 phút.",
+        demo_otp=otp,
+    )
+
+
+def password_reset_otp_hash(user_id, otp):
+    message = f"{user_id}:{otp}".encode()
+    secret = str(app.secret_key).encode()
+    return hmac.new(secret, message, hashlib.sha256).hexdigest()
+
+
+def registration_otp_hash(email, phone, otp):
+    message = f"registration:{email.lower()}:{phone}:{otp}".encode()
+    secret = str(app.secret_key).encode()
+    return hmac.new(secret, message, hashlib.sha256).hexdigest()
+
+
+def validate_registration_data(data):
+    required(data, "name", "email", "phone", "password", "birthdate")
+    if not all(isinstance(data[field], str) for field in ("name", "email", "phone", "password", "birthdate")):
+        abort(400, description="Thông tin đăng ký không hợp lệ.")
     valid_contact(data)
+    valid_birthdate(data)
+    valid_gender(data)
     if len(data["password"]) < 6:
         abort(400, description="Mật khẩu cần có ít nhất 6 ký tự.")
+    email = data["email"].strip()
+    phone = data["phone"].strip()
+    if record("SELECT id FROM users WHERE email=? COLLATE NOCASE", (email,)):
+        abort(409, description="Email đã được sử dụng.")
+    if record("SELECT id FROM users WHERE phone=?", (phone,)):
+        abort(409, description="Số điện thoại đã được sử dụng.")
+    return data
+
+
+@app.post("/api/reset-password")
+def reset_password():
+    data = body()
+    required(data, "email", "phone", "otp", "new_password")
+    if not all(isinstance(data[key], str) for key in ("email", "phone", "otp", "new_password")):
+        abort(400, description="Thông tin khôi phục mật khẩu không hợp lệ.")
+    if not re.fullmatch(r"\d{6}", data["otp"]):
+        abort(400, description="Mã OTP không hợp lệ hoặc đã hết hạn.")
+    if len(data["new_password"]) < 6:
+        abort(400, description="Mật khẩu mới cần có ít nhất 6 ký tự.")
+    user = record(
+        """SELECT id FROM users
+           WHERE email=? COLLATE NOCASE AND phone=? AND role='member' AND active=1""",
+        (data["email"].strip(), data["phone"].strip()),
+    )
+    if not user:
+        abort(400, description="Mã OTP không hợp lệ hoặc đã hết hạn.")
+    otp_record = record(
+        """SELECT id,code_hash,expires_at,attempts FROM password_reset_otps
+           WHERE user_id=? AND consumed_at IS NULL""",
+        (user["id"],),
+    )
+    now = datetime.now(timezone.utc)
+    if not otp_record or datetime.fromisoformat(otp_record["expires_at"]) <= now:
+        abort(400, description="Mã OTP không hợp lệ hoặc đã hết hạn.")
+    if otp_record["attempts"] >= 5:
+        db().execute(
+            "UPDATE password_reset_otps SET consumed_at=? WHERE id=?",
+            (now.isoformat(timespec="seconds"), otp_record["id"]),
+        )
+        db().commit()
+        abort(400, description="Bạn đã nhập sai OTP quá nhiều lần. Hãy yêu cầu mã mới.")
+    if not hmac.compare_digest(
+        otp_record["code_hash"], password_reset_otp_hash(user["id"], data["otp"])
+    ):
+        attempts = otp_record["attempts"] + 1
+        db().execute(
+            "UPDATE password_reset_otps SET attempts=?,consumed_at=? WHERE id=?",
+            (attempts, now.isoformat(timespec="seconds") if attempts >= 5 else None,
+             otp_record["id"]),
+        )
+        db().commit()
+        abort(400, description=(
+            "Bạn đã nhập sai OTP quá nhiều lần. Hãy yêu cầu mã mới."
+            if attempts >= 5 else "Mã OTP không chính xác."
+        ))
+    db().execute(
+        "UPDATE users SET password_hash=? WHERE id=?",
+        (generate_password_hash(data["new_password"]), user["id"]),
+    )
+    db().execute(
+        "UPDATE password_reset_otps SET consumed_at=? WHERE id=?",
+        (now.isoformat(timespec="seconds"), otp_record["id"]),
+    )
+    db().commit()
+    return jsonify(message="Đã đặt lại mật khẩu. Bạn có thể đăng nhập bằng mật khẩu mới.")
+
+
+@app.post("/api/register/request-otp")
+@app.post("/api/register/send-otp")
+def request_registration_otp():
+    data = body()
+    validate_registration_data(data)
+    email = data["email"].strip()
+    phone = data["phone"].strip()
+    otp = f"{secrets.randbelow(1_000_000):06d}"
+    now = datetime.now(timezone.utc)
+    db().execute(
+        """UPDATE registration_otps SET consumed_at=?
+           WHERE email=? COLLATE NOCASE AND phone=? AND consumed_at IS NULL""",
+        (now.isoformat(timespec="seconds"), email, phone),
+    )
+    db().execute(
+        """INSERT INTO registration_otps
+           (email,phone,code_hash,payload,created_at,expires_at)
+           VALUES (?,?,?,?,?,?)""",
+        (email, phone, registration_otp_hash(email, phone, otp),
+         json.dumps(data, ensure_ascii=False), now.isoformat(timespec="seconds"),
+         (now + timedelta(minutes=5)).isoformat(timespec="seconds")),
+    )
+    db().commit()
+    return jsonify(
+        message="Mã OTP mô phỏng đã được tạo. Mã có hiệu lực trong 5 phút.",
+        demo_otp=otp,
+    )
+
+
+@app.post("/api/register")
+@app.post("/api/register/verify-otp")
+def register():
+    data = body()
+    required(data, "email", "phone", "otp")
+    if not all(isinstance(data[field], str) for field in ("email", "phone", "otp")):
+        abort(400, description="Thông tin xác thực OTP không hợp lệ.")
+    if not re.fullmatch(r"\d{6}", data["otp"]):
+        abort(400, description="Mã OTP không hợp lệ hoặc đã hết hạn.")
+    email = data["email"].strip()
+    phone = data["phone"].strip()
+    otp_record = record(
+        """SELECT id,code_hash,payload,expires_at,attempts FROM registration_otps
+           WHERE email=? COLLATE NOCASE AND phone=? AND consumed_at IS NULL""",
+        (email, phone),
+    )
+    now = datetime.now(timezone.utc)
+    if not otp_record or datetime.fromisoformat(otp_record["expires_at"]) <= now:
+        abort(400, description="Mã OTP không hợp lệ hoặc đã hết hạn.")
+    if otp_record["attempts"] >= 5:
+        db().execute(
+            "UPDATE registration_otps SET consumed_at=? WHERE id=?",
+            (now.isoformat(timespec="seconds"), otp_record["id"]),
+        )
+        db().commit()
+        abort(400, description="Bạn đã nhập sai OTP quá nhiều lần. Hãy yêu cầu mã mới.")
+    if not hmac.compare_digest(
+        otp_record["code_hash"], registration_otp_hash(email, phone, data["otp"])
+    ):
+        attempts = otp_record["attempts"] + 1
+        db().execute(
+            "UPDATE registration_otps SET attempts=?,consumed_at=? WHERE id=?",
+            (attempts, now.isoformat(timespec="seconds") if attempts >= 5 else None,
+             otp_record["id"]),
+        )
+        db().commit()
+        abort(400, description=(
+            "Bạn đã nhập sai OTP quá nhiều lần. Hãy yêu cầu mã mới."
+            if attempts >= 5 else "Mã OTP không chính xác."
+        ))
+    pending = json.loads(otp_record["payload"])
+    validate_registration_data(pending)
     cursor = db().execute(
-        """INSERT INTO users (name,email,phone,password_hash,role,gender,address)
-           VALUES (?,?,?,?, 'member', ?, ?)""",
-        (data["name"].strip(), data["email"].strip(), data["phone"].strip(),
-         generate_password_hash(data["password"]), data.get("gender", "Nam"), data.get("address", "").strip()),
+        """INSERT INTO users (name,email,phone,password_hash,role,gender,birthdate,address)
+           VALUES (?,?,?,?, 'member', ?, ?, ?)""",
+        (pending["name"].strip(), pending["email"].strip(), pending["phone"].strip(),
+         generate_password_hash(pending["password"]), pending.get("gender", "Nam"), pending["birthdate"],
+         pending.get("address", "").strip()),
+    )
+    db().execute(
+        "UPDATE registration_otps SET consumed_at=? WHERE id=?",
+        (now.isoformat(timespec="seconds"), otp_record["id"]),
     )
     db().commit()
     session["user_id"] = cursor.lastrowid
@@ -492,8 +716,10 @@ def change_password():
 @login_required()
 def profile():
     data = body()
-    required(data, "name", "email", "phone")
+    required(data, "name", "email", "phone", "birthdate")
     valid_contact(data)
+    valid_birthdate(data)
+    valid_gender(data)
     db().execute(
         """UPDATE users SET name=?,email=?,phone=?,gender=?,birthdate=?,address=? WHERE id=?""",
         (data["name"].strip(), data["email"].strip(), data["phone"].strip(),
@@ -571,9 +797,10 @@ def members():
 @login_required("staff", "manager")
 def create_member():
     data = body()
-    required(data, "name", "email", "phone")
+    required(data, "name", "email", "phone", "birthdate")
     valid_contact(data)
     valid_birthdate(data)
+    valid_gender(data)
     cursor = db().execute(
         """INSERT INTO users (name,email,phone,password_hash,role,gender,birthdate,address)
            VALUES (?,?,?,?,'member',?,?,?)""",
@@ -592,9 +819,10 @@ def create_member():
 @login_required("staff", "manager")
 def update_member(member_id):
     data = body()
-    required(data, "name", "email", "phone")
+    required(data, "name", "email", "phone", "birthdate")
     valid_contact(data)
     valid_birthdate(data)
+    valid_gender(data)
     target = record("SELECT id FROM users WHERE id=? AND role='member'", (member_id,))
     if not target:
         abort(404, description="Không tìm thấy hội viên.")
@@ -635,6 +863,7 @@ def create_staff():
     data = body()
     required(data, "name", "email", "phone", "role", "position")
     valid_contact(data)
+    valid_gender(data)
     if data["role"] not in ("staff", "manager"):
         abort(400, description="Vai trò nhân sự không hợp lệ.")
     cursor = db().execute(
@@ -669,6 +898,7 @@ def manage_staff(user_id):
     else:
         required(data, "name", "email", "phone", "role", "position")
         valid_contact(data)
+        valid_gender(data)
         if data["role"] not in ("staff", "manager"):
             abort(400, description="Vai trò nhân sự không hợp lệ.")
         db().execute(
@@ -695,7 +925,13 @@ def cards():
              LEFT JOIN workout_plans w ON w.id=c.workout_plan_id"""
     values = ()
     if user["role"] == "member":
-        sql += " WHERE c.member_id=?"
+        sql += """ WHERE c.member_id=? AND NOT EXISTS (
+                       SELECT 1 FROM payments pending
+                       WHERE pending.card_id=c.id
+                         AND pending.payment_type='Đăng ký'
+                         AND pending.status IN ('Chờ thanh toán','Đã thanh toán')
+                         AND pending.staff_id IS NULL
+                   )"""
         values = (user["id"],)
     sql += " ORDER BY c.id DESC"
     return jsonify(items=records(sql, values))
@@ -713,6 +949,7 @@ def create_card():
         abort(404, description="Không tìm thấy hội viên.")
     get_package(int(data["package_id"]))
     db().execute("BEGIN IMMEDIATE")
+    reject_duplicate_active_package(data["member_id"], int(data["package_id"]))
     card_id = next_card_id()
     cursor = db().execute(
         """INSERT INTO cards (id,member_id,package_id,staff_id,workout_plan_id,issued_at,expires_at,locked)
@@ -847,7 +1084,7 @@ def payments():
 @login_required()
 def my_payments():
     user = request.environ["gym_user"]
-    sql = """SELECT p.*,u.name AS member_name,pkg.name AS package_name,c.member_id
+    sql = """SELECT p.*,u.name AS member_name,pkg.name AS package_name,c.member_id,c.package_id
              FROM payments p JOIN cards c ON c.id=p.card_id JOIN users u ON u.id=c.member_id
              JOIN packages pkg ON pkg.id=c.package_id"""
     values = ()
@@ -895,6 +1132,7 @@ def checkout():
         year, month = today.year + month_index // 12, month_index % 12 + 1
         expiry = date(year, month, min(today.day, monthrange(year, month)[1]))
         db().execute("BEGIN IMMEDIATE")
+        reject_duplicate_active_package(user_id, package["id"])
         card_id = next_card_id()
         cursor = db().execute(
             """INSERT INTO cards (id,member_id,package_id,issued_at,expires_at,locked)

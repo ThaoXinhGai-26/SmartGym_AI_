@@ -1,9 +1,13 @@
 const state = {
   user: null, view: "home", packages: [], members: [], cards: [], payments: [], trainers: [], publicStats: null,
   bookings: [], feedback: [], exercises: [], workouts: [], staff: [], overview: null, query: "",
-  assistantPending: false, assistantSuggestionRole: null, assistantHasSent: false
+  assistantPending: false, assistantSuggestionRole: null, assistantHasSent: false,
+  passwordResetOtp: "", passwordResetEmail: "", passwordResetPhone: "", passwordResetComplete: false,
+  registrationOtp: "", registrationEmail: "", registrationPhone: "",
+  exerciseQuery: "", exerciseGroup: "Tất cả"
 };
 const roles = { member: "Hội viên", staff: "Nhân viên", manager: "Quản lý" };
+const genderOptions = [["", "Chọn giới tính"], ["Nam", "Nam"], ["Nữ", "Nữ"], ["Khác", "Khác"]];
 const amenities = ["Điểm cấp nước", "Phòng thay đồ", "Sự kiện đặc biệt", "Dịch vụ Wifi", "Lớp tập Cardio", "Quán cà phê / sảnh", "Huấn luyện viên cá nhân", "Lớp tập thể dục nhóm", "Đồ giải khát"];
 const muscleGroups = ["Lưng", "Tim mạch", "Ngực", "Cẳng tay", "Cẳng chân", "Cổ", "Vai", "Bắp tay", "Bụng"];
 const cardLockReasons = ["Vi phạm nội quy phòng tập", "Chưa thanh toán", "Gây mất trật tự", "Nguy cơ mất an toàn", "Khác"];
@@ -45,6 +49,13 @@ const localDateString = date => [
   String(date.getDate()).padStart(2, "0")
 ].join("-");
 const today = () => localDateString(new Date());
+const minimumAgeBirthdate = () => {
+  const current = new Date();
+  const year = current.getFullYear() - 13;
+  const cutoff = new Date(year, current.getMonth(), current.getDate());
+  if (cutoff.getMonth() !== current.getMonth()) cutoff.setDate(0);
+  return localDateString(cutoff);
+};
 const addMonths = (value, months) => {
   const [year, month, day] = value.split("-").map(Number);
   const date = new Date(year, month - 1 + Number(months), 1);
@@ -75,6 +86,63 @@ async function api(url, options = {}) {
   const result = response.status === 204 ? {} : await response.json();
   if (!response.ok) throw new Error(result.error || `Yêu cầu thất bại (${response.status}).`);
   return result;
+}
+
+async function submitPasswordResetRequest(event) {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  try {
+    const result = await api("/api/forgot-password", { method: "POST", body: JSON.stringify(data) });
+    state.passwordResetEmail = data.email;
+    state.passwordResetPhone = data.phone;
+    state.passwordResetOtp = result.demo_otp;
+    state.passwordResetComplete = false;
+    render();
+  } catch (error) { toast(error.message, true); }
+}
+
+async function submitNewPassword(event) {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  if (data.new_password !== data.confirm_password) {
+    toast("Mật khẩu xác nhận không khớp.", true);
+    return;
+  }
+  delete data.confirm_password;
+  try {
+    await api("/api/reset-password", { method: "POST", body: JSON.stringify(data) });
+    state.passwordResetOtp = "";
+    state.passwordResetComplete = true;
+    render();
+    toast("Đặt lại mật khẩu thành công.");
+  } catch (error) { toast(error.message, true); }
+}
+
+async function submitRegistrationRequest(event) {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  try {
+    const result = await api("/api/register/request-otp", { method: "POST", body: JSON.stringify(data) });
+    state.registrationOtp = result.demo_otp;
+    state.registrationEmail = data.email;
+    state.registrationPhone = data.phone;
+    render();
+  } catch (error) { toast(error.message, true); }
+}
+
+async function submitRegistrationOtp(event) {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+  try {
+    await api("/api/register", { method: "POST", body: JSON.stringify(data) });
+    state.registrationOtp = "";
+    state.registrationEmail = "";
+    state.registrationPhone = "";
+    state.view = "home";
+    await reload();
+    render();
+    toast("Đăng ký thành công.");
+  } catch (error) { toast(error.message, true); }
 }
 
 function toast(message, failed = false) {
@@ -127,7 +195,7 @@ function formModal(title, fields, initial = {}, saveLabel = "Lưu", description 
       (field.max === "today" ? data.birthdate > today() : field.max && data.birthdate > field.max)
     );
     if (invalidBirthdateField) {
-      toast("Ngày sinh không được là ngày trong tương lai.", true);
+      toast("Hội viên phải từ 13 tuổi trở lên mới được đăng ký tập.", true);
       return;
     }
     const endpoint = event.currentTarget.dataset.endpoint || "";
@@ -175,19 +243,23 @@ async function reload() {
     state.members = [];
     state.cards = [];
     state.payments = [];
+    state.trainers = [];
     state.bookings = [];
     state.feedback = [];
+    state.exercises = [];
     state.workouts = [];
     state.staff = [];
     state.overview = null;
   }
   const tasks = [
     api("/api/packages").then(result => { state.packages = result.items; }),
-    api("/api/trainers").then(result => { state.trainers = result.items; }),
-    api("/api/exercises").then(result => { state.exercises = result.items; }),
     api("/api/public-stats").then(result => { state.publicStats = result.stats; })
   ];
   if (state.user) {
+    tasks.push(
+      api("/api/trainers").then(result => { state.trainers = result.items; }),
+      api("/api/exercises").then(result => { state.exercises = result.items; })
+    );
     tasks.push(api("/api/cards").then(result => { state.cards = result.items; }));
     tasks.push(api("/api/bookings").then(result => { state.bookings = result.items; }));
     tasks.push(api("/api/feedback").then(result => { state.feedback = result.items; }));
@@ -310,8 +382,18 @@ $("#assistant-form").addEventListener("submit", async event => {
   }
 });
 
-function go(view) {
+async function go(view) {
   state.view = view;
+  if (view === "forgot-password") {
+    state.passwordResetOtp = "";
+    state.passwordResetEmail = "";
+    state.passwordResetPhone = "";
+    state.passwordResetComplete = false;
+  }
+  if (view === "cards" && state.user && state.user.role === "member") {
+    try { await reload(); }
+    catch (error) { toast(error.message, true); }
+  }
   render();
 }
 
@@ -352,9 +434,20 @@ function packagesView(manage = state.user && state.user.role !== "member") {
     (item.amenities || []).map(index => esc(amenities[index] || "Tiện ích phòng tập")).join(", ") || "—",
     `<div class="actions">${button("Sửa", `packageForm(${item.id})`)}${button("Xóa", `deleteItem('/api/packages/${item.id}')`, "danger")}</div>`
   ]))}</div>`;
-  return `${header("Các gói tập")}<div class="grid">${packages.map((item, index) =>
-    `<article class="card package-card ${index === 1 ? "popular" : ""}"><h3>${index === 1 ? "💎 " : "🏋️ "}${esc(item.name)}</h3><div class="package-price">${money(item.price)} <small class="muted">/ ${item.duration_months} tháng</small></div><p class="muted">${esc(item.description)}</p><ul>${(item.amenities || []).map(i => `<li>${esc(amenities[i] || "Tiện ích phòng tập")}</li>`).join("")}</ul><button class="button" onclick="choosePackage(${item.id})">${state.user ? "Đăng ký / gia hạn" : "Đăng nhập để đăng ký"}</button></article>`
-  ).join("")}</div>`;
+  return `${header("Các gói tập")}<div class="grid">${packages.map((item, index) => {
+    const alreadyHasPackage = state.user && state.user.role === "member" &&
+      state.cards.some(card => card.package_id === item.id && card.expires_at >= today());
+    const pendingPackage = state.user && state.user.role === "member" &&
+      state.payments.some(payment => payment.package_id === item.id &&
+        payment.payment_type === "Đăng ký" && !payment.staff_id &&
+        ["Chờ thanh toán", "Đã thanh toán"].includes(payment.status));
+    const packageAction = alreadyHasPackage
+      ? `<button class="button secondary" disabled>Đã có gói này</button>`
+      : pendingPackage
+        ? `<button class="button secondary" disabled>Chờ xác nhận</button>`
+      : `<button class="button" onclick="choosePackage(${item.id})">${state.user ? "Đăng ký / gia hạn" : "Đăng nhập để đăng ký"}</button>`;
+    return `<article class="card package-card ${index === 1 ? "popular" : ""}"><h3>${index === 1 ? "💎 " : "🏋️ "}${esc(item.name)}</h3><div class="package-price">${money(item.price)} <small class="muted">/ ${item.duration_months} tháng</small></div><p class="muted">${esc(item.description)}</p><ul>${(item.amenities || []).map(i => `<li>${esc(amenities[i] || "Tiện ích phòng tập")}</li>`).join("")}</ul>${packageAction}</article>`;
+  }).join("")}</div>`;
 }
 
 function cardTable(cards, member = false) {
@@ -363,9 +456,27 @@ function cardTable(cards, member = false) {
       `T${String(card.id).padStart(3, "0")}`, ...(member ? [] : [esc(card.member_name)]), esc(card.package_name),
       dateText(card.issued_at), dateText(card.expires_at), tag(cardStatus(card)), ...(member ? [] : [esc(card.lock_reason || "—")]),
       member
-        ? `<div class="actions">${button("Gia hạn", `choosePackage(${card.package_id},${card.id})`)} ${card.workout_name ? `<span class="muted">${esc(card.workout_name)}</span>` : ""}</div>`
+        ? `<div class="actions">${button("Xem thẻ", `viewMembershipCard(${card.id})`)}${button("Gia hạn", `choosePackage(${card.package_id},${card.id})`)} ${card.workout_name ? `<span class="muted">${esc(card.workout_name)}</span>` : ""}</div>`
         : `<div class="actions">${button("Gia hạn", `extendCard(${card.id})`)}${button(card.locked ? "Mở khóa" : "Khóa", `toggleCard(${card.id},${card.locked ? "false" : "true"})`)}${button("Xóa", `deleteItem('/api/cards/${card.id}')`, "danger")}</div>`
     ]));
+}
+
+function viewMembershipCard(cardId) {
+  const card = state.cards.find(item => item.id === cardId);
+  if (!card) return toast("Không tìm thấy thẻ tập.", true);
+  showModal(`<h3>Thẻ hội viên</h3>
+    <div class="membership-card-preview">
+      <div class="membership-card-brand">🏋️ GymMaster</div>
+      <div class="membership-card-number">T${String(card.id).padStart(3, "0")}</div>
+      <div class="membership-card-name">${esc(state.user.name)}</div>
+      <div class="membership-card-package">${esc(card.package_name)}</div>
+      <div class="membership-card-dates">
+        <div><small>NGÀY CẤP</small><strong>${dateText(card.issued_at)}</strong></div>
+        <div><small>CÓ HIỆU LỰC ĐẾN</small><strong>${dateText(card.expires_at)}</strong></div>
+      </div>
+    </div>
+    <p style="margin-top:14px">Trạng thái: ${tag(cardStatus(card))}</p>
+    <div class="modal-actions"><button class="button secondary" onclick="closeModal()">Đóng</button></div>`);
 }
 
 function membersView() {
@@ -382,11 +493,18 @@ function membersView() {
 }
 
 function cardsView() {
-  if (state.user.role === "member")   return `${header("Thẻ & thanh toán")}<div class="card">${cardTable(state.cards, true)}</div>
+  if (state.user.role === "member") {
+    const pendingRegistration = state.payments.some(payment =>
+      payment.payment_type === "Đăng ký" && !payment.staff_id &&
+      ["Chờ thanh toán", "Đã thanh toán"].includes(payment.status)
+    );
+    return `${header("Thẻ & thanh toán")}${pendingRegistration ? `<p class="muted">Giao dịch đang chờ nhân viên xác nhận. Thẻ tập sẽ hiển thị tại đây sau khi được xác nhận.</p>` : ""}
+  <div class="card">${cardTable(state.cards, true)}</div>
   <div class="card"><h3>Lịch sử thanh toán</h3>${table(["Mã", "Gói", "Ngày", "Tổng tiền", "Phương thức", "Trạng thái", "Hóa đơn"],
     state.payments.map(payment => [`TT${payment.id}`, esc(payment.package_name), dateText(payment.paid_at), money(payment.amount),
       esc(payment.method), tag(paymentDisplayStatus(payment)),
       payment.status === "Đã thanh toán" && payment.staff_id ? button("In hóa đơn", `printInvoice(${payment.id})`) : "—"]))}</div>`;
+  }
   return `${header("Quản lý thẻ tập", `<button class="button" onclick="cardForm()">+ Tạo thẻ tập</button>`)}<div class="card">${cardTable(state.cards)}</div>`;
 }
 
@@ -428,10 +546,50 @@ function feedbackView() {
 function exercisesView() {
   const canEdit = state.user && state.user.role !== "member";
   const groups = [...new Set(state.exercises.map(item => item.muscle_group))];
-  return `${header("Bài tập dành cho mục tiêu của bạn", canEdit ? `<button class="button" onclick="exerciseForm()">+ Thêm bài tập</button>` : "")}<div class="chips">${groups.map(group => `<span class="tag">${esc(group)}</span>`).join(" ")}</div>
-    <div class="grid">${state.exercises.map(item => `<div class="card exercise-card">${item.video_url
-      ? `<div class="exercise-video"><iframe src="${youtubeEmbedUrl(item.video_url)}" title="Video hướng dẫn ${esc(item.name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
-      : `<div class="exercise-video-empty">${canEdit ? "Chưa có video hướng dẫn. Hãy thêm liên kết YouTube." : "Video hướng dẫn chưa được cập nhật."}</div>`}${tag(item.muscle_group)}<h3 style="margin-top:10px">${esc(item.name)}</h3><p class="muted">${esc(item.instructions || "3 hiệp × 12 lần, nghỉ 60 giây giữa các hiệp.")}</p>${canEdit ? `<div class="actions">${button("Sửa", `exerciseForm(${item.id})`)}${button("Xóa", `deleteItem('/api/exercises/${item.id}')`, "danger")}</div>` : ""}</div>`).join("")}</div>`;
+  const query = state.exerciseQuery.trim().toLowerCase();
+  const visible = state.exercises.filter(item => {
+    const matchesGroup = state.exerciseGroup === "Tất cả" || item.muscle_group === state.exerciseGroup;
+    const matchesQuery = !query ||
+      item.name.toLowerCase().includes(query) ||
+      item.muscle_group.toLowerCase().includes(query) ||
+      (item.instructions || "").toLowerCase().includes(query);
+    return matchesGroup && matchesQuery;
+  });
+  const renderCard = item => `<div class="card exercise-card">${item.video_url
+    ? `<div class="exercise-video"><iframe src="${youtubeEmbedUrl(item.video_url)}" title="Video hướng dẫn ${esc(item.name)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+    : `<div class="exercise-video-empty">${canEdit ? "Chưa có video hướng dẫn. Hãy thêm liên kết YouTube." : "Video hướng dẫn chưa được cập nhật."}</div>`}${tag(item.muscle_group)}<h3 style="margin-top:10px">${esc(item.name)}</h3><p class="muted">${esc(item.instructions || "3 hiệp × 12 lần, nghỉ 60 giây giữa các hiệp.")}</p>${canEdit ? `<div class="actions">${button("Sửa", `exerciseForm(${item.id})`)}${button("Xóa", `deleteItem('/api/exercises/${item.id}')`, "danger")}</div>` : ""}</div>`;
+  const content = state.exerciseGroup === "Tất cả"
+    ? `<div class="grid">${visible.map(renderCard).join("")}</div>`
+    : (() => {
+        const items = visible.filter(item => item.muscle_group === state.exerciseGroup);
+        return items.length
+          ? `<section class="exercise-section"><div class="exercise-section-head"><h3>${esc(state.exerciseGroup)}</h3><span class="muted">${items.length} bài tập</span></div><div class="grid">${items.map(renderCard).join("")}</div></section>`
+          : "";
+      })();
+  return `${header("Bài tập dành cho mục tiêu của bạn", canEdit ? `<button class="button" onclick="exerciseForm()">+ Thêm bài tập</button>` : "")}
+    <div class="exercise-toolbar">
+      <input id="exercise-search" type="search" placeholder="Tìm bài tập, nhóm cơ hoặc hướng dẫn..." value="${esc(state.exerciseQuery)}" oninput="setExerciseQuery(this.value)">
+    </div>
+    <div class="exercise-chips chips">
+      ${["Tất cả", ...groups].map(group => `<button type="button" class="exercise-chip ${state.exerciseGroup === group ? "active" : ""}" onclick="setExerciseGroup('${esc(group)}')">${esc(group)}</button>`).join("")}
+    </div>
+    ${visible.length ? content : `<div class="card empty">Không tìm thấy bài tập phù hợp.</div>`}`;
+}
+
+function setExerciseGroup(group) {
+  state.exerciseGroup = group;
+  render();
+}
+
+function setExerciseQuery(query) {
+  const cursor = query.length;
+  state.exerciseQuery = query;
+  render();
+  const input = $("#exercise-search");
+  if (input) {
+    input.focus();
+    input.setSelectionRange(cursor, cursor);
+  }
 }
 
 function youtubeEmbedUrl(value) {
@@ -468,20 +626,43 @@ function staffView() {
 }
 
 function loginView() {
-  return `<div class="card login-card"><h2>Đăng nhập</h2><form onsubmit="login(event)"><label>Email</label><input name="email" type="email" value="nguoitap@gym.vn" required><label>Mật khẩu</label><input name="password" type="password" value="123456" required><br><br><button class="button full">Đăng nhập</button></form>
+  return `<div class="card login-card"><h2>Đăng nhập</h2><form onsubmit="login(event)"><label>Email</label><input name="email" type="email" value="nguoitap@gym.vn" required><label>Mật khẩu</label><input name="password" type="password" value="123456" required><p style="text-align:right;margin:8px 0"><a href="#" onclick="event.preventDefault();go('forgot-password')">Quên mật khẩu?</a></p><button class="button full">Đăng nhập</button></form>
   <div class="demo"><b>Tài khoản demo (mật khẩu 123456)</b><br>nguoitap@gym.vn — Hội viên<br>nhanvien@gym.vn — Nhân viên<br>quanly@gym.vn — Quản lý</div></div>`;
 }
 
+function forgotPasswordView() {
+  if (state.passwordResetComplete) {
+    return `<div class="card login-card"><h2>Đã đổi mật khẩu</h2><p>Bạn có thể đăng nhập bằng mật khẩu mới.</p><button class="button full" onclick="go('login')">Quay lại đăng nhập</button></div>`;
+  }
+  if (state.passwordResetOtp) {
+    return `<div class="card login-card"><h2>Nhập mã OTP</h2><p class="muted">Mã OTP mô phỏng được gửi đến số điện thoại ${esc(state.passwordResetPhone)}. Mã có hiệu lực trong 5 phút.</p><div class="demo"><b>SMS mô phỏng</b><br>Mã OTP của bạn: <strong>${esc(state.passwordResetOtp)}</strong><br><small>Chế độ demo: mã hiển thị tại đây, chưa gửi SMS thật.</small></div>
+      <form id="reset-password-form"><input type="hidden" name="email" value="${esc(state.passwordResetEmail)}"><input type="hidden" name="phone" value="${esc(state.passwordResetPhone)}"><label>Mã OTP 6 số</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required><label>Mật khẩu mới (ít nhất 6 ký tự)</label><input name="new_password" type="password" minlength="6" required><label>Nhập lại mật khẩu mới</label><input name="confirm_password" type="password" minlength="6" required><br><br><button class="button full">Xác nhận đổi mật khẩu</button></form>
+      <p style="text-align:center;margin:14px 0 0"><a href="#" onclick="event.preventDefault();go('forgot-password')">Gửi mã khác</a></p></div>`;
+  }
+  return `<div class="card login-card"><h2>Quên mật khẩu?</h2><p class="muted">Nhập email và số điện thoại đã đăng ký để nhận mã OTP mô phỏng, sau đó tự đặt mật khẩu mới.</p><form id="forgot-password-form"><label>Email</label><input name="email" type="email" required><label>Số điện thoại</label><input name="phone" type="tel" required><br><br><button class="button full">Gửi mã OTP</button></form><p style="text-align:center;margin:14px 0 0"><a href="#" onclick="event.preventDefault();go('login')">Quay lại đăng nhập</a></p></div>`;
+}
+
 function registerView() {
-  return `<div class="card login-card"><h2>Tạo tài khoản hội viên</h2><form onsubmit="register(event)"><label>Họ tên</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Số điện thoại</label><input name="phone" required><label>Mật khẩu (ít nhất 6 ký tự)</label><input name="password" type="password" minlength="6" required><label>Giới tính</label><select name="gender" required><option value="">Chọn giới tính</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select><label>Địa chỉ</label><input name="address"><br><br><button class="button full">Đăng ký</button></form></div>`;
+  if (state.registrationOtp) {
+    return `<div class="card login-card"><h2>Xác thực đăng ký</h2><p class="muted">Mã OTP mô phỏng được gửi đến số điện thoại ${esc(state.registrationPhone)}. Mã có hiệu lực trong 5 phút.</p><div class="demo"><b>SMS mô phỏng</b><br>Mã OTP của bạn: <strong>${esc(state.registrationOtp)}</strong><br><small>Chế độ demo: mã hiển thị tại đây, chưa gửi SMS thật.</small></div>
+      <form id="registration-otp-form"><input type="hidden" name="email" value="${esc(state.registrationEmail)}"><input type="hidden" name="phone" value="${esc(state.registrationPhone)}"><label>Mã OTP 6 số</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required><br><br><button class="button full">Xác nhận đăng ký</button></form>
+      <p style="text-align:center;margin:14px 0 0"><a href="#" onclick="event.preventDefault();state.registrationOtp='';render()">Quay lại</a></p></div>`;
+  }
+  return `<div class="card login-card"><h2>Tạo tài khoản hội viên</h2><form id="registration-request-form"><label>Họ tên</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Số điện thoại</label><input name="phone" required><label>Ngày sinh</label><input name="birthdate" type="date" max="${minimumAgeBirthdate()}" required><label>Mật khẩu (ít nhất 6 ký tự)</label><input name="password" type="password" minlength="6" required><label>Giới tính</label><select name="gender" required>${genderOptions.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join("")}</select><label>Địa chỉ</label><input name="address"><br><br><button class="button full">Gửi mã OTP</button></form></div>`;
 }
 
 function profileView() {
   return `${header("Thông tin tài khoản")}<div class="card"><form id="profile-form" class="form-grid">
     ${[
       ["name", "Họ tên", "text"], ["email", "Email", "email"], ["phone", "Số điện thoại", "text"],
-      ["birthdate", "Ngày sinh", "date"], ["gender", "Giới tính", "text"], ["address", "Địa chỉ", "text"]
-    ].map(([key, label, type]) => `<div><label>${label}</label><input name="${key}" type="${type}" value="${esc(state.user[key] || "")}" ${["name", "email", "phone"].includes(key) ? "required" : ""}></div>`).join("")}
+      ["birthdate", "Ngày sinh", "date"], ["gender", "Giới tính", "select"], ["address", "Địa chỉ", "text"]
+    ].map(([key, label, type]) => {
+      const value = state.user[key] || "";
+      const input = type === "select"
+        ? `<select name="${key}">${genderOptions.map(([optionValue, optionLabel]) => `<option value="${esc(optionValue)}" ${optionValue === value ? "selected" : ""}>${esc(optionLabel)}</option>`).join("")}</select>`
+        : `<input name="${key}" type="${type}" value="${esc(value)}" ${key === "birthdate" ? `max="${minimumAgeBirthdate()}" required` : ""} ${["name", "email", "phone"].includes(key) ? "required" : ""}>`;
+      return `<div><label>${label}</label>${input}</div>`;
+    }).join("")}
     <div class="actions" style="grid-column:1/-1;margin-top:12px"><button class="button">Cập nhật</button><button type="button" class="button secondary" onclick="passwordForm()">Đổi mật khẩu</button></div></form></div>`;
 }
 
@@ -505,14 +686,19 @@ function render() {
     home: homeView, packages: () => packagesView(), members: membersView, cards: cardsView,
     payments: paymentsView, bookings: bookingsView, trainers: trainersView, feedback: feedbackView,
     exercises: exercisesView, workouts: workoutView, reports: reportsView, staff: staffView,
-    login: loginView, register: registerView, profile: profileView
+    login: loginView, register: registerView, profile: profileView,
+    "forgot-password": forgotPasswordView
   };
-  if (!views[state.view] || (!state.user && !["home", "packages", "login", "register"].includes(state.view))) {
+  if (!views[state.view] || (!state.user && !["home", "packages", "login", "register", "forgot-password"].includes(state.view))) {
     state.view = state.user ? "home" : "login";
     return render();
   }
   $("#content").innerHTML = views[state.view]();
   if ($("#profile-form")) $("#profile-form").onsubmit = saveProfile;
+  if ($("#forgot-password-form")) $("#forgot-password-form").onsubmit = submitPasswordResetRequest;
+  if ($("#reset-password-form")) $("#reset-password-form").onsubmit = submitNewPassword;
+  if ($("#registration-request-form")) $("#registration-request-form").onsubmit = submitRegistrationRequest;
+  if ($("#registration-otp-form")) $("#registration-otp-form").onsubmit = submitRegistrationOtp;
   if (state.view === "home" && !state.user) state.members = state.members || [];
 }
 
@@ -537,11 +723,6 @@ async function login(event) {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(event.currentTarget).entries());
   await perform(async () => { await api("/api/login", { method: "POST", body: JSON.stringify(data) }); state.view = "home"; }, "Đăng nhập thành công.");
-}
-async function register(event) {
-  event.preventDefault();
-  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-  await perform(async () => { await api("/api/register", { method: "POST", body: JSON.stringify(data) }); state.view = "home"; }, "Đăng ký thành công.");
 }
 async function logout() {
   await perform(async () => { await api("/api/logout", { method: "POST", body: "{}" }); state.view = "home"; }, "Đã đăng xuất.");
@@ -568,7 +749,7 @@ function memberForm(id) {
   const item = id ? state.members.find(value => value.id === id) : {};
   const form = formModal(id ? "Sửa hội viên" : "Thêm hội viên", [
     { key: "name", label: "Họ tên", required: true }, { key: "phone", label: "Số điện thoại", required: true },
-    { key: "email", label: "Email", type: "email", required: true }, { key: "birthdate", label: "Ngày sinh", type: "date", max: "today" },
+    { key: "email", label: "Email", type: "email", required: true }, { key: "birthdate", label: "Ngày sinh", type: "date", max: minimumAgeBirthdate(), required: true },
     { key: "gender", label: "Giới tính", type: "select", options: [["", "Chọn"], ["Nam", "Nam"], ["Nữ", "Nữ"]] },
     { key: "address", label: "Địa chỉ" }
   ], item);
@@ -750,7 +931,7 @@ function staffForm(id) {
     { key: "name", label: "Họ tên", required: true }, { key: "position", label: "Chức vụ", required: true },
     { key: "role", label: "Vai trò", type: "select", options: [["staff", "Nhân viên"], ["manager", "Quản lý"]] },
     { key: "phone", label: "Số điện thoại", required: true }, { key: "email", label: "Email", type: "email", required: true },
-    { key: "gender", label: "Giới tính" }, { key: "birthdate", label: "Ngày sinh", type: "date" },
+    { key: "gender", label: "Giới tính", type: "select", options: genderOptions }, { key: "birthdate", label: "Ngày sinh", type: "date" },
     { key: "address", label: "Địa chỉ" }
   ], item);
   form.dataset.endpoint = id ? `/staff/${id}` : "/staff";

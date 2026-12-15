@@ -133,7 +133,8 @@ class PageApiCase(GymMasterTestCase):
         n = number
         payload = {
             "name": f"Test Member {n}", "email": f"uc01-{n}@example.test",
-            "phone": f"0900000{n:03d}", "password": "Abcdef1", "gender": "Nam", "address": "Test",
+            "phone": f"0900000{n:03d}", "password": "Abcdef1", "gender": "Nam",
+            "birthdate": "1998-08-15", "address": "Test",
         }
         if n == 8:
             payload.pop("address")
@@ -155,7 +156,7 @@ class PageApiCase(GymMasterTestCase):
         if n == 27: payload["name"] = "<img src=x onerror=window.__xss=1>"
         if n == 28: payload["name"] = "Robert'); DROP TABLE users;--"
         if n == 29: payload["gender"] = "Nữ"
-        response = self.client.post("/api/register", json=payload)
+        response = self.register_with_otp(payload)
         expected_success = n in (7, 8, 14, 20, 25, 26, 27, 28, 29)
         if expected_success:
             self.assertEqual(response.status_code, 201, response.get_json())
@@ -197,7 +198,7 @@ class PageApiCase(GymMasterTestCase):
         if number == 14: email = "NGUOITAP@GYM.VN"
         if number == 15: email = "  nguoitap@gym.vn  "
         if number == 16:
-            self.client.post("/api/register", json={"name":"Case","email":"case16@example.test","phone":"09000000116","password":"Abcdef1"})
+            self.register_with_otp({"name":"Case","email":"case16@example.test","phone":"09000000116","password":"Abcdef1","birthdate":"1998-08-15"})
             email, password = "case16@example.test", "abcdef1"
         if number == 17:
             db = connection.connect()
@@ -551,7 +552,7 @@ class PageApiCase(GymMasterTestCase):
             self.assertEqual(self.client.post("/api/bookings",json=base).status_code,409); return
         if n in (7,8):
             if n==7:
-                self.client.post("/api/logout",json={}); self.client.post("/api/register",json={"name":"No card","email":"nocard@example.test","phone":"0922000001","password":"123456"}); self.login("nocard@example.test")
+                self.client.post("/api/logout",json={}); self.register_with_otp({"name":"No card","email":"nocard@example.test","phone":"0922000001","password":"123456","birthdate":"1998-08-15"}); self.login("nocard@example.test")
             else:
                 db=connection.connect()
                 try: db.execute("UPDATE cards SET expires_at=? WHERE id=1",((date.today()-timedelta(days=1)).isoformat(),)); db.commit()
@@ -618,7 +619,7 @@ class PageApiCase(GymMasterTestCase):
             if n==8:
                 updated=self.client.put(f"/api/trainers/{created.json['item']['id']}",json={**payload,"specialty":"Yoga"})
                 self.assertEqual(updated.status_code,200); self.assertEqual(updated.json["item"]["specialty"],"Yoga")
-            else: self.assertEqual(len(self.client.get("/api/trainers").json["items"]),4)
+            else: self.assertEqual(len(self.client.get("/api/trainers").json["items"]),16)
             return
         if n in (5,6,7):
             payload={"name":"","phone":"123","email":"bad","specialty":"","schedule":""}
@@ -724,7 +725,7 @@ class PageApiCase(GymMasterTestCase):
             self.assertEqual(self.client.get("/api/session").status_code,200)
             self.skipTest("Dashboard hội viên cần kiểm tra nội dung giao diện")
         if n==11:
-            self.client.post("/api/register",json={"name":"Dashboard member","email":"dash-new@example.test","phone":"0911222333","password":"Abcdef1"})
+            self.register_with_otp({"name":"Dashboard member","email":"dash-new@example.test","phone":"0911222333","password":"Abcdef1","birthdate":"1998-08-15"})
             self.client.post("/api/logout",json={})
             self.assertEqual(self.client.get("/api/public-stats").status_code,200); return
         self.login_as("manager")

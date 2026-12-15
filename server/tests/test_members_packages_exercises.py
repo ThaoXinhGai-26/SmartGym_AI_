@@ -18,6 +18,33 @@ class MembersPackagesAndExercisesApiTests(GymMasterTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("Ngày sinh không được", response.json["error"])
 
+    def test_member_rejects_birthdate_under_thirteen(self):
+        self.login("nhanvien@gym.vn")
+        underage = date.today().replace(year=date.today().year - 12).isoformat()
+        response = self.client.post(
+            "/api/members",
+            json={
+                "name": "Hội viên chưa đủ tuổi",
+                "email": "underage-member@gym.vn",
+                "phone": "0911888887",
+                "birthdate": underage,
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("13 tuổi", response.json["error"])
+
+        updated = self.client.put(
+            "/api/members/1",
+            json={
+                "name": "Hội viên chưa đủ tuổi",
+                "email": "nguoitap@gym.vn",
+                "phone": "0911000001",
+                "birthdate": underage,
+            },
+        )
+        self.assertEqual(updated.status_code, 400)
+        self.assertIn("13 tuổi", updated.json["error"])
+
     def test_staff_can_create_a_member(self):
         self.login("nhanvien@gym.vn")
         response = self.client.post(
@@ -33,6 +60,21 @@ class MembersPackagesAndExercisesApiTests(GymMasterTestCase):
         )
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.json["item"]["name"], "Hội viên thử nghiệm")
+
+    def test_member_api_rejects_unrecognized_gender(self):
+        self.login("nhanvien@gym.vn")
+        response = self.client.post(
+            "/api/members",
+            json={
+                "name": "Hội viên giới tính không hợp lệ",
+                "email": "invalid-gender@gym.vn",
+                "phone": "0911888886",
+                "birthdate": "1995-05-10",
+                "gender": "abc",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Giới tính không hợp lệ", response.json["error"])
 
     def test_manager_can_save_package_amenities(self):
         self.login("quanly@gym.vn")

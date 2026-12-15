@@ -26,3 +26,17 @@ class GymMasterTestCase(unittest.TestCase):
             json={"email": email, "password": "123456"},
         )
         self.assertEqual(response.status_code, 200)
+
+    def register_with_otp(self, payload):
+        requested = self.client.post("/api/register/request-otp", json=payload)
+        if requested.status_code != 200:
+            return requested
+        verified = self.client.post(
+            "/api/register",
+            json={
+                "email": payload["email"],
+                "phone": payload["phone"],
+                "otp": requested.json["demo_otp"],
+            },
+        )
+        return verified
