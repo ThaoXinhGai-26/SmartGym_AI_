@@ -169,3 +169,5 @@ SQLite được tạo tự động ở `server/gymmaster.sqlite3`. Hãy sao lưu
 
 ## Chạy chương trình
 thực hiện khởi chạy `run.bat`, khi đó môi trường ảo sẽ được thiết lập. Cổng API chạy chương trình là `http://127.0.0.1:5000`
+
+Phat trien tren nhanh dev
